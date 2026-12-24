@@ -1211,3 +1211,6 @@ button:active {
 div[lang="ar"] .font-serif { font-family: var(--font-arabic), Arial, sans-serif; font-style: normal; }
 section[id] { scroll-margin-top: 88px; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+/* Arabic uses connected letterforms: avoid condensed tracking and overlap between editorial lines. */
+div[lang="ar"] :is(h1,h2,h3) { letter-spacing: normal; line-height: 1.24; overflow-wrap: anywhere; text-wrap: balance; }

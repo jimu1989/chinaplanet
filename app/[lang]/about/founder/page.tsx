@@ -202,11 +202,11 @@ export default async function FounderPage({
             </div>
 
             <div>
-              <h2 className="max-w-6xl text-[clamp(3rem,6vw,6.7rem)] font-medium leading-[0.9] tracking-[-0.06em]">
+              <h2 className="max-w-6xl text-balance text-[clamp(2.2rem,4.6vw,4.6rem)] font-semibold leading-[1.2] tracking-normal">
                 {t.journeyTitle}
               </h2>
 
-              <p className="mt-10 max-w-4xl text-lg leading-9 text-[#786e65]">
+              <p className="mt-10 max-w-4xl text-base leading-9 text-[#786e65] sm:text-lg">
                 {t.journeyText}
               </p>
             </div>
@@ -224,7 +224,7 @@ export default async function FounderPage({
               </p>
 
               <div>
-                <h2 className="max-w-4xl text-[clamp(2.4rem,5vw,5rem)] font-medium leading-[0.94] tracking-[-0.05em] text-[#40372f]">
+                <h2 className="max-w-4xl text-balance text-[clamp(1.9rem,3.4vw,3.7rem)] font-medium leading-[1.22] tracking-normal text-[#40372f]">
                   {t.languageTitle}
                 </h2>
 
@@ -240,7 +240,7 @@ export default async function FounderPage({
               </p>
 
               <div>
-                <h2 className="max-w-4xl text-[clamp(2.4rem,5vw,5rem)] font-medium leading-[0.94] tracking-[-0.05em] text-[#40372f]">
+                <h2 className="max-w-4xl text-balance text-[clamp(1.9rem,3.4vw,3.7rem)] font-medium leading-[1.22] tracking-normal text-[#40372f]">
                   {t.expertiseTitle}
                 </h2>
 
@@ -256,7 +256,7 @@ export default async function FounderPage({
               </p>
 
               <div>
-                <h2 className="max-w-4xl text-[clamp(2.4rem,5vw,5rem)] font-medium leading-[0.94] tracking-[-0.05em] text-[#40372f]">
+                <h2 className="max-w-4xl text-balance text-[clamp(1.9rem,3.4vw,3.7rem)] font-medium leading-[1.22] tracking-normal text-[#40372f]">
                   {t.roleTitle}
                 </h2>
 
@@ -280,7 +280,7 @@ export default async function FounderPage({
               {t.chinaPlanetLabel}
             </p>
 
-            <h2 className="mt-6 max-w-6xl text-[clamp(4rem,8vw,8rem)] font-medium leading-[0.85] tracking-[-0.07em]">
+            <h2 className="mt-6 max-w-6xl text-balance text-[clamp(2.5rem,5.5vw,5.5rem)] font-semibold leading-[1.18] tracking-normal">
               {t.chinaPlanetTitle}
             </h2>
 
@@ -306,7 +306,7 @@ export default async function FounderPage({
             CLOSING
            ===================================================== */}
         <section className="mx-auto max-w-[1500px] px-6 py-28 text-center sm:px-10 lg:px-16 lg:py-44">
-          <p className="mx-auto max-w-6xl text-[clamp(3.2rem,7vw,8rem)] font-medium leading-[0.86] tracking-[-0.07em] text-[#40372f]">
+          <p className="mx-auto max-w-6xl text-balance text-[clamp(2.2rem,5vw,5rem)] font-medium leading-[1.22] tracking-normal text-[#40372f]">
             {t.close}
           </p>
 

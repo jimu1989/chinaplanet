@@ -24,15 +24,16 @@ type City = {
 
 type Weather = {
   temperature: number;
-  apparent: number;
+  humidity: number;
   wind: number;
-  observedAt: number;
+  validAt: number;
+  updatedAt: string;
   timezone: string;
 };
 
 const TEXT = {
   ar: {
-    close: "إغلاق", updated: "آخر تحديث من المصدر", dailyRate: "سعر استرشادي يومي؛ قد يختلف سعر البنك", weatherError: "تعذر جلب الطقس. حاول مرة أخرى.", refreshWeather: "تحديث الطقس", totalWeight: "إجمالي الوزن الفعلي لكل الشحنة", estimateOnly: "حاسبة تقديرية للحجم والوزن، وليست عرض سعر مباشر", switchCurrency: "عكس العملات", sourceWeather: "بيانات الطقس: Open-Meteo",
+    close: "إغلاق", updated: "آخر تحديث من المصدر", dailyRate: "سعر استرشادي يومي؛ قد يختلف سعر البنك", weatherError: "تعذر جلب الطقس. حاول مرة أخرى.", refreshWeather: "تحديث الطقس", totalWeight: "إجمالي الوزن الفعلي لكل الشحنة", estimateOnly: "حاسبة تقديرية للحجم والوزن، وليست عرض سعر مباشر", switchCurrency: "عكس العملات", sourceWeather: "توقعات الطقس: MET Norway",
     tools: "الأدوات",
     time: "الوقت",
     weather: "الطقس",
@@ -45,7 +46,7 @@ const TEXT = {
     search: "بحث",
     loading: "جاري التحميل...",
     temperature: "الحرارة",
-    feelsLike: "المحسوسة",
+    feelsLike: "الرطوبة",
     wind: "الرياح",
     amount: "المبلغ بالريال",
     sar: "ريال سعودي",
@@ -93,7 +94,7 @@ const TEXT = {
   },
 
   en: {
-    close: "Close", updated: "Source updated", dailyRate: "Daily indicative rate; bank rates may differ", weatherError: "Unable to load weather. Try again.", refreshWeather: "Refresh weather", totalWeight: "Total actual shipment weight", estimateOnly: "Weight and volume estimate, not a live freight quote", switchCurrency: "Swap currencies", sourceWeather: "Weather data: Open-Meteo",
+    close: "Close", updated: "Source updated", dailyRate: "Daily indicative rate; bank rates may differ", weatherError: "Unable to load weather. Try again.", refreshWeather: "Refresh weather", totalWeight: "Total actual shipment weight", estimateOnly: "Weight and volume estimate, not a live freight quote", switchCurrency: "Swap currencies", sourceWeather: "Forecast data: MET Norway",
     tools: "Tools",
     time: "Time",
     weather: "Weather",
@@ -106,7 +107,7 @@ const TEXT = {
     search: "Search",
     loading: "Loading...",
     temperature: "Temperature",
-    feelsLike: "Feels like",
+    feelsLike: "Humidity",
     wind: "Wind",
     amount: "Amount in SAR",
     sar: "Saudi Riyal",
@@ -154,7 +155,7 @@ const TEXT = {
   },
 
   zh: {
-    close: "关闭", updated: "数据更新时间", dailyRate: "每日参考汇率；银行汇率可能不同", weatherError: "无法加载天气，请重试。", refreshWeather: "刷新天气", totalWeight: "整批货物的实际总重量", estimateOnly: "重量和体积估算，不是实时运价", switchCurrency: "切换货币", sourceWeather: "天气数据：Open-Meteo",
+    close: "关闭", updated: "数据更新时间", dailyRate: "每日参考汇率；银行汇率可能不同", weatherError: "无法加载天气，请重试。", refreshWeather: "刷新天气", totalWeight: "整批货物的实际总重量", estimateOnly: "重量和体积估算，不是实时运价", switchCurrency: "切换货币", sourceWeather: "天气预报数据：MET Norway",
     tools: "工具",
     time: "时间",
     weather: "天气",
@@ -167,7 +168,7 @@ const TEXT = {
     search: "搜索",
     loading: "加载中...",
     temperature: "温度",
-    feelsLike: "体感温度",
+    feelsLike: "湿度",
     wind: "风速",
     amount: "沙特里亚尔金额",
     sar: "沙特里亚尔",
@@ -745,6 +746,9 @@ export default function ToolsMenu({
   } | null>(null);
 
   const cityScrollRef = useRef<HTMLDivElement>(null);
+  type IndexedCity = Pick<City, "name" | "nameAr" | "nameEn" | "nameZh" | "countryCode" | "latitude" | "longitude"> & { aliases: string[]; population: number };
+  const cityIndex = useRef<IndexedCity[] | null>(null);
+  const citySearchSequence = useRef(0);
   const [tab, setTab] = useState<Tab>("time");
   const [now, setNow] = useState<Date | null>(null);
 
@@ -838,94 +842,18 @@ export default function ToolsMenu({
       ].some((value) => normalize(value).includes(normalizedQuery)),
     );
 
-    const searchQueries = Array.from(new Set([query, normalizedQuery])).filter(
-      Boolean,
-    );
-
+    const seq = ++citySearchSequence.current;
     setCities(quickMatches);
     try {
-      const allResults: City[] = [];
-
-      for (const searchQuery of searchQueries) {
-        const url =
-          "https://geocoding-api.open-meteo.com/v1/search" +
-          `?name=${encodeURIComponent(searchQuery)}` +
-          "&count=100&language=en&format=json";
-
-        const response = await fetch(url, {
-          cache: "no-store",
-        });
-
-        if (!response.ok) {
-          continue;
-        }
-
-        const data = await response.json();
-
-        const results: City[] = (data.results ?? [])
-          .filter(
-            (item: {
-              name?: string;
-              country?: string;
-              country_code?: string;
-              latitude?: number;
-              longitude?: number;
-              admin1?: string;
-            }) =>
-              (item.country_code === "SA" || item.country_code === "CN") &&
-              typeof item.name === "string" &&
-              typeof item.latitude === "number" &&
-              typeof item.longitude === "number",
-          )
-          .map(
-            (item: {
-              name: string;
-              country: string;
-              country_code: "SA" | "CN";
-              latitude: number;
-              longitude: number;
-              admin1?: string;
-            }) => ({
-              name: item.name,
-              nameAr: item.name,
-              nameEn: item.name,
-              nameZh: item.name,
-              country: item.country,
-              countryAr: item.country_code === "SA" ? "السعودية" : "الصين",
-              countryEn: item.country_code === "SA" ? "Saudi Arabia" : "China",
-              countryZh: item.country_code === "SA" ? "沙特阿拉伯" : "中国",
-              countryCode: item.country_code,
-              latitude: item.latitude,
-              longitude: item.longitude,
-              admin1: item.admin1,
-            }),
-          );
-
-        allResults.push(...results);
+      if (!cityIndex.current) {
+        const result = await fetch("/cities/weather-cities.json", { signal: AbortSignal.timeout(10000) });
+        if (!result.ok) throw new Error("City index unavailable");
+        cityIndex.current = await result.json() as IndexedCity[];
       }
-
-      const merged = [
-        ...quickMatches,
-        ...allResults.filter(
-          (result, index, array) =>
-            !array.some(
-              (other, otherIndex) =>
-                otherIndex < index &&
-                Math.abs(other.latitude - result.latitude) < 0.01 &&
-                Math.abs(other.longitude - result.longitude) < 0.01,
-            ) &&
-            !quickMatches.some(
-              (quick) =>
-                Math.abs(quick.latitude - result.latitude) < 0.01 &&
-                Math.abs(quick.longitude - result.longitude) < 0.01,
-            ),
-        ),
-      ].slice(0, 30);
-
-      setCities(merged);
+      const results = (cityIndex.current ?? []).filter(item => [item.name, item.nameAr, item.nameEn, item.nameZh, ...item.aliases].some(value => normalize(value).includes(normalizedQuery))).slice(0, 35).map(item => ({...item, country: item.countryCode === "SA" ? "Saudi Arabia" : "China", countryAr: item.countryCode === "SA" ? "السعودية" : "الصين", countryEn: item.countryCode === "SA" ? "Saudi Arabia" : "China", countryZh: item.countryCode === "SA" ? "沙特阿拉伯" : "中国"}));
+      if (seq === citySearchSequence.current) setCities([...quickMatches, ...results.filter(result => !quickMatches.some(quick => Math.abs(quick.latitude - result.latitude) < .05 && Math.abs(quick.longitude - result.longitude) < .05))].slice(0, 30));
     } catch (error) {
-      console.error("CITY SEARCH ERROR:", error);
-      setCities(quickMatches);
+      console.warn("City search unavailable", error instanceof Error ? error.name : "unknown");
     }
   }
 
@@ -937,24 +865,13 @@ export default function ToolsMenu({
     const requestId = ++weatherRequest.current;
 
     try {
-      const url =
-        "https://api.open-meteo.com/v1/forecast" +
-        `?latitude=${selectedCity.latitude}` +
-        `&longitude=${selectedCity.longitude}` +
-        "&current=temperature_2m,apparent_temperature,wind_speed_10m" +
-        "&timezone=auto&timeformat=unixtime";
-
-      const response = await fetch(url, { cache: "no-store", signal: AbortSignal.timeout(10000) });
-
-      if (!response.ok) {
-        throw new Error("Weather request failed");
-      }
-
+      const lat = (Math.trunc(selectedCity.latitude * 10000) / 10000).toFixed(4);
+      const lon = (Math.trunc(selectedCity.longitude * 10000) / 10000).toFixed(4);
+      const response = await fetch(`/api/weather?lat=${lat}&lon=${lon}`, { signal: AbortSignal.timeout(12000) });
+      if (!response.ok) throw new Error("Weather request failed");
       const data = await response.json();
-
-      const c = data.current;
-      if (!c || ![c.temperature_2m, c.apparent_temperature, c.wind_speed_10m, c.time].every(value => typeof value === "number" && Number.isFinite(value))) throw new Error("Incomplete weather response");
-      if (requestId === weatherRequest.current) setWeather({ temperature: c.temperature_2m, apparent: c.apparent_temperature, wind: c.wind_speed_10m, observedAt: c.time * 1000, timezone: typeof data.timezone === "string" ? data.timezone : "UTC" });
+      if (![data.temperature, data.humidity, data.wind, data.validAt].every(value => typeof value === "number" && Number.isFinite(value)) || typeof data.updatedAt !== "string") throw new Error("Incomplete weather data");
+      if (requestId === weatherRequest.current) setWeather({ temperature: data.temperature, humidity: data.humidity, wind: data.wind, validAt: data.validAt, updatedAt: data.updatedAt, timezone: selectedCity.countryCode === "SA" ? "Asia/Riyadh" : "Asia/Shanghai" });
     } catch {
       if (requestId === weatherRequest.current) setWeather(null);
     } finally {
@@ -1166,6 +1083,7 @@ export default function ToolsMenu({
                       {t.search}
                     </button>
                   </div>
+                  <p className="mt-2 text-xs text-[var(--cp-muted)]">{language === "ar" ? "بيانات المدن" : language === "zh" ? "城市数据" : "City data"}: <a href="https://www.geonames.org/" target="_blank" rel="noreferrer" className="underline">GeoNames</a></p>
                 </section>
 
                 {cities.length > 0 && (
@@ -1229,7 +1147,7 @@ export default function ToolsMenu({
                             {t.feelsLike}
                           </p>
                           <p className="mt-1 text-sm font-semibold text-[#302c28]">
-                            {weather.apparent}°C
+                            {Math.round(weather.humidity)}%
                           </p>
                         </div>
 
@@ -1243,7 +1161,7 @@ export default function ToolsMenu({
                     ) : (
                       <p className="mt-4 text-xs text-[var(--cp-red)]">{t.weatherError}</p>
                     )}
-                    {weather && <p className="mt-3 text-xs text-[var(--cp-muted)]">{t.updated}: {new Intl.DateTimeFormat(locale, {timeZone: weather.timezone, dateStyle: "short", timeStyle: "short"}).format(weather.observedAt)} · <a href="https://open-meteo.com/" target="_blank" rel="noreferrer" className="underline">{t.sourceWeather}</a></p>}
+                    {weather && <p className="mt-3 text-xs text-[var(--cp-muted)]">{t.updated}: {new Intl.DateTimeFormat(locale, {timeZone: weather.timezone, dateStyle: "short", timeStyle: "short"}).format(new Date(weather.updatedAt))}<br/>{language === "ar" ? "وقت التوقع" : language === "zh" ? "预报时间" : "Forecast time"}: {new Intl.DateTimeFormat(locale, {timeZone: weather.timezone, timeStyle: "short"}).format(weather.validAt)} · <a href="https://api.met.no/" target="_blank" rel="noreferrer" className="underline">{t.sourceWeather}</a> (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer" className="underline">CC BY 4.0</a>)</p>}
                     <button type="button" disabled={weatherLoading} onClick={() => void loadWeather(city)} className="mt-3 w-full rounded-xl border border-[var(--cp-line)] py-2 text-xs font-semibold">{t.refreshWeather}</button>
                   </div>
                 )}
