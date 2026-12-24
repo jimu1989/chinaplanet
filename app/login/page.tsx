@@ -37,7 +37,7 @@ export default function LoginPage() {
         await supabase.auth.resetPasswordForEmail(
           email.trim(),
           {
-            redirectTo: `${window.location.origin}/reset-password`,
+            redirectTo: "https://chinaplanet-arabia.vercel.app/reset-password",
           }
         );
 
@@ -73,7 +73,7 @@ export default function LoginPage() {
     try {
       setLoading(true);
 
-      const { error: loginError } =
+      const { data, error: loginError } =
         await supabase.auth.signInWithPassword({
           email: email.trim(),
           password,
@@ -82,6 +82,28 @@ export default function LoginPage() {
       if (loginError) {
         setError(t.invalidLogin);
         return;
+      }
+
+      // A confirmed user may not have a profile yet. Backfill only their
+      // own profile, using the database's unprivileged default role.
+      if (data.user) {
+        const { data: profile, error: lookupError } = await supabase
+          .from("profiles")
+          .select("id")
+          .eq("id", data.user.id)
+          .maybeSingle();
+
+        if (!lookupError && !profile) {
+          const meta = data.user.user_metadata ?? {};
+          const fullName = typeof meta.full_name === "string"
+            ? meta.full_name.trim().slice(0, 160) : "";
+          const phone = typeof meta.phone === "string"
+            ? meta.phone.trim().slice(0, 40) : null;
+          const { error: setupError } = await supabase.from("profiles")
+            .upsert({ id: data.user.id, full_name: fullName, phone },
+              { onConflict: "id", ignoreDuplicates: true });
+          if (setupError) console.warn("Profile setup deferred:", setupError.code);
+        }
       }
 
       router.push(`/account?lang=${currentLanguage}`);
