@@ -62,7 +62,7 @@ export default async function ServicesPage({
     <>
 
       <main className="pt-[76px]">
-        <Services language={language} />
+        <Services language={language} standalone />
       </main>
 
       <Footer language={language} />
