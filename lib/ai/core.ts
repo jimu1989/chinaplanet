@@ -435,10 +435,44 @@ function serviceFallback(message: string, context: AIContext, routing: ReturnTyp
   return { success: true, message: copy.intro + copy[kind], intent: routing.intent, toolsUsed: routing.tools };
 }
 
+// Identity and founder information are trusted site content, not model-generated claims.
+function verifiedIdentity(message: string, locale: AIContext["locale"]): string | null {
+  const q = message.toLowerCase().normalize("NFKC").replace(/[\u064b-\u065f\u0670]/g, "").replace(/[أإآ]/g, "ا").replace(/[\p{P}\p{S}]/gu, " ").replace(/\s+/g, " ").trim();
+  const founder = /جميل\s*(?:فيصل\s*)?خنكار|جيميل\s*خنكار|jameel\s*(?:faisal\s*)?khonkar|吉姆|(?:من|مين)\s*(?:هو\s*)?(?:المؤسس|مؤسس|مالك)(?:\s|$)|who\s+(?:is|founded)\s+(?:the\s+)?(?:founder|chinaplanet)|(?:创始人|谁创立)/iu.test(q);
+  const assistant = /(?:من|مين|مينك)\s*(?:انت|انتم)|ايش\s*اسمك|ما\s*اسمك|اسمك\s*ايش|عرف(?:ني|نا)\s*(?:بنفسك|عليك)|who\s+are\s+you|what(?:s| is)\s+your\s+name|tell\s+me\s+about\s+yourself|你是谁|你叫什么|你是什么助手/iu.test(q);
+  const brand = /^(?:ايش|وش|ما هو|ما هي|عرفني)\s*(?:عن\s*)?(?:كوكب الصين|chinaplanet arabia|china planet arabia)$|^what is (?:china planet|chinaplanet) arabia$|^什么是中国星球$/iu.test(q);
+  const selected = founder ? "founder" : assistant ? "assistant" : brand ? "brand" : null;
+  if (!selected) return null;
+  const copy = {
+    ar: {
+      founder: "المهندس والمدرب جميل خنكار هو مؤسس ChinaPlanet Arabia (كوكب الصين) ومديرها التنفيذي، ومؤسس ومطور الموقع. بدأت رحلته مع الصين في مايو 2006، وعاش فيها أكثر من 11 سنة، وتعلم اللغة الصينية وأكمل دراسته الجامعية والماجستير في الهندسة. أسس المنصة ليجمع خبرته في ربط السعودية بالصين، من الدراسة والسفر إلى التجارة واللغة والأعمال. يمكنك التعرف عليه في صفحة «عن المؤسس».",
+      assistant: "أنا المساعد الرقمي الذكي لمنصة ChinaPlanet Arabia (كوكب الصين). أساعدك في فهم خدماتنا المتعلقة بالسفر والدراسة واللغة الصينية والتجارة والاستيراد، وأرشدك إلى الخطوات المناسبة والتواصل مع فريقنا عند الحاجة. كيف أقدر أساعدك؟",
+      brand: "ChinaPlanet Arabia (كوكب الصين) منصة سعودية تربط العملاء بالصين في مجالات السفر والسياحة والدراسة واللغة الصينية والتجارة والتوريد والترجمة. تأسست على خبرة جميل خنكار المباشرة مع الصين منذ 2006. كيف نقدر نساعدك؟",
+    },
+    en: {
+      founder: "Jameel Khonkar is an engineer and trainer, the founder and CEO of ChinaPlanet Arabia, and the founder and developer of this website. His journey with China began in May 2006; he lived there for more than 11 years, learned Chinese and completed his undergraduate and master's engineering studies. He established ChinaPlanet Arabia to connect Saudi Arabia and China through education, travel, trade, language and business. Learn more on our About the Founder page.",
+      assistant: "I'm the digital assistant for ChinaPlanet Arabia. I can guide you through our travel, study, language, trade and sourcing services in China and direct you to our team when you need further help. How can I help?",
+      brand: "ChinaPlanet Arabia connects Saudi Arabia and China through travel, study, Chinese language, trade, sourcing and translation. The platform builds on founder Jameel Khonkar's firsthand China experience since 2006. How can we help?",
+    },
+    zh: {
+      founder: "Jameel Khonkar（吉姆）是一名工程师和培训师，也是 ChinaPlanet Arabia 的创始人兼首席执行官及网站开发者。他于2006年5月开始中国之旅，在中国生活11年以上，学习中文并完成工程领域的本科和硕士学习。他创办平台，旨在促进沙特与中国在教育、旅游、贸易、语言及商务方面的联系。您可以在创始人介绍页面了解更多。",
+      assistant: "我是 ChinaPlanet Arabia（中国星球）的数字助手，为您介绍旅游、留学、中文学习、贸易和采购相关服务，并在需要时引导您联系团队。有什么可以帮您？",
+      brand: "ChinaPlanet Arabia（中国星球）致力于连接沙特与中国，提供旅游、留学、中文、贸易、采购和翻译方面的服务。创始人 Jameel Khonkar 自2006年起积累在中国的亲身经验。我们可以如何帮助您？",
+    },
+  }[locale];
+  return copy[selected];
+}
+
+function hasWrongModelIdentity(answer: string): boolean {
+  return /(?:^|[.!?。\n])\s*(?:my name is|i am|i'm|as (?:an? )?|انا|اسمي|تم انشائي|تم إنشائي|我是|我的名字是)[^\n.!?。]{0,100}(?:nemotron|نيمو\s*ترون|نيموترون|nvidia|انفيديا|إنفيديا|gemma|gemini|llama|qwen|openrouter|英伟达)/iu.test(answer) || /(?:created|developed) by (?:the researchers at )?nvidia|(?:تم انشائي|تم إنشائي|تم تطويري) من قبل (?:باحثين في )?(?:انفيديا|إنفيديا|nvidia)/iu.test(answer);
+}
+
 export async function runAI(message: string, context: AIContext, history: AIMessage[] = []): Promise<AIResponse> {
   const cleanMessage = message.trim();
   const routing = buildRoutingResult(cleanMessage, context);
   if (!cleanMessage) return { success: false, message: "Please enter a question.", intent: "unknown", toolsUsed: [] };
+  const identity = verifiedIdentity(cleanMessage, context.locale);
+  if (identity) return { success: true, message: identity, intent: "general_question", toolsUsed: ["search_knowledge"] };
   if (!OPENROUTER_API_KEY) {
     console.error("AI provider key missing");
     return serviceFallback(cleanMessage, context, routing);
@@ -454,7 +488,7 @@ export async function runAI(message: string, context: AIContext, history: AIMess
       if (response.ok) {
         const raw = data?.choices?.[0]?.message?.content;
         const answer = typeof raw === "string" ? cleanAIAnswer(raw) : null;
-        if (answer) {
+        if (answer && !hasWrongModelIdentity(answer)) {
           console.log("AI model success:", typeof data.model === "string" ? data.model : model);
           return { success: true, message: answer, intent: routing.intent, toolsUsed: routing.tools };
         }
