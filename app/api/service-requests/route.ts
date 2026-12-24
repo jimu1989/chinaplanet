@@ -447,7 +447,7 @@ function requestRows({
             color:#302c28;
             font-size:12px;
           ">
-            ${escapeHtml(requestId)}
+            <span dir="ltr">${escapeHtml(requestId)}</span>
           </td>
         </tr>
       </table>
@@ -604,7 +604,7 @@ export async function POST(request: Request) {
             service,
             language,
             details,
-            requestId: String(data.id),
+            requestId: tracking?.reference ?? "غير متاح حاليًا",
           })}
 
           ${
@@ -648,7 +648,7 @@ export async function POST(request: Request) {
           from: "ChinaPlanet Arabia <onboarding@resend.dev>",
           to: [adminEmail],
           replyTo: email || undefined,
-          subject: `طلب خدمة جديد - ${name}`,
+          subject: `طلب خدمة جديد - ${tracking?.reference ?? "رقم غير متاح"} - ${name}`,
           html: emailShell({
             content: adminContent,
             title: "كوكب الصين",
@@ -730,7 +730,7 @@ export async function POST(request: Request) {
                   service,
                   language,
                   details,
-                  requestId: String(data.id),
+                  requestId: tracking?.reference ?? "غير متاح حاليًا",
                 })}
 
                 <div
@@ -769,7 +769,7 @@ export async function POST(request: Request) {
               const customerResult = await resend.emails.send({
                 from: "ChinaPlanet Arabia <onboarding@resend.dev>",
                 to: [email],
-                subject: "تم استلام طلبك - كوكب الصين",
+                subject: `تم استلام طلبك - ChinaPlanet Arabia${tracking ? ` - ${tracking.reference}` : ""}`,
                 html: emailShell({
                   content: customerContent,
                   title: "كوكب الصين",
