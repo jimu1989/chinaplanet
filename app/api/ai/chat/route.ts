@@ -101,9 +101,7 @@ export async function POST(
     const body = await request.json();
     mark("body");
 
-    const message = String(
-      body.message || ""
-    ).trim();
+    const message = typeof body.message === "string" ? body.message.trim().slice(0, 1500) : "";
 
     if (!message) {
       return NextResponse.json(
@@ -169,7 +167,7 @@ export async function POST(
 
     const history: AIMessage[] =
       Array.isArray(body.history)
-        ? body.history
+        ? body.history.filter((item: unknown): item is AIMessage => typeof item === "object" && item !== null && ["user", "assistant"].includes((item as AIMessage).role) && typeof (item as AIMessage).content === "string").slice(-8).map((item: AIMessage) => ({ role: item.role, content: item.content.slice(0, 2000) }))
         : [];
 
     const wantsStream = body.stream === true;

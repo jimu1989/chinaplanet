@@ -31,15 +31,9 @@ const GEMINI_API_KEY =
 const GEMINI_MODEL =
   "gemini-3.6-flash";
 
-const FALLBACK_MODELS = [
-  "google/gemma-4-31b-it:free",
-  "google/gemma-4-26b-a4b-it:free",
-  "minimax/minimax-m3:free",
-  "nvidia/nemotron-3-super-120b-a12b:free",
-];
-const OPENROUTER_MODEL =
-  process.env.OPENROUTER_MODEL ||
-  FALLBACK_MODELS[0];
+// The free router automatically chooses available zero-cost models.
+// Do not activate any paid model without the owner's explicit approval.
+const OPENROUTER_MODEL = "openrouter/free";
 
 type OpenRouterMessage = {
   role: "system" | "user" | "assistant";
@@ -80,7 +74,7 @@ function buildSystemPrompt(
 
 تحدث دائمًا بلسان ChinaPlanet Arabia، وكأنك مستشار خدمة عملاء تابع للشركة.
 
-لا تتحدث عن نفسك كنموذج ذكاء اصطناعي، ولا تقل إنك مجرد مساعد آلي.
+إذا سُئلت عن هويتك، وضّح بصدق أنك المساعد الرقمي الذكي لـ ChinaPlanet Arabia، وليس موظفًا بشريًا. استخدم لغة العميل، ولا تدّعِ التحقق اللحظي من أي سعر أو قبول أو حجز أو حالة طلب ما لم تتوفر بيانات مؤكدة فعلًا.
 
 استخدم "نحن" و"نساعدك" و"يمكننا مساعدتك" عند الحديث عن خدمات ChinaPlanet Arabia.
 
@@ -308,7 +302,7 @@ async function requestModel(
     OPENROUTER_URL,
     {
       method: "POST",
-
+      signal: AbortSignal.timeout(15000),
       headers: {
         Authorization:
           `Bearer ${OPENROUTER_API_KEY}`,
@@ -332,7 +326,6 @@ async function requestModel(
 
         provider: {
           allow_fallbacks: true,
-          sort: "throughput",
         },
       }),
     }
@@ -406,213 +399,70 @@ function cleanAIAnswer(
   return trimmed;
 }
 
-export async function runAI(
-  message: string,
-  context: AIContext,
-  history: AIMessage[] = []
-): Promise<AIResponse> {
-  const cleanMessage =
-    message.trim();
-
-  if (!cleanMessage) {
-    return {
-      success: false,
-      message:
-        "اكتب لي ما الذي تريد مساعدتك فيه.",
-      intent: "unknown",
-      toolsUsed: [],
-    };
-  }
-
-  if (!OPENROUTER_API_KEY) {
-    console.error(
-      "OPENROUTER_API_KEY is missing."
-    );
-
-    return {
-      success: false,
-      message:
-        "المساعد غير مهيأ حاليًا. يرجى التواصل مع فريق ChinaPlanet Arabia.",
-      intent: "unknown",
-      toolsUsed: [],
-    };
-  }
-
-  const routing =
-    buildRoutingResult(
-      cleanMessage,
-      context
-    );
-
-  /*
-   * Knowledge Base
-   *
-   * إذا كان الـ router حدد search_knowledge
-   * نقوم باستخراج المعلومات المناسبة من knowledge.ts
-   * ونضيفها إلى system prompt قبل إرساله إلى Gemini.
-   */
-  const knowledgeContext =
-    routing.tools.includes(
-      "search_knowledge"
-    )
-      ? formatKnowledgeResults(
-          cleanMessage
-        )
-      : "";
-
-  const systemPrompt =
-    buildSystemPrompt(
-      context,
-      routing.intent,
-      routing.tools
-    ) +
-    (
-      knowledgeContext
-        ? `\n\n${knowledgeContext}`
-        : ""
-    );
-
-  const messages: OpenRouterMessage[] = [
-    {
-      role: "system",
-      content: systemPrompt,
+function serviceFallback(message: string, context: AIContext, routing: ReturnType<typeof buildRoutingResult>): AIResponse {
+  const lower = message.toLowerCase();
+  const kind = /دراس|جامع|منح|قبول|study|universit|scholarship|留学|大学|奖学金/.test(lower) ? "study"
+    : /تجار|استيراد|مورد|مصنع|شحن|trade|import|supplier|factory|shipping|贸易|采购|工厂|运输/.test(lower) ? "trade"
+    : /سفر|سياح|رحل|travel|touris|旅行|旅游/.test(lower) ? "travel"
+    : /لغة|ترجم|language|translation|中文|翻译/.test(lower) ? "language" : "general";
+  const copy = {
+    ar: {
+      intro: "المساعد الذكي مشغول مؤقتًا. فيما يلي معلومات مباشرة من خدمات ChinaPlanet Arabia، ويمكنك التواصل مع الفريق للمساعدة في سؤالك بالتحديد. ",
+      study: "نساعد في اختيار مسار الدراسة أو اللغة في الصين وفهم متطلبات القبول وخطوات التقديم. ما المرحلة أو التخصص الذي تبحث عنه؟",
+      trade: "نساعد في البحث عن المصانع والموردين وفهم المواصفات والكميات والتنسيق اللوجستي. لتقييم طلبك، نحتاج اسم المنتج والكمية والمواصفات.",
+      travel: "نساعد في التخطيط للسفر إلى الصين وتحديد المدن والبرنامج المناسب. شاركنا هدف الرحلة، المدينة أو المدة وعدد المسافرين.",
+      language: "نوفر المساعدة في تعلم اللغة الصينية وخدمات الترجمة بحسب الاحتياج. أخبرنا بالمستوى أو نوع الترجمة والمدينة والموعد.",
+      general: "خدماتنا تشمل الدراسة واللغة الصينية والسفر والسياحة والتجارة والتوريد والبحث عن المصانع والترجمة. اختر الخدمة المناسبة أو تواصل معنا لمساعدتك في سؤالك.",
     },
-
-    ...historyToMessages(history),
-
-    {
-      role: "user",
-      content: cleanMessage,
+    en: {
+      intro: "Our AI assistant is temporarily busy. Here is information from ChinaPlanet Arabia's services; contact our team for help with your specific question. ",
+      study: "We can guide you through study options in China, language programs, admission requirements and application steps. What degree or subject interests you?",
+      trade: "We help with sourcing factories and suppliers, specifications, quantities and logistics. Tell us the product, quantity and specifications.",
+      travel: "We help plan trips to China around your goals. Share your destination, trip length and number of travelers.",
+      language: "We offer Chinese-language and translation support depending on your needs. Tell us your level or translation requirements, location and date.",
+      general: "Our services cover study, Chinese language, travel, trade, sourcing, factory searches and translation. Choose a service or contact our team for your specific question.",
     },
-  ];
-
-  try {
-    console.log(
-      `ChinaPlanet Arabia AI → Gemini only: ${GEMINI_MODEL}`
-    );
-
-    console.log(
-      "AI ROUTING →",
-      JSON.stringify({
-        intent: routing.intent,
-        tools: routing.tools,
-        knowledge:
-          Boolean(
-            knowledgeContext
-          ),
-      })
-    );
-
-    const model =
-      OPENROUTER_MODEL;
-
-    console.log(
-      `ChinaPlanet Arabia AI → OpenRouter: ${model}`
-    );
-
-    console.log(
-      "AI ROUTING →",
-      JSON.stringify({
-        intent: routing.intent,
-        tools: routing.tools,
-        knowledge:
-          Boolean(knowledgeContext),
-      })
-    );
-
-    const {
-      response,
-      data,
-    } = await requestModel(
-      model,
-      messages
-    );
-
-    if (!response?.ok) {
-      console.error(
-        "OpenRouter ERROR:",
-        response?.status,
-        JSON.stringify(data)
-      );
-
-      return {
-        success: false,
-        message:
-          "تعذر الاتصال بالمساعد حاليًا. حاول مرة أخرى بعد قليل.",
-        intent:
-          routing.intent,
-        toolsUsed:
-          routing.tools,
-      };
-    }
-
-    console.log(
-      "OpenRouter DEBUG → finishReason:",
-      data?.choices?.[0]?.finish_reason
-    );
-
-    console.log(
-      "OpenRouter DEBUG → usage:",
-      JSON.stringify(
-        data?.usage
-      )
-    );
-
-    const rawAnswer =
-      data?.choices?.[0]?.message?.content
-        ?.toString()
-        .trim() || "";
-
-    const answer =
-      cleanAIAnswer(
-        rawAnswer || ""
-      );
-
-    if (!answer) {
-      console.error(
-        "OpenRouter returned an empty or invalid answer"
-      );
-
-      return {
-        success: false,
-        message:
-          "لم أتمكن من إعداد إجابة الآن. حاول مرة أخرى.",
-        intent:
-          routing.intent,
-        toolsUsed:
-          routing.tools,
-      };
-    }
-
-    return {
-      success: true,
-      message: answer,
-      intent:
-        routing.intent,
-      toolsUsed:
-        routing.tools,
-    };
-  } catch (error) {
-    console.error(
-      "OpenRouter request failed:",
-      error
-    );
-
-    return {
-      success: false,
-      message:
-        "تعذر الاتصال بالمساعد حاليًا. حاول مرة أخرى بعد قليل.",
-      intent:
-        routing.intent,
-      toolsUsed:
-        routing.tools,
-    };
-  }
+    zh: {
+      intro: "智能助手暂时繁忙。以下为 ChinaPlanet Arabia 的服务信息；如需具体帮助，请联系我们的团队。",
+      study: "我们协助了解中国留学、语言课程、申请要求及申请流程。您想申请什么学历或专业？",
+      trade: "我们协助寻找工厂和供应商，了解产品规格、数量和物流需求。请提供产品名称、数量及规格。",
+      travel: "我们协助根据需求规划中国行程。请告诉我们目的地、行程时长及人数。",
+      language: "我们根据需求提供中文学习和翻译协助。请告诉我们您的水平、翻译需求、地点及时间。",
+      general: "我们的服务包括留学、中文学习、旅行、贸易、采购、工厂寻找以及翻译。请选择适合的服务或联系我们。",
+    },
+  }[context.locale];
+  return { success: true, message: copy.intro + copy[kind], intent: routing.intent, toolsUsed: routing.tools };
 }
 
-export {
-  AI_SYSTEM_PROMPT,
-};
+export async function runAI(message: string, context: AIContext, history: AIMessage[] = []): Promise<AIResponse> {
+  const cleanMessage = message.trim();
+  const routing = buildRoutingResult(cleanMessage, context);
+  if (!cleanMessage) return { success: false, message: "Please enter a question.", intent: "unknown", toolsUsed: [] };
+  if (!OPENROUTER_API_KEY) {
+    console.error("AI provider key missing");
+    return serviceFallback(cleanMessage, context, routing);
+  }
+  const knowledge = routing.tools.includes("search_knowledge") ? formatKnowledgeResults(cleanMessage) : "";
+  const systemPrompt = buildSystemPrompt(context, routing.intent, routing.tools) + (knowledge ? `\n\n${knowledge}` : "");
+  const messages: OpenRouterMessage[] = [
+    { role: "system", content: systemPrompt }, ...historyToMessages(history), { role: "user", content: cleanMessage },
+  ];
+  try {
+    const { response, data } = await requestModel(OPENROUTER_MODEL, messages);
+    if (response.ok) {
+      const raw = data?.choices?.[0]?.message?.content;
+      const answer = typeof raw === "string" ? cleanAIAnswer(raw) : null;
+      if (answer) {
+        console.log("AI model success:", typeof data.model === "string" ? data.model : OPENROUTER_MODEL);
+        return { success: true, message: answer, intent: routing.intent, toolsUsed: routing.tools };
+      }
+    }
+    console.warn("AI provider unavailable:", response.status);
+  } catch (error) {
+    console.warn("AI request unsuccessful:", error instanceof Error ? error.name : "unknown");
+  }
+  return serviceFallback(cleanMessage, context, routing);
+}
 
 export async function runAIStream(
   message: string,

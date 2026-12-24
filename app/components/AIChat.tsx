@@ -132,9 +132,10 @@ export default function AIChat({
         headers: {
           "Content-Type": "application/json",
         },
+        signal: AbortSignal.timeout(22000),
         body: JSON.stringify({
           message: value,
-          history: nextHistory,
+          history: messages,
           context: {
             locale: language,
             pathname: window.location.pathname,
@@ -142,14 +143,9 @@ export default function AIChat({
         }),
       });
 
-      if (!response.ok) {
-        throw new Error(`AI request failed: ${response.status}`);
-      }
-
       const data = await response.json();
-
-      if (data.success === false) {
-        throw new Error(data.message || "AI request failed");
+      if (!response.ok || data.success === false) {
+        throw new Error("AI request failed");
       }
 
       const answer =
