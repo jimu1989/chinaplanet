@@ -232,7 +232,7 @@ export default async function ArticlePage({
             <div className="relative z-10 flex min-h-[520px] items-end">
               <div className="cp-container w-full pb-16 sm:pb-20">
                 <span className="text-[10px] font-semibold tracking-[0.3em] text-white/80">
-                  CHINA PLANET · ARTICLE
+                  CHINAPLANET ARABIA · ARTICLE
                 </span>
 
                 <h1 className="mt-5 max-w-4xl text-4xl font-semibold leading-tight text-white sm:text-5xl lg:text-6xl">

@@ -247,7 +247,7 @@ export default function TeamLayout({
           >
             <Image
               src="/images/china-planet-logo.png"
-              alt="China Planet"
+              alt="ChinaPlanet Arabia"
               width={200}
               height={70}
               className="h-auto w-[150px] object-contain sm:w-[180px] lg:w-[200px]"
@@ -255,7 +255,7 @@ export default function TeamLayout({
 
             <div className="hidden sm:block">
               <div className="text-sm font-semibold tracking-wide text-[#171717]">
-                CHINA PLANET
+                CHINAPLANET ARABIA
               </div>
 
               <div className="mt-0.5 text-[9px] tracking-[0.2em] text-[#a69c93]">

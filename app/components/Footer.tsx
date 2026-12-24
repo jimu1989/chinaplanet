@@ -45,8 +45,8 @@ export default function Footer({
       email: "Email",
       phone: "Phone",
       whatsappAria: "Contact us on WhatsApp",
-      emailAria: "Email China Planet",
-      phoneAria: "Call China Planet",
+      emailAria: "Email ChinaPlanet Arabia",
+      phoneAria: "Call ChinaPlanet Arabia",
       explore: "EXPLORE",
       contact: "CONTACT",
       location: "Saudi Arabia · China",
@@ -83,11 +83,11 @@ export default function Footer({
             <Link
               href={`/${language}`}
               className="group inline-flex items-center"
-              aria-label="China Planet"
+              aria-label="ChinaPlanet Arabia"
             >
               <Image
                 src="/images/china-planet-logo.png"
-                alt="China Planet"
+                alt="ChinaPlanet Arabia"
                 width={175}
                 height={62}
                 className="h-auto w-[150px] object-contain transition-transform duration-500 group-hover:scale-[1.02] sm:w-[175px]"
@@ -99,7 +99,7 @@ export default function Footer({
                 "كوكب الصين — نقرّب لك الصين، ونساعدك تبدأ رحلتك بثقة ووضوح."}
 
               {language === "en" &&
-                "China Planet — bringing China closer and helping you move forward with clarity and confidence."}
+                "ChinaPlanet Arabia — bringing China closer and helping you move forward with clarity and confidence."}
 
               {language === "zh" &&
                 "中国星球——让中国更近，帮助您更清晰、更自信地迈出下一步。"}
@@ -202,7 +202,7 @@ export default function Footer({
         {/* Bottom */}
         <div className="flex flex-col gap-5 border-t border-[var(--cp-line)] py-6 text-xs text-[var(--cp-muted-light)] md:flex-row md:items-center md:justify-between">
           <p>
-            © {new Date().getFullYear()} China Planet.{" "}
+            © {new Date().getFullYear()} ChinaPlanet Arabia.{" "}
             {language === "ar" && "جميع الحقوق محفوظة."}
             {language === "en" && "All rights reserved."}
             {language === "zh" && "版权所有。"}

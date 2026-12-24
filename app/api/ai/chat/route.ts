@@ -41,19 +41,19 @@ function buildActions(
       study: "🎓 الدراسة في الصين",
       contact: "📩 إرسال طلب",
       whatsapp: "💬 تواصل معنا",
-      services: "خدمات China Planet",
+      services: "خدمات ChinaPlanet Arabia",
     },
     en: {
       study: "🎓 Study in China",
       contact: "📩 Send a Request",
       whatsapp: "💬 Contact Us",
-      services: "China Planet Services",
+      services: "ChinaPlanet Arabia Services",
     },
     zh: {
       study: "🎓 中国留学",
       contact: "📩 提交需求",
       whatsapp: "💬 联系我们",
-      services: "China Planet 服务",
+      services: "ChinaPlanet Arabia 服务",
     },
   };
 
@@ -76,9 +76,9 @@ function buildActions(
   });
 
   const whatsappMessages = {
-    ar: "السلام عليكم، أرغب في الاستفسار عن خدمات China Planet.",
-    en: "Hello, I would like to inquire about China Planet services.",
-    zh: "您好，我想咨询 China Planet 的服务。",
+    ar: "السلام عليكم، أرغب في الاستفسار عن خدمات ChinaPlanet Arabia.",
+    en: "Hello, I would like to inquire about ChinaPlanet Arabia services.",
+    zh: "您好，我想咨询 ChinaPlanet Arabia 的服务。",
   };
 
   actions.push({

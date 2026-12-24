@@ -133,11 +133,11 @@ export default function Navbar({ language = "ar" }: { language?: Language }) {
           href={localizedPath(currentLanguage)}
           onClick={() => setOpen(false)}
           className="group shrink-0"
-          aria-label="China Planet"
+          aria-label="ChinaPlanet Arabia"
         >
           <Image
             src="/images/china-planet-logo.png"
-            alt="China Planet"
+            alt="ChinaPlanet Arabia"
             width={180}
             height={65}
             priority

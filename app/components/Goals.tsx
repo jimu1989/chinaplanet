@@ -234,7 +234,7 @@ export default function Goals({
 
           <div className="mt-8 flex items-center justify-between">
             <span className="text-[10px] font-semibold tracking-[0.24em] text-[var(--cp-muted-light)]">
-              CHINA PLANET
+              CHINAPLANET ARABIA
             </span>
 
             <div className="flex items-center gap-3 text-[var(--cp-red)]">

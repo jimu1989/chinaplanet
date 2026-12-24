@@ -44,13 +44,13 @@ export default function Testimonials({
           Icon: Compass,
         },
       ],
-      footerLabel: "CHINA PLANET",
+      footerLabel: "CHINAPLANET ARABIA",
       footerText: "الصين أقرب لما تكون الصورة أوضح.",
       region: "السعودية × الصين",
     },
 
     en: {
-      label: "WHY CHINA PLANET?",
+      label: "WHY CHINAPLANET ARABIA?",
       titleTop: "We don't just get you there.",
       titleBottom: "We make the way clearer.",
       statement:
@@ -78,7 +78,7 @@ export default function Testimonials({
           Icon: Compass,
         },
       ],
-      footerLabel: "CHINA PLANET",
+      footerLabel: "CHINAPLANET ARABIA",
       footerText: "China feels closer when the picture is clear.",
       region: "SAUDI ARABIA × CHINA",
     },
@@ -112,7 +112,7 @@ export default function Testimonials({
           Icon: Compass,
         },
       ],
-      footerLabel: "CHINA PLANET",
+      footerLabel: "CHINAPLANET ARABIA",
       footerText: "当方向更清晰，中国自然更近。",
       region: "沙特阿拉伯 × 中国",
     },
@@ -166,7 +166,7 @@ export default function Testimonials({
 
               <div className="relative z-10">
                 <span className="text-[9px] font-semibold tracking-[0.28em] text-[var(--cp-gold-light)]">
-                  CHINA PLANET
+                  CHINAPLANET ARABIA
                 </span>
 
                 <p className="mt-10 max-w-3xl text-2xl font-medium leading-[1.35] tracking-[-0.035em] text-white sm:text-3xl lg:text-4xl">

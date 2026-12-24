@@ -49,7 +49,7 @@ export default function TermsPage() {
 
           <div className="flex items-center gap-3">
             <span className="text-[9px] font-semibold tracking-[0.3em] text-[#8d8178]">
-              CHINA PLANET
+              CHINAPLANET ARABIA
             </span>
 
             <span className="h-px w-7 bg-[#d8795e]" />

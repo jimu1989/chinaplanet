@@ -1,6 +1,6 @@
 export const siteConfig = {
   name: "كوكب الصين",
-  nameEn: "China Planet",
+  nameEn: "ChinaPlanet Arabia",
 
   description:
     "كوكب الصين — خدمات متكاملة للسياحة والدراسة وتعلم اللغة الصينية والتجارة والاستيراد وخدمات الشركات بين السعودية والصين.",

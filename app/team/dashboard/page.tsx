@@ -32,7 +32,7 @@ export default async function DevelopmentPage() {
           </h1>
 
           <p className="mt-4 max-w-2xl text-sm leading-8 text-[#8a8179]">
-            مساحة العمل الخاصة بتطوير ومتابعة موقع China Planet والوظائف
+            مساحة العمل الخاصة بتطوير ومتابعة موقع ChinaPlanet Arabia والوظائف
             البرمجية والأنظمة الداخلية.
           </p>
 

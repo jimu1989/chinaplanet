@@ -47,7 +47,7 @@ export default async function DevelopmentOverviewPage() {
 
               <p className="mt-4 max-w-2xl text-sm leading-8 text-[#8a8179]">
                 مساحة مركزية لمراقبة النظام وإدارة أدوات التطوير ومتابعة
-                واجهات API والخدمات الأساسية في China Planet.
+                واجهات API والخدمات الأساسية في ChinaPlanet Arabia.
               </p>
             </div>
 

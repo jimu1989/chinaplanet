@@ -396,7 +396,7 @@ export default function RequestsClient({
         <div className="mx-auto flex max-w-[1450px] items-center justify-between gap-5 px-5 py-5">
           <div>
             <p className="text-[10px] font-semibold tracking-[0.3em] text-[#a69c93]">
-              CHINA PLANET
+              CHINAPLANET ARABIA
             </p>
 
             <h1 className="mt-2 text-2xl font-bold">

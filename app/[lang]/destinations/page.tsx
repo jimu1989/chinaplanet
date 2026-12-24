@@ -121,7 +121,7 @@ const destinations: Destination[] = [
 
 const copy = {
   ar: {
-    eyebrow: "CHINA PLANET / DESTINATIONS",
+    eyebrow: "CHINAPLANET ARABIA / DESTINATIONS",
     title: "اكتشف الصين.",
     accent: "مدينة بعد مدينة.",
     intro:
@@ -136,7 +136,7 @@ const copy = {
     contact: "تواصل معنا",
   },
   en: {
-    eyebrow: "CHINA PLANET / DESTINATIONS",
+    eyebrow: "CHINAPLANET ARABIA / DESTINATIONS",
     title: "Discover China.",
     accent: "One city at a time.",
     intro:
@@ -151,7 +151,7 @@ const copy = {
     contact: "Contact us",
   },
   zh: {
-    eyebrow: "CHINA PLANET / 目的地",
+    eyebrow: "CHINAPLANET ARABIA / 目的地",
     title: "探索中国。",
     accent: "一座城市，一种体验。",
     intro:
@@ -343,7 +343,7 @@ export default async function DestinationsPage({
       <section className="px-5 py-24 md:px-8 md:py-36">
         <div className="mx-auto max-w-[1100px] text-center">
           <p className="text-[10px] font-semibold tracking-[0.25em] text-[#c94a3d]">
-            02 / CHINA PLANET
+            02 / CHINAPLANET ARABIA
           </p>
 
           <h2 className="mt-7 text-4xl font-semibold leading-tight tracking-[-0.045em] md:text-6xl">

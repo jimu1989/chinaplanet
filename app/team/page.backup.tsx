@@ -97,7 +97,7 @@ export default async function TeamPage() {
           <div className="flex items-center justify-between gap-5">
             <Image
               src="/images/china-planet-logo.png"
-              alt="China Planet"
+              alt="ChinaPlanet Arabia"
               width={180}
               height={65}
               priority
@@ -117,7 +117,7 @@ export default async function TeamPage() {
             <div className="mb-5 h-[2px] w-10 bg-[#c94a3d]" />
 
             <p className="text-[11px] font-semibold tracking-[0.35em] text-white/45">
-              CHINA PLANET TEAM
+              CHINAPLANET ARABIA TEAM
             </p>
 
             <h1 className="mt-5 text-4xl font-bold leading-tight sm:text-5xl">
@@ -405,7 +405,7 @@ export default async function TeamPage() {
         {/* FOOTER */}
         <footer className="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-[#e4ddd5] pt-7">
           <p className="text-xs text-[#a69c93]">
-            CHINA PLANET · TEAM WORKSPACE
+            CHINAPLANET ARABIA · TEAM WORKSPACE
           </p>
 
           <div className="flex items-center gap-5">

@@ -335,7 +335,7 @@ export default async function DestinationPage({
             <div className="pointer-events-none absolute -end-20 -top-20 h-64 w-64 rounded-full bg-[#c94a3d]/20 blur-3xl" />
 
             <p className="relative text-[11px] font-semibold uppercase tracking-[0.25em] text-[#d8795e]">
-              China Planet
+              ChinaPlanet Arabia
             </p>
 
             <h2 className="relative mx-auto mt-4 max-w-[700px] text-3xl font-semibold tracking-[-0.03em] text-white md:text-5xl">

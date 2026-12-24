@@ -6,7 +6,7 @@ const sections = [
   {
     number: "01",
     title: "محتوى الموقع",
-    description: "مراجعة وتطوير النصوص والمعلومات المعروضة على موقع China Planet.",
+    description: "مراجعة وتطوير النصوص والمعلومات المعروضة على موقع ChinaPlanet Arabia.",
     status: "قيد الإدارة",
   },
   {
@@ -51,7 +51,7 @@ export default function ContentDesignPage() {
           </h1>
 
           <p className="mt-4 max-w-2xl text-sm leading-8 text-[#8a8179]">
-            مساحة العمل الخاصة بإدارة محتوى China Planet والهوية البصرية
+            مساحة العمل الخاصة بإدارة محتوى ChinaPlanet Arabia والهوية البصرية
             ومراجعة تجربة الموقع.
           </p>
 

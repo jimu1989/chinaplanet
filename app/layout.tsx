@@ -24,16 +24,16 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
 
   title: {
-    default: "كوكب الصين | China Planet",
-    template: "%s | China Planet",
+    default: "كوكب الصين | ChinaPlanet Arabia",
+    template: "%s | ChinaPlanet Arabia",
   },
 
   description:
-    "كوكب الصين | China Planet — شريكك في السفر إلى الصين، الدراسة، التجارة، الاستيراد، التوريد، والمصانع الصينية.",
+    "كوكب الصين | ChinaPlanet Arabia — شريكك في السفر إلى الصين، الدراسة، التجارة، الاستيراد، التوريد، والمصانع الصينية.",
 
   keywords: [
     "كوكب الصين",
-    "China Planet",
+    "ChinaPlanet Arabia",
     "السفر إلى الصين",
     "السياحة في الصين",
     "الدراسة في الصين",
@@ -56,7 +56,7 @@ export const metadata: Metadata = {
   creator: siteConfig.nameEn,
 
   alternates: {
-    canonical: "https://chinaplanet.vercel.app/",
+    canonical: "https://chinaplanet-arabia.vercel.app/",
     languages: {
       "ar-SA": "/ar",
       en: "/en",
@@ -69,28 +69,28 @@ export const metadata: Metadata = {
     type: "website",
     locale: "ar_SA",
     alternateLocale: ["en_US", "zh_CN"],
-    siteName: "China Planet",
-    title: "كوكب الصين | China Planet",
+    siteName: "ChinaPlanet Arabia",
+    title: "كوكب الصين | ChinaPlanet Arabia",
     description:
       "شريكك في السفر والدراسة والتجارة والاستيراد والتوريد من الصين.",
     url: "/ar",
     images: [
       {
-        url: "/brand/china-planet-logo.svg",
-        alt: "China Planet",
+        url: "/images/china-planet-logo.png",
+        alt: "ChinaPlanet Arabia",
       },
     ],
   },
 
   twitter: {
     card: "summary_large_image",
-    title: "كوكب الصين | China Planet",
+    title: "كوكب الصين | ChinaPlanet Arabia",
     description:
       "شريكك في السفر والدراسة والتجارة والاستيراد والتوريد من الصين.",
   },
 
   icons: {
-    icon: "/brand/china-planet-logo.svg",
+    icon: "/images/china-planet-logo.png",
   },
 
   robots: {

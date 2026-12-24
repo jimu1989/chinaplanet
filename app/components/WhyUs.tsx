@@ -39,7 +39,7 @@ export default function WhyUs({
       region: "CHENGDU · CHINA",
     },
     en: {
-      label: "WHY CHINA PLANET?",
+      label: "WHY CHINAPLANET ARABIA?",
       eyebrow: "SINCE 2006 · MORE THAN 20 YEARS OF EXPERIENCE",
       titleTop: "We don't just get you there.",
       titleBottom: "We help you understand the way.",
@@ -273,7 +273,7 @@ export default function WhyUs({
 
         <div className="mt-8 flex items-center justify-between">
           <span className="text-[10px] font-semibold tracking-[0.24em] text-[var(--cp-muted-light)]">
-            CHINA PLANET
+            CHINAPLANET ARABIA
           </span>
 
           <span className="text-[10px] font-semibold tracking-[0.18em] text-[var(--cp-muted-light)]">

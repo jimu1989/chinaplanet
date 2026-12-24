@@ -281,7 +281,7 @@ export default function PermissionsPage() {
         </section>
 
         <p className="mt-6 text-center text-[10px] text-[#a69c93]">
-          CHINA PLANET · TEAM CONTROL
+          CHINAPLANET ARABIA · TEAM CONTROL
         </p>
       </div>
     </main>

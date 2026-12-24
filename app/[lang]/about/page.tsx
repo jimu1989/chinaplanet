@@ -40,10 +40,10 @@ export default async function AboutPage({
 
                 <p className="mt-6 max-w-2xl text-base leading-8 text-[#786e65]">
                   {lang === "ar"
-                    ? "المؤسس والمدير التنفيذي لـChina Planet، وصاحب رحلة بدأت في الصين عام 2006 واستمرت لأكثر من 11 سنة."
+                    ? "المؤسس والمدير التنفيذي لـChinaPlanet Arabia، وصاحب رحلة بدأت في الصين عام 2006 واستمرت لأكثر من 11 سنة."
                     : lang === "zh"
-                      ? "China Planet 创始人兼首席执行官。2006年开始中国之旅，并在中国生活超过11年。"
-                      : "Founder and CEO of China Planet, whose journey in China began in 2006 and lasted more than 11 years."}
+                      ? "ChinaPlanet Arabia 创始人兼首席执行官。2006年开始中国之旅，并在中国生活超过11年。"
+                      : "Founder and CEO of ChinaPlanet Arabia, whose journey in China began in 2006 and lasted more than 11 years."}
                 </p>
               </div>
 

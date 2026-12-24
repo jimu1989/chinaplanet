@@ -120,7 +120,7 @@ export default function Services({
 
             <div className="mt-8 flex items-center gap-3">
               <span className="text-[9px] font-semibold tracking-[0.28em] text-[var(--cp-muted-light)]">
-                CHINA PLANET
+                CHINAPLANET ARABIA
               </span>
 
               <span className="h-px w-10 bg-[var(--cp-line-dark)]" />

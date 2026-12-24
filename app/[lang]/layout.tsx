@@ -6,7 +6,7 @@ import BackToTop from "../components/BackToTop";
 import Navbar from "../components/Navbar";
 
 export const metadata: Metadata = {
-  title: "كوكب الصين | China Planet",
+  title: "كوكب الصين | ChinaPlanet Arabia",
   description:
     "نقرّب لك الصين، من السفر والدراسة واللغة إلى التجارة والأعمال.",
 };

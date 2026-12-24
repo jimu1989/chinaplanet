@@ -39,8 +39,8 @@ const content = {
     brandTitle: "أقرب مما",
     brandTitle2: "تتخيل.",
     brandDescription:
-      "حسابك هو بوابتك للوصول إلى تجربة China Planet والخدمات التي سنقدمها لك مستقبلًا.",
-    member: "عضو China Planet",
+      "حسابك هو بوابتك للوصول إلى تجربة ChinaPlanet Arabia والخدمات التي سنقدمها لك مستقبلًا.",
+    member: "عضو ChinaPlanet Arabia",
   },
 
   en: {
@@ -75,8 +75,8 @@ const content = {
     brandTitle: "Closer than",
     brandTitle2: "you imagine.",
     brandDescription:
-      "Your account is your gateway to the China Planet experience and the services we will offer you in the future.",
-    member: "China Planet Member",
+      "Your account is your gateway to the ChinaPlanet Arabia experience and the services we will offer you in the future.",
+    member: "ChinaPlanet Arabia Member",
   },
 
   zh: {
@@ -111,8 +111,8 @@ const content = {
     brandTitle: "比您想象的",
     brandTitle2: "更近。",
     brandDescription:
-      "您的账户是进入 China Planet 体验以及未来会员服务的入口。",
-    member: "China Planet 会员",
+      "您的账户是进入 ChinaPlanet Arabia 体验以及未来会员服务的入口。",
+    member: "ChinaPlanet Arabia 会员",
   },
 } as const;
 
@@ -183,7 +183,7 @@ export default async function AccountPage() {
           <Link href={homeHref} aria-label={t.backHome}>
             <Image
               src="/images/china-planet-logo.png"
-              alt="China Planet"
+              alt="ChinaPlanet Arabia"
               width={180}
               height={65}
               priority
@@ -196,10 +196,10 @@ export default async function AccountPage() {
         <section className="mb-12">
           <p className="text-sm font-medium text-[#8a8179]">
             {t.welcome} {name}، {lang === "ar"
-              ? "في مساحتك الخاصة داخل China Planet."
+              ? "في مساحتك الخاصة داخل ChinaPlanet Arabia."
               : lang === "en"
-                ? "to your private space inside China Planet."
-                : "欢迎进入您的 China Planet 专属空间。"}
+                ? "to your private space inside ChinaPlanet Arabia."
+                : "欢迎进入您的 ChinaPlanet Arabia 专属空间。"}
           </p>
 
           <p className="mt-2 text-sm leading-7 text-[#8a8179]">
@@ -220,7 +220,7 @@ export default async function AccountPage() {
             <div className="relative z-10 flex h-full flex-col">
 
               <p className="text-[11px] font-semibold tracking-[0.35em] text-white/45">
-                CHINA PLANET
+                CHINAPLANET ARABIA
               </p>
 
               <h2 className="mt-12 max-w-[300px] text-4xl font-bold leading-[1.35]">

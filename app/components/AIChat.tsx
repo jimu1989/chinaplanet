@@ -17,7 +17,7 @@ type Message = {
 
 const content = {
   ar: {
-    eyebrow: "CHINA PLANET AI",
+    eyebrow: "CHINAPLANET ARABIA AI",
     title: "عندك سؤال عن الصين؟",
     accent: "اسأل كوكب الصين.",
     placeholder: "اكتب سؤالك...",
@@ -37,9 +37,9 @@ const content = {
   },
 
   en: {
-    eyebrow: "CHINA PLANET AI",
+    eyebrow: "CHINAPLANET ARABIA AI",
     title: "Have a question about China?",
-    accent: "Ask China Planet.",
+    accent: "Ask ChinaPlanet Arabia.",
     placeholder: "Ask your question...",
     send: "Send",
     thinking: "Thinking...",
@@ -50,14 +50,14 @@ const content = {
       "Travel to China",
     ],
     welcome:
-      "Welcome to China Planet. How can we help with your question about China?",
+      "Welcome to ChinaPlanet Arabia. How can we help with your question about China?",
     error: "Something went wrong. Please try again.",
-    open: "Ask China Planet",
+    open: "Ask ChinaPlanet Arabia",
     close: "Close assistant",
   },
 
   zh: {
-    eyebrow: "CHINA PLANET AI",
+    eyebrow: "CHINAPLANET ARABIA AI",
     title: "对中国有疑问？",
     accent: "问问中国星球。",
     placeholder: "请输入您的问题...",

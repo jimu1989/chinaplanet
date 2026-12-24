@@ -13,7 +13,7 @@ import { translations, type Language } from "../lib/i18n";
 const registerTranslations = {
   ar: {
     welcome:
-      "أنشئ حسابك وابدأ تجربتك مع China Planet. كل ما تحتاجه للوصول إلى الصين، في مكان واحد.",
+      "أنشئ حسابك وابدأ تجربتك مع ChinaPlanet Arabia. كل ما تحتاجه للوصول إلى الصين، في مكان واحد.",
     home: "← العودة إلى الرئيسية",
     name: "الاسم",
     email: "البريد الإلكتروني",
@@ -26,7 +26,7 @@ const registerTranslations = {
   },
   en: {
     welcome:
-      "Create your account and start your China Planet experience. Everything you need to reach China, all in one place.",
+      "Create your account and start your ChinaPlanet Arabia experience. Everything you need to reach China, all in one place.",
     home: "← Back to home",
     name: "Name",
     email: "Email address",
@@ -40,7 +40,7 @@ const registerTranslations = {
   },
   zh: {
     welcome:
-      "创建您的账户，开启 China Planet 体验。您前往中国所需的一切，都在这里。",
+      "创建您的账户，开启 ChinaPlanet Arabia 体验。您前往中国所需的一切，都在这里。",
     home: "← 返回首页",
     name: "姓名",
     email: "电子邮箱",
@@ -185,7 +185,7 @@ export default function RegisterPage() {
           <div className="relative hidden min-h-[650px] overflow-hidden bg-[#171717] lg:block">
             <Image
               src="/images/hero-china.png"
-              alt="China Planet"
+              alt="ChinaPlanet Arabia"
               fill
               sizes="(min-width: 1024px) 50vw, 0px"
               className="object-cover opacity-55"
@@ -196,7 +196,7 @@ export default function RegisterPage() {
             <div className="relative flex h-full flex-col justify-between p-10 text-white">
               <Image
                 src="/images/china-planet-logo.png"
-                alt="China Planet"
+                alt="ChinaPlanet Arabia"
                 width={180}
                 height={62}
                 className="h-[62px] w-[180px] object-contain object-right"

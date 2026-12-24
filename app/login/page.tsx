@@ -122,7 +122,7 @@ export default function LoginPage() {
             <div className="relative flex h-full flex-col justify-between p-10 text-white">
               <Image
                 src="/images/china-planet-logo.png"
-                alt="China Planet"
+                alt="ChinaPlanet Arabia"
                 width={180}
                 height={62}
                 className="h-[62px] w-[180px] object-contain object-right"

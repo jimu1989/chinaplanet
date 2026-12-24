@@ -66,7 +66,7 @@ export default async function ServicePage({
           <div className="relative z-10 flex min-h-[500px] items-end">
             <div className="cp-container w-full pb-16 sm:pb-20">
               <span className="text-[10px] font-semibold tracking-[0.3em] text-white/80">
-                CHINA PLANET
+                CHINAPLANET ARABIA
               </span>
 
               <h1 className="mt-4 max-w-4xl text-4xl font-semibold leading-tight text-white sm:text-5xl lg:text-6xl">
@@ -121,7 +121,7 @@ export default async function ServicePage({
                     <div className="absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-transparent" />
 
                     <span className="absolute bottom-5 right-5 rounded-full border border-white/30 bg-black/20 px-4 py-2 text-[10px] font-semibold tracking-[0.18em] text-white backdrop-blur-md">
-                      CHINA PLANET
+                      CHINAPLANET ARABIA
                     </span>
                   </div>
 

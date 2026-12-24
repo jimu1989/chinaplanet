@@ -107,7 +107,7 @@ export default function PageTransition() {
         <div className="relative h-[78px] w-[185px] sm:h-[88px] sm:w-[210px]">
           <Image
             src="/images/china-planet-logo.png"
-            alt="China Planet"
+            alt="ChinaPlanet Arabia"
             fill
             priority
             sizes="210px"
@@ -116,7 +116,7 @@ export default function PageTransition() {
         </div>
 
         <p className="absolute top-[calc(100%+24px)] whitespace-nowrap text-[9px] font-semibold tracking-[0.35em] text-[var(--cp-muted)]">
-          CHINA PLANET
+          CHINAPLANET ARABIA
         </p>
       </div>
     </div>

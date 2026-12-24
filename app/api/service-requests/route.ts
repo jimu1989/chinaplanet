@@ -107,7 +107,7 @@ function emailShell({
                   line-height:1.4;
                 "
               >
-                CHINA PLANET
+                CHINAPLANET ARABIA
               </div>
 
               <div
@@ -132,7 +132,7 @@ function emailShell({
                   line-height:1.5;
                 "
               >
-                China Planet
+                ChinaPlanet Arabia
               </div>
 
               <div
@@ -163,7 +163,7 @@ function emailShell({
             >
               <img
                 src="cid:china-planet-logo"
-                alt="China Planet"
+                alt="ChinaPlanet Arabia"
                 width="105"
                 style="
                   display:block;
@@ -234,7 +234,7 @@ function emailShell({
               line-height:1.8;
             "
           >
-            تم إنشاء هذا البريد تلقائيًا من موقع China Planet.
+            تم إنشاء هذا البريد تلقائيًا من موقع ChinaPlanet Arabia.
           </div>
         </div>
 
@@ -634,7 +634,7 @@ export async function POST(request: Request) {
         `;
 
         const result = await resend.emails.send({
-          from: "China Planet <onboarding@resend.dev>",
+          from: "ChinaPlanet Arabia <onboarding@resend.dev>",
           to: [adminEmail],
           replyTo: email || undefined,
           subject: `طلب خدمة جديد - ${name}`,
@@ -759,7 +759,7 @@ export async function POST(request: Request) {
               `;
 
               const customerResult = await resend.emails.send({
-                from: "China Planet <onboarding@resend.dev>",
+                from: "ChinaPlanet Arabia <onboarding@resend.dev>",
                 to: [email],
                 subject: "تم استلام طلبك - كوكب الصين",
                 html: emailShell({

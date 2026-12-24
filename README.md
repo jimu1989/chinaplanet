@@ -1,2 +1,2 @@
-# chinaplanet
-Official website for China Planet (ChinaPlanet.sa) - Tourism, Study, Chinese Language, Trade &amp; Business Services.
+# chinaplanet-arabia
+Official website for ChinaPlanet Arabia (chinaplanet-arabia.vercel.app) - Tourism, Study, Chinese Language, Trade &amp; Business Services.

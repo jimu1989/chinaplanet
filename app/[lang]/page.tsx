@@ -15,18 +15,18 @@ import {
   type Language,
 } from "../lib/i18n";
 
-const baseUrl = "https://chinaplanet.vercel.app";
+const baseUrl = "https://chinaplanet-arabia.vercel.app";
 
 const seo = {
   ar: {
-    title: "الصين كوكب | السفر والسياحة والدراسة والتجارة في الصين",
+    title: "كوكب الصين | السفر والسياحة والدراسة والتجارة في الصين",
     description:
-      "الصين كوكب يساعدك في السفر إلى الصين والسياحة والدراسة والتجارة والاستيراد والتعامل مع المصانع والأسواق الصينية.",
+      "كوكب الصين يساعدك في السفر إلى الصين والسياحة والدراسة والتجارة والاستيراد والتعامل مع المصانع والأسواق الصينية.",
   },
   en: {
-    title: "China Planet | Travel, Study, Trade & Business in China",
+    title: "Travel, Study, Trade & Business in China",
     description:
-      "China Planet helps you travel, study, trade, import, and build business opportunities with China.",
+      "ChinaPlanet Arabia helps you travel, study, trade, import, and build business opportunities with China.",
   },
   zh: {
     title: "中国星球 | 中国旅游、留学、贸易与商业服务",
@@ -72,7 +72,7 @@ export async function generateMetadata({
       url: `${baseUrl}/${language}`,
       title: current.title,
       description: current.description,
-      siteName: "China Planet",
+      siteName: "ChinaPlanet Arabia",
       locale:
         language === "ar"
           ? "ar_SA"
@@ -113,7 +113,7 @@ export default async function LocalizedHomePage({
         {/* 03 — DESTINATIONS */}
         <Destinations language={language} />
 
-        {/* 04 — WHY CHINA PLANET */}
+        {/* 04 — WHY CHINAPLANET ARABIA */}
 
         {/* 05 — EXPERIENCE / PROCESS */}
         <Goals language={language} />

@@ -12,7 +12,7 @@ const content = {
     intro:
       "رحلة بدأت مع الصين في 2006، وعشت تفاصيلها لأكثر من 11 سنة. تعلّمت اللغة، درست، عملت، وخرجت من التجربة بفهم أعمق للطريق بين السعودية والصين.",
     founderMark: "FOUNDER",
-    orbit: "CHINA PLANET",
+    orbit: "CHINAPLANET ARABIA",
     since: "2006 — NOW",
     portrait: "الصورة الشخصية",
     portraitNote: "نترك هذا المكان للصورة الرسمية للمؤسس",
@@ -29,27 +29,27 @@ const content = {
     expertiseText:
       "مع الوقت، فهمت أن أصعب شيء في الصين ليس البعد الجغرافي. أحيانًا المشكلة ببساطة أن الطريق غير واضح: من أين تبدأ؟ من تسأل؟ كيف تتواصل؟ وكيف تتحول الرغبة إلى خطوة عملية؟",
     chinaPlanetLabel: "ولهذا وُلدت",
-    chinaPlanetTitle: "China Planet.",
+    chinaPlanetTitle: "ChinaPlanet Arabia.",
     chinaPlanetText:
-      "أسست China Planet لأجمع هذه التجربة في مكان واحد. منصة تجعل الصين أقرب وأكثر وضوحًا لمن يريد السفر، الدراسة، تعلم اللغة، التجارة، أو الوصول إلى المصانع والعلاقات المناسبة.",
+      "أسست ChinaPlanet Arabia لأجمع هذه التجربة في مكان واحد. منصة تجعل الصين أقرب وأكثر وضوحًا لمن يريد السفر، الدراسة، تعلم اللغة، التجارة، أو الوصول إلى المصانع والعلاقات المناسبة.",
     roleLabel: "اليوم",
-    roleTitle: "مؤسس China Planet ومديرها التنفيذي.",
+    roleTitle: "مؤسس ChinaPlanet Arabia ومديرها التنفيذي.",
     roleText:
-      "أنا مؤسس China Planet ومديرها التنفيذي، ومؤسس الموقع ومبرمجه ومطوره. هذه المنصة ليست فكرة نظرية بالنسبة لي؛ هي امتداد لسنوات عشتها بنفسي بين السعودية والصين.",
+      "أنا مؤسس ChinaPlanet Arabia ومديرها التنفيذي، ومؤسس الموقع ومبرمجه ومطوره. هذه المنصة ليست فكرة نظرية بالنسبة لي؛ هي امتداد لسنوات عشتها بنفسي بين السعودية والصين.",
     close:
       "الصين ليست بعيدة عندما تعرف الطريق.",
     cta: "اكتشف كوكب الصين",
   },
 
   en: {
-    back: "About China Planet",
+    back: "About ChinaPlanet Arabia",
     eyebrow: "FOUNDER & CEO",
     name: "Engineer & Trainer",
     nameAccent: "Jameel Khonkar.",
     intro:
       "A journey that began with China in 2006. I lived there for more than 11 years, learned the language, studied, worked, and came away with a deeper understanding of the path between Saudi Arabia and China.",
     founderMark: "FOUNDER",
-    orbit: "CHINA PLANET",
+    orbit: "CHINAPLANET ARABIA",
     since: "2006 — NOW",
     portrait: "PORTRAIT",
     portraitNote: "Reserved for the founder's official portrait",
@@ -66,16 +66,16 @@ const content = {
     expertiseText:
       "Over time, I realized that the hardest part of China is not always the distance. Sometimes the problem is simply that the path is unclear: Where do you start? Who do you ask? How do you communicate? And how do you turn interest into a practical next step?",
     chinaPlanetLabel: "THAT IS WHY",
-    chinaPlanetTitle: "China Planet was born.",
+    chinaPlanetTitle: "ChinaPlanet Arabia was born.",
     chinaPlanetText:
-      "I founded China Planet to bring that experience together in one place. A platform that makes China closer and easier to navigate for people who want to travel, study, learn Chinese, trade, or connect with the right factories and relationships.",
+      "I founded ChinaPlanet Arabia to bring that experience together in one place. A platform that makes China closer and easier to navigate for people who want to travel, study, learn Chinese, trade, or connect with the right factories and relationships.",
     roleLabel: "TODAY",
-    roleTitle: "Founder & CEO of China Planet.",
+    roleTitle: "Founder & CEO of ChinaPlanet Arabia.",
     roleText:
-      "I am the founder and CEO of China Planet, and the founder, programmer, and developer of this website. The platform is not a theoretical idea to me; it is an extension of the years I have personally lived between Saudi Arabia and China.",
+      "I am the founder and CEO of ChinaPlanet Arabia, and the founder, programmer, and developer of this website. The platform is not a theoretical idea to me; it is an extension of the years I have personally lived between Saudi Arabia and China.",
     close:
       "China feels closer when you understand the way.",
-    cta: "Explore China Planet",
+    cta: "Explore ChinaPlanet Arabia",
   },
 
   zh: {
@@ -86,7 +86,7 @@ const content = {
     intro:
       "一段始于2006年的中国之旅。我在中国生活了11年以上，学习中文、完成学业，并深入了解沙特与中国之间真正的沟通与连接方式。",
     founderMark: "FOUNDER",
-    orbit: "CHINA PLANET",
+    orbit: "CHINAPLANET ARABIA",
     since: "2006 — 至今",
     portrait: "创始人照片",
     portraitNote: "这里将放置创始人的正式照片",
@@ -103,13 +103,13 @@ const content = {
     expertiseText:
       "慢慢地我发现，中国真正困难的地方不一定是距离，而是路径是否清晰：从哪里开始？应该问谁？如何沟通？怎样把兴趣真正变成下一步可以执行的事情？",
     chinaPlanetLabel: "因此",
-    chinaPlanetTitle: "China Planet 诞生了。",
+    chinaPlanetTitle: "ChinaPlanet Arabia 诞生了。",
     chinaPlanetText:
-      "我创立 China Planet，希望把这些经历真正整合起来。让旅行、留学、中文学习、贸易、寻找工厂以及建立可靠关系，都拥有更加清晰的入口。",
+      "我创立 ChinaPlanet Arabia，希望把这些经历真正整合起来。让旅行、留学、中文学习、贸易、寻找工厂以及建立可靠关系，都拥有更加清晰的入口。",
     roleLabel: "现在",
-    roleTitle: "China Planet 创始人兼首席执行官。",
+    roleTitle: "ChinaPlanet Arabia 创始人兼首席执行官。",
     roleText:
-      "我是 China Planet 的创始人兼首席执行官，也是这个网站的创始人、程序员和开发者。这个平台并不是一个抽象的想法，而是我多年生活在沙特与中国之间的经历延伸。",
+      "我是 ChinaPlanet Arabia 的创始人兼首席执行官，也是这个网站的创始人、程序员和开发者。这个平台并不是一个抽象的想法，而是我多年生活在沙特与中国之间的经历延伸。",
     close:
       "真正了解路线，中国就不会遥远。",
     cta: "探索中国星球",
@@ -188,7 +188,7 @@ export default async function FounderPage({
 
                     <Image
                       src="/images/china-planet-logo.png"
-                      alt="China Planet"
+                      alt="ChinaPlanet Arabia"
                       width={250}
                       height={250}
                       priority
@@ -288,7 +288,7 @@ export default async function FounderPage({
         </section>
 
         {/* =====================================================
-            CHINA PLANET
+            CHINAPLANET ARABIA
            ===================================================== */}
         <section className="relative overflow-hidden bg-[#40372f] text-[#fbf9f5]">
           <div className="absolute -start-48 -top-20 h-[500px] w-[500px] rounded-full border border-[#d6bd94]/10" />

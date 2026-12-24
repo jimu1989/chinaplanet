@@ -20,20 +20,20 @@ const content = {
     secondary: "تحدث معنا",
     more: "اكتشف المزيد",
     label: "السعودية × الصين",
-    orbit: "CHINA PLANET",
+    orbit: "CHINAPLANET ARABIA",
     since: "2006 — الآن",
   },
 
   en: {
     title: "China?",
-    highlight: "China Planet brings it closer.",
+    highlight: "ChinaPlanet Arabia brings it closer.",
     description:
       "From Saudi Arabia to China, we shorten the distance between you and real opportunities through local expertise, trusted connections, and tailored services.",
     primary: "Explore services",
     secondary: "Talk to us",
     more: "Discover more",
     label: "Saudi Arabia × China",
-    orbit: "CHINA PLANET",
+    orbit: "CHINAPLANET ARABIA",
     since: "2006 — NOW",
   },
 
@@ -46,7 +46,7 @@ const content = {
     secondary: "联系我们",
     more: "探索更多",
     label: "沙特 × 中国",
-    orbit: "CHINA PLANET",
+    orbit: "CHINAPLANET ARABIA",
     since: "2006 — 至今",
   },
 };
@@ -56,9 +56,9 @@ export default function Hero({ language }: HeroProps) {
   const t = content[language];
 
   const whatsappMessages = {
-    ar: "مرحباً، أريد الاستفسار عن خدمات China Planet",
-    en: "Hello, I would like to inquire about China Planet services",
-    zh: "你好，我想咨询 China Planet 的服务",
+    ar: "مرحباً، أريد الاستفسار عن خدمات ChinaPlanet Arabia",
+    en: "Hello, I would like to inquire about ChinaPlanet Arabia services",
+    zh: "你好，我想咨询 ChinaPlanet Arabia 的服务",
   };
 
   const whatsappUrl = `https://wa.me/${
@@ -154,7 +154,7 @@ export default function Hero({ language }: HeroProps) {
 
           <Image
             src="/images/china-planet-logo.png"
-            alt="China Planet"
+            alt="ChinaPlanet Arabia"
             width={230}
             height={230}
             priority
@@ -357,7 +357,7 @@ export default function Hero({ language }: HeroProps) {
 
                 <Image
                   src="/images/china-planet-logo.png"
-                  alt="China Planet"
+                  alt="ChinaPlanet Arabia"
                   width={250}
                   height={250}
                   className="relative z-10 h-auto w-[92px] object-contain sm:w-[112px] lg:w-[135px]"
@@ -397,7 +397,7 @@ export default function Hero({ language }: HeroProps) {
             className="mt-10 flex items-center justify-between border-t border-white/10 pt-5"
           >
             <span className="text-[9px] uppercase tracking-[0.3em] text-white/30">
-              CHINA PLANET
+              CHINAPLANET ARABIA
             </span>
 
             <Link

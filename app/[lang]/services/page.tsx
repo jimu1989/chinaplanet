@@ -13,9 +13,9 @@ const seo = {
       "اكتشف خدمات كوكب الصين في السفر والدراسة والتجارة والاستيراد والتوريد والتعامل مع السوق الصيني.",
   },
   en: {
-    title: "Our Services | China Planet",
+    title: "Our Services",
     description:
-      "Discover China Planet services for travel, study, trade, import, sourcing, and business in China.",
+      "Discover ChinaPlanet Arabia services for travel, study, trade, import, sourcing, and business in China.",
   },
   zh: {
     title: "我们的服务 | 中国星球",

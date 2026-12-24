@@ -260,7 +260,7 @@ export const translations = {
       home: "Home",
       services: "Services",
       destinations: "Destinations",
-      whyUs: "Why China Planet?",
+      whyUs: "Why ChinaPlanet Arabia?",
       contact: "Contact Us",
       login: "Login",
       team: "Team Login",
@@ -280,7 +280,7 @@ export const translations = {
       title: "Your Trusted Partner in China",
       description:
         "Clear and carefully designed services that help individuals and businesses access China with confidence.",
-      logoAlt: "China Planet logo",
+      logoAlt: "ChinaPlanet Arabia logo",
       more: "Learn More",
       explore: "Explore Our Services",
 
@@ -310,7 +310,7 @@ export const translations = {
     },
 
     whyUs: {
-      label: "Why China Planet?",
+      label: "Why ChinaPlanet Arabia?",
     },
 
     destinations: {
@@ -353,12 +353,12 @@ export const translations = {
 
     auth: {
       loginBrandDescription:
-        "Sign in to access your account and your personalized China Planet experience.",
+        "Sign in to access your account and your personalized ChinaPlanet Arabia experience.",
 
       backHome: "← Back to home",
 
       welcomeBack: "Welcome back",
-      toChinaPlanet: "to China Planet",
+      toChinaPlanet: "to ChinaPlanet Arabia",
 
       loginTitle: "Login",
       loginDescription:
@@ -377,7 +377,7 @@ export const translations = {
 
       registerTitle: "Create Account",
       registerDescription:
-        "Create your China Planet account and enjoy a smoother experience.",
+        "Create your ChinaPlanet Arabia account and enjoy a smoother experience.",
 
       name: "Name",
       fullName: "Your full name",
@@ -448,7 +448,7 @@ export const translations = {
       teamSpace: "to the team workspace",
 
       teamBrandDescription:
-        "A private workspace for the China Planet team to manage the project and develop services, content, and the overall experience.",
+        "A private workspace for the ChinaPlanet Arabia team to manage the project and develop services, content, and the overall experience.",
 
       teamLoginLoading: "Checking...",
       teamLogin: "Team Login",

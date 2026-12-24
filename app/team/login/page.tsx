@@ -121,7 +121,7 @@ export default function TeamLoginPage() {
 
               <Image
                 src="/images/china-planet-logo.png"
-                alt="China Planet"
+                alt="ChinaPlanet Arabia"
                 width={180}
                 height={62}
                 priority
@@ -132,7 +132,7 @@ export default function TeamLoginPage() {
                 <div className="mb-5 h-[2px] w-10 bg-[#c94a3d]" />
 
                 <p className="mb-4 text-[11px] font-semibold tracking-[0.35em] text-white/45">
-                  CHINA PLANET TEAM
+                  CHINAPLANET ARABIA TEAM
                 </p>
 
                 <h1 className="max-w-[430px] text-4xl font-bold leading-tight">
