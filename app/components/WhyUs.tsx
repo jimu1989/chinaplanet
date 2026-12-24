@@ -11,84 +11,84 @@ export default function WhyUs({
 
   const content = {
     ar: {
-      label: "ليش كوكب الصين؟",
-      eyebrow: "منذ 2006 · خبرة تمتد لأكثر من 20 عامًا",
-      titleTop: "مو بس نوصلك.",
-      titleBottom: "نفهمك الطريق.",
+      label: "عن ChinaPlanet Arabia",
+      eyebrow: "خبرة المؤسس في الصين منذ مايو 2006",
+      titleTop: "خبرتنا في الصين",
+      titleBottom: "منذ 2006",
       description:
-        "نعرف الصين من الداخل، ونعرف كيف نترجم احتياجك إلى خطوة واضحة. من السعودية إلى الصين، نقرّب لك الصورة والعلاقات والفرص.",
+        "بدأت رحلة المؤسس في الصين عام 2006، وتشمل الدراسة واللغة والثقافة والأعمال. نقدم خدمات للأفراد والشركات بين السعودية والصين.",
       experience: "20+",
       experienceLabel: "عامًا من الخبرة والارتباط بالصين",
       since: "2006",
       sinceLabel: "البداية",
       bridge: "السعودية × الصين",
       bridgeText:
-        "خبرة محلية هنا، ومعرفة عملية هناك. وهذا هو الفرق.",
+        "معرفة مباشرة باللغة الصينية والثقافة والبيئة التعليمية والتجارية.",
       education: "التعليم",
       educationText:
         "نفهم الجامعات والبيئة التعليمية والمسارات التي تناسب الطالب.",
       business: "الأعمال",
       businessText:
         "نفهم السوق والتواصل والعلاقات التي تحتاجها لتتحرك بثقة.",
-      button: "تعرف علينا أكثر",
-      visionLabel: "نظرة أبعد",
-      visionTitle: "نبني جسورًا تستمر.",
+      button: "تعرف على المؤسس",
+      visionLabel: "رؤيتنا",
+      visionTitle: "التعاون السعودي الصيني",
       visionText:
         "العلاقة بين السعودية والصين تكبر كل يوم. ونحن نرى فرصًا أكبر في التعليم والتجارة والاستثمار والتبادل الثقافي.",
       imageAlt: "منظر من تشنغدو في الصين",
       region: "CHENGDU · CHINA",
     },
     en: {
-      label: "WHY CHINAPLANET ARABIA?",
-      eyebrow: "SINCE 2006 · MORE THAN 20 YEARS OF EXPERIENCE",
-      titleTop: "We don't just get you there.",
-      titleBottom: "We help you understand the way.",
+      label: "ABOUT CHINAPLANET ARABIA",
+      eyebrow: "FOUNDER’S CHINA EXPERIENCE SINCE MAY 2006",
+      titleTop: "Our China experience",
+      titleBottom: "Since 2006",
       description:
-        "We know China from the inside, and we know how to turn what you need into a clear next step. From Saudi Arabia to China, we make the picture, relationships, and opportunities easier to navigate.",
+        "The founder’s China journey began in 2006, spanning education, language, culture and business. We provide services to individuals and companies between Saudi Arabia and China.",
       experience: "20+",
       experienceLabel: "Years of experience and connection with China",
       since: "2006",
       sinceLabel: "Started",
       bridge: "SAUDI ARABIA × CHINA",
       bridgeText:
-        "Local understanding here. Practical knowledge there. That is the difference.",
+        "Firsthand knowledge of Chinese language, culture, education and business.",
       education: "Education",
       educationText:
         "We understand universities, the educational environment, and the right paths for students.",
       business: "Business",
       businessText:
         "We understand the market, communication, and relationships you need to move with confidence.",
-      button: "Learn More About Us",
-      visionLabel: "LOOKING AHEAD",
-      visionTitle: "Building bridges that last.",
+      button: "Meet the founder",
+      visionLabel: "OUR VISION",
+      visionTitle: "Saudi–China cooperation",
       visionText:
         "The relationship between Saudi Arabia and China continues to grow, creating bigger opportunities across education, trade, investment, and cultural exchange.",
       imageAlt: "A view of Chengdu, China",
       region: "CHENGDU · CHINA",
     },
     zh: {
-      label: "为什么选择中国星球？",
-      eyebrow: "始于2006年 · 20多年中国经验",
-      titleTop: "我们不只是带您到达。",
-      titleBottom: "我们更懂该怎么走。",
+      label: "关于 ChinaPlanet Arabia",
+      eyebrow: "创始人自2006年5月起的中国经历",
+      titleTop: "我们的中国经验",
+      titleBottom: "始于2006年",
       description:
-        "我们深入了解中国，也知道如何把您的需求转化为清晰的下一步。从沙特到中国，让信息、关系与机会更容易被理解与连接。",
+        "创始人的中国之旅始于2006年，涉及教育、语言、文化及商务。我们为沙特和中国之间的个人及企业提供服务。",
       experience: "20+",
       experienceLabel: "年中国经验与连接",
       since: "2006",
       sinceLabel: "始于",
       bridge: "沙特 × 中国",
       bridgeText:
-        "连接沙特本地理解与中国市场实践，这就是我们的不同。",
+        "对中文、文化、教育及商务环境的亲身了解。",
       education: "教育",
       educationText:
         "深入了解中国高校、教育环境以及适合学生的发展路径。",
       business: "商业",
       businessText:
         "理解中国市场、沟通方式以及建立商业关系所需要的实际经验。",
-      button: "了解更多",
-      visionLabel: "面向未来",
-      visionTitle: "连接持续发生的机会。",
+      button: "认识创始人",
+      visionLabel: "我们的愿景",
+      visionTitle: "沙中合作",
       visionText:
         "沙特与中国的关系不断深入，在教育、贸易、投资与文化交流领域带来更多机会。",
       imageAlt: "中国成都风景",
@@ -109,7 +109,7 @@ export default function WhyUs({
         className="pointer-events-none absolute -end-40 top-0 h-[500px] w-[500px] rounded-full bg-[var(--cp-red-soft)]/[0.045] blur-3xl"
       />
 
-      <div className="cp-editorial-container relative z-10 py-24 sm:py-28 lg:py-32">
+      <div className="cp-editorial-container relative z-10 pb-10 pt-28 sm:pb-14 lg:pt-32">
         <div className="flex flex-col gap-6 border-t border-[var(--cp-line)] pt-8 sm:flex-row sm:items-end sm:justify-between">
           <div className="flex items-center gap-3 text-[var(--cp-red)]">
             <span className="h-px w-12 bg-current" />
@@ -125,7 +125,7 @@ export default function WhyUs({
 
         <div className="mt-10 grid gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-20">
           <div>
-            <h2 className="max-w-4xl text-[clamp(3.5rem,8vw,7.6rem)] font-semibold leading-[0.88] tracking-[-0.08em]">
+            <h2 className="max-w-4xl text-[clamp(2.3rem,5vw,4.6rem)] font-semibold leading-tight">
               <span className="block">{c.titleTop}</span>
               <span className="mt-3 block text-[var(--cp-red-soft)]">
                 {c.titleBottom}
@@ -138,7 +138,7 @@ export default function WhyUs({
           </div>
 
           <div className="relative lg:pt-12">
-            <div className="relative overflow-hidden bg-[var(--cp-brown-deep)] px-7 py-8 sm:px-10 sm:py-10">
+            <div className="relative overflow-hidden bg-[var(--cp-brown-deep)] px-7 py-6 sm:px-8 sm:py-7">
               <div
                 aria-hidden="true"
                 className="absolute -bottom-20 -end-12 text-[190px] font-semibold leading-none tracking-[-0.1em] text-white/[0.035]"
@@ -163,17 +163,17 @@ export default function WhyUs({
                   </span>
                 </div>
 
-                <div className="mt-20">
+                <div className="mt-10">
                   <span className="text-[clamp(6rem,12vw,10rem)] font-semibold leading-[0.7] tracking-[-0.1em] text-white">
                     {c.experience}
                   </span>
 
-                  <p className="mt-8 max-w-sm text-sm leading-7 text-white/60">
+                  <p className="mt-4 max-w-sm text-sm leading-7 text-white/60">
                     {c.experienceLabel}
                   </p>
                 </div>
 
-                <div className="mt-10 h-px bg-white/10" />
+                <div className="mt-5 h-px bg-white/10" />
 
                 <p className="mt-5 max-w-sm text-xs leading-7 text-white/40">
                   {c.bridgeText}
@@ -185,8 +185,8 @@ export default function WhyUs({
           </div>
         </div>
 
-        <div className="mt-20 grid gap-8 lg:grid-cols-[0.52fr_1.48fr]">
-          <div className="relative min-h-[440px] overflow-hidden bg-[var(--cp-brown-deep)]">
+        <div className="mt-10 grid gap-8 lg:grid-cols-[0.52fr_1.48fr]">
+          <div className="relative min-h-[230px] overflow-hidden bg-[var(--cp-brown-deep)]">
             <Image
               src="/cities/chengdu.jpg"
               alt={c.imageAlt}
@@ -212,7 +212,7 @@ export default function WhyUs({
                 </p>
 
                 <Link
-                  href={`/${language}/about`}
+                  href={`/${language}/about/founder`}
                   className="group mt-10 inline-flex items-center gap-4 border-b border-[var(--cp-brown)] pb-3 text-[11px] font-semibold tracking-[0.14em] text-[var(--cp-brown)] transition-colors hover:border-[var(--cp-red)] hover:text-[var(--cp-red)]"
                 >
                   {c.button}
@@ -255,7 +255,7 @@ export default function WhyUs({
           </div>
         </div>
 
-        <div className="mt-20 grid gap-8 border-t border-[var(--cp-line)] pt-10 lg:grid-cols-[0.52fr_1.48fr]">
+        <div className="mt-10 grid gap-8 border-t border-[var(--cp-line)] pt-10 lg:grid-cols-[0.52fr_1.48fr]">
           <span className="text-[10px] font-semibold tracking-[0.24em] text-[var(--cp-red)]">
             {c.visionLabel}
           </span>
@@ -271,7 +271,7 @@ export default function WhyUs({
           </div>
         </div>
 
-        <div className="mt-8 flex items-center justify-between">
+        <div className="mt-4 flex items-center justify-between">
           <span className="text-[10px] font-semibold tracking-[0.24em] text-[var(--cp-muted-light)]">
             CHINAPLANET ARABIA
           </span>

@@ -5,6 +5,7 @@ import { customerWhatsAppText, type TrackingReceipt } from "../lib/request-track
 import {
   ArrowLeft,
   ArrowRight,
+  BriefcaseBusiness,
   Check,
   Factory,
   GraduationCap,
@@ -36,22 +37,23 @@ const goalIcons = {
   language: Languages,
   trade: Ship,
   factory: Factory,
+  business: BriefcaseBusiness,
 } as const;
 
 const copy = {
   ar: {
-    label: "ابدأ من هنا",
-    title: "وش تبي من الصين؟",
-    intro: "اختر هدفك، وبعدها نوصلك مباشرةً للسؤال والخطوة المناسبة.",
+    label: "تواصل معنا",
+    title: "اطلب خدمتك",
+    intro: "حدد الخدمة والتفاصيل، ثم أرسل طلبك.",
     step1: "هدفك",
     step2: "التفاصيل",
     step3: "بياناتك",
     next: "التالي",
     back: "رجوع",
-    chooseGoal: "اختر المسار الأقرب لاحتياجك",
-    chooseDetail: "وش تحتاج تحديدًا؟",
-    detailsHint: "اختر الخيار الأقرب لاحتياجك",
-    yourDetails: "خلّنا نعرف كيف نتواصل معك",
+    chooseGoal: "اختر نوع الخدمة",
+    chooseDetail: "حدد الخدمة المطلوبة",
+    detailsHint: "اختر من القائمة",
+    yourDetails: "بيانات التواصل",
     name: "الاسم",
     namePlaceholder: "اكتب اسمك",
     email: "البريد الإلكتروني",
@@ -71,7 +73,7 @@ const copy = {
     sending: "جارٍ حفظ الطلب…",
     selected: "تم الاختيار",
     requestReady: "طلبك جاهز للإرسال",
-    requestNote: "سنستخدم هذه المعلومات لفهم احتياجك والتواصل معك.",
+    requestNote: "سنستخدم بيانات الطلب للتواصل معك.",
     required: "فضلاً أكمل الاختيارات والبيانات الأساسية.",
     success: "وصلنا طلبك. سنتواصل معك قريبًا.",
     error: "تعذر إرسال الطلب الآن. حاول مرة أخرى.",
@@ -80,17 +82,17 @@ const copy = {
     whatsappLabel: "واتساب",
   },
   en: {
-    label: "START HERE",
-    title: "What do you need from China?",
-    intro: "Choose your goal first. Then we’ll take you directly to the right next step.",
+    label: "CONTACT",
+    title: "Request a service",
+    intro: "Choose a service, add the details and submit your request.",
     step1: "GOAL",
     step2: "DETAIL",
     step3: "YOUR DETAILS",
     next: "Continue",
     back: "Back",
-    chooseGoal: "Choose the path closest to what you need",
-    chooseDetail: "What exactly do you need?",
-    detailsHint: "Choose the option closest to your request",
+    chooseGoal: "Choose a service type",
+    chooseDetail: "Select your service",
+    detailsHint: "Select an option",
     yourDetails: "Tell us how to reach you",
     name: "Name",
     namePlaceholder: "Your name",
@@ -120,17 +122,17 @@ const copy = {
     whatsappLabel: "WHATSAPP",
   },
   zh: {
-    label: "从这里开始",
-    title: "您需要什么？",
-    intro: "先选择您的目标，我们会带您进入最合适的下一步。",
+    label: "联系我们",
+    title: "提交服务需求",
+    intro: "选择服务，补充详情并提交需求。",
     step1: "目标",
     step2: "需求",
     step3: "您的信息",
     next: "继续",
     back: "返回",
-    chooseGoal: "请选择最符合您需求的方向",
-    chooseDetail: "您具体需要什么？",
-    detailsHint: "请选择最符合您需求的选项",
+    chooseGoal: "请选择服务类型",
+    chooseDetail: "选择所需服务",
+    detailsHint: "请选择一项",
     yourDetails: "告诉我们如何联系您",
     name: "姓名",
     namePlaceholder: "请输入姓名",
@@ -347,9 +349,7 @@ export default function Contact({ language }: ContactProps) {
               </>
             ) : (
               <>
-                <span className="cp-aside-label">{t.step1}</span>
-                <h3>{t.title}</h3>
-                <p>{t.intro}</p>
+                <h3>{({ar: "وسائل التواصل", en: "Contact options", zh: "联系方式"})[language]}</h3>
               </>
             )}
 
@@ -384,8 +384,7 @@ export default function Contact({ language }: ContactProps) {
                   <span>01</span>
                   <div>
                     <h3>{t.chooseGoal}</h3>
-                    <p>{t.intro}</p>
-                  </div>
+                    </div>
                 </div>
 
                 <div className="cp-goals">
@@ -561,7 +560,7 @@ export default function Contact({ language }: ContactProps) {
 const styles = `
 .cp-contact {
   position: relative;
-  padding: 8rem 1.5rem 7rem;
+  padding: 3rem 1.25rem 3.5rem;
   background:
     radial-gradient(circle at 12% 18%, rgba(201, 74, 61, 0.07), transparent 24rem),
     radial-gradient(circle at 88% 78%, rgba(181, 150, 108, 0.12), transparent 24rem),
@@ -577,9 +576,9 @@ const styles = `
 .cp-contact-top {
   display: grid;
   grid-template-columns: minmax(0, 1.2fr) minmax(280px, 0.8fr);
-  gap: 4rem;
+  gap: 1rem;
   align-items: end;
-  margin-bottom: 4rem;
+  margin-bottom: 1.5rem;
 }
 
 .cp-contact-kicker {
@@ -594,9 +593,9 @@ const styles = `
 .cp-contact-top h2 {
   margin: 0;
   max-width: 760px;
-  font-size: clamp(3rem, 7vw, 6.7rem);
-  line-height: 0.94;
-  letter-spacing: -0.055em;
+  font-size: clamp(1.9rem, 4vw, 2.7rem);
+  line-height: 1.2;
+  letter-spacing: 0;
   font-weight: 500;
 }
 
@@ -622,8 +621,8 @@ const styles = `
 }
 
 .cp-contact-aside {
-  min-height: 620px;
-  padding: 2.25rem;
+  min-height: 0;
+  padding: 1.5rem;
   display: flex;
   flex-direction: column;
 }
@@ -633,7 +632,7 @@ const styles = `
   height: 58px;
   display: grid;
   place-items: center;
-  margin-bottom: 4rem;
+  margin-bottom: 1rem;
   border: 1px solid #e4ddd4;
   border-radius: 50%;
   color: #c94a3d;
@@ -648,7 +647,7 @@ const styles = `
 
 .cp-contact-aside h3 {
   margin: 0.8rem 0 0;
-  font-size: clamp(2rem, 3.2vw, 3.4rem);
+  font-size: clamp(1.2rem, 2vw, 1.6rem);
   line-height: 1;
   font-weight: 500;
   letter-spacing: -0.04em;
@@ -680,7 +679,7 @@ const styles = `
 
 .cp-contact-links {
   margin-top: auto;
-  padding-top: 3rem;
+  padding-top: 0.75rem;
   display: flex;
   gap: 0.6rem;
 }
@@ -721,8 +720,8 @@ const styles = `
 }
 
 .cp-contact-form {
-  min-height: 620px;
-  padding: 2.25rem;
+  min-height: 0;
+  padding: 1.5rem;
 }
 
 .cp-steps {
@@ -744,14 +743,14 @@ const styles = `
 }
 
 .cp-flow-panel {
-  padding-top: 2rem;
+  padding-top: 1rem;
 }
 
 .cp-panel-head {
   display: flex;
   gap: 1.5rem;
   align-items: flex-start;
-  margin-bottom: 2rem;
+  margin-bottom: 1rem;
 }
 
 .cp-panel-head > span {
@@ -763,7 +762,7 @@ const styles = `
 
 .cp-panel-head h3 {
   margin: 0;
-  font-size: clamp(1.7rem, 3vw, 2.8rem);
+  font-size: clamp(1.1rem, 2vw, 1.4rem);
   line-height: 1;
   font-weight: 500;
   letter-spacing: -0.035em;
@@ -786,7 +785,7 @@ const styles = `
   grid-template-columns: 52px 1fr 28px;
   gap: 1rem;
   align-items: center;
-  padding: 1.15rem 0;
+  padding: 0.65rem 0;
   border: 0;
   border-bottom: 1px solid #e4ddd4;
   background: transparent;
@@ -1044,7 +1043,7 @@ const styles = `
 .cp-success-mark {
   width: 70px;
   height: 70px;
-  margin-bottom: 2rem;
+  margin-bottom: 1rem;
   display: grid;
   place-items: center;
   border-radius: 50%;
@@ -1063,7 +1062,7 @@ const styles = `
 
 @media (max-width: 900px) {
   .cp-contact {
-    padding: 6rem 1rem;
+    padding: 2.5rem 1rem;
   }
 
   .cp-contact-top,
@@ -1072,32 +1071,33 @@ const styles = `
   }
 
   .cp-contact-top {
-    gap: 1.5rem;
-    margin-bottom: 2.5rem;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
   }
 
   .cp-contact-aside {
+    order: 2;
     min-height: auto;
     padding: 1.5rem;
   }
 
   .cp-aside-icon {
-    margin-bottom: 2rem;
+    margin-bottom: 1rem;
   }
 
   .cp-contact-links {
-    margin-top: 2rem;
+    margin-top: 0.5rem;
   }
 
   .cp-contact-form {
     min-height: auto;
-    padding: 1.5rem;
+    padding: 1rem;
   }
 }
 
 @media (max-width: 620px) {
   .cp-contact-top h2 {
-    font-size: clamp(2.7rem, 14vw, 4.5rem);
+    font-size: clamp(1.8rem, 8vw, 2.5rem);
   }
 
   .cp-steps {

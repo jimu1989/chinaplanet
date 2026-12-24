@@ -3,6 +3,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import RequestReference from "./RequestReference";
 import { isTrackingStatus, teamWhatsAppText, trackingLanguage, whatsAppNumber, type TrackingReceipt } from "../lib/request-tracking";
 
 type ServiceRequest = {
@@ -281,7 +282,7 @@ export default function TeamRequests({
                 </h3>
 
                 <p className="mt-1 text-sm text-[#756c64]">
-                  {notification.service}
+                  {notification.service}{notification.tracking && ` · ${notification.tracking.reference}`}
                 </p>
 
                 <p className="mt-3 text-xs leading-6 text-[#9a9087]">
@@ -431,6 +432,7 @@ export default function TeamRequests({
                           <p className="mt-1 truncate text-xs text-[#8a8179]">
                             {request.service}
                           </p>
+                          {request.tracking && <p dir="ltr" className="mt-1 break-all text-start font-mono text-xs text-[#40372f]">{request.tracking.reference}</p>}
                         </div>
 
                         <span
@@ -578,6 +580,8 @@ export default function TeamRequests({
                     <p className="mt-3 text-sm font-semibold text-[#554d46]">
                       {request.service}
                     </p>
+
+                    <RequestReference tracking={request.tracking} />
 
                     {request.details && (
                       <p className="mt-4 whitespace-pre-wrap text-sm leading-7 text-[#8a8179]">

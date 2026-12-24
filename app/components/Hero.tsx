@@ -9,10 +9,10 @@ interface HeroProps {
 
 const content = {
   ar: {
-    title: "الصين؟",
-    highlight: "كوكب الصين يقرّبها لك.",
+    title: "ChinaPlanet Arabia",
+    highlight: "خدمات السفر والدراسة والأعمال في الصين",
     description:
-      "من السعودية إلى الصين، نختصر عليك الطريق بخبرة محلية، علاقات موثوقة، وخدمات مصممة لتوصلك إلى فرص حقيقية.",
+      "استشارات وتخطيط رحلات، دراسة ولغة صينية، تجارة وتوريد، بخبرة مباشرة في الصين منذ 2006.",
     primary: "اكتشف خدماتنا",
     secondary: "تحدث معنا",
     more: "اكتشف المزيد",
@@ -22,10 +22,10 @@ const content = {
   },
 
   en: {
-    title: "China?",
-    highlight: "ChinaPlanet Arabia brings it closer.",
+    title: "ChinaPlanet Arabia",
+    highlight: "Travel, education and business in China",
     description:
-      "From Saudi Arabia to China, we shorten the distance between you and real opportunities through local expertise, trusted connections, and tailored services.",
+      "Consulting, travel planning, Chinese language, education, trade and sourcing, with firsthand experience in China since 2006.",
     primary: "Explore services",
     secondary: "Talk to us",
     more: "Discover more",
@@ -35,10 +35,10 @@ const content = {
   },
 
   zh: {
-    title: "中国？",
-    highlight: "中国星球，让中国更近。",
+    title: "ChinaPlanet Arabia",
+    highlight: "中国旅游、留学与商务服务",
     description:
-      "从沙特到中国，我们用本地经验、可靠资源和专业服务，为你连接真正值得把握的机会。",
+      "咨询、行程规划、中文学习、留学、贸易与采购，源自2006年以来的中国亲身经历。",
     primary: "探索服务",
     secondary: "联系我们",
     more: "探索更多",
@@ -66,7 +66,7 @@ export default function Hero({ language }: HeroProps) {
     <section
       id="home"
       dir={isArabic ? "rtl" : "ltr"}
-      className="relative min-h-screen overflow-hidden bg-[#17120f] text-white"
+      className="relative overflow-hidden bg-[#17120f] text-white"
     >
       {/* =========================================================
           BACKGROUND
@@ -95,16 +95,16 @@ export default function Hero({ language }: HeroProps) {
       {/* =========================================================
           MAIN CONTENT
          ========================================================= */}
-      <div className="relative z-10 flex min-h-screen items-center">
-        <div className="mx-auto w-full max-w-[1480px] px-6 py-28 sm:px-10 lg:px-16">
-          <div className="grid items-center gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(340px,0.48fr)] lg:gap-16">
+      <div className="relative z-10 flex items-center">
+        <div className="mx-auto w-full max-w-[1480px] px-6 pb-12 pt-28 sm:px-10 sm:pb-14 sm:pt-32 lg:px-16 lg:py-24">
+          <div className="grid items-center gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(300px,0.48fr)] lg:gap-10">
             {/* ===================================================
                 TEXT SIDE
                =================================================== */}
             <div className="max-w-5xl">
               {/* Brand context */}
               <div
-                className="mb-7 flex items-center gap-4"
+                className="mb-4 flex items-center gap-4"
               >
                 <span className="h-px w-12 bg-[#c96b52]" />
 
@@ -115,36 +115,36 @@ export default function Hero({ language }: HeroProps) {
 
               {/* Main title */}
               <h1
-                className="text-balance text-[clamp(2.65rem,7.4vw,7.5rem)] font-medium leading-[1.05] lg:leading-[0.9] tracking-[-0.06em]"
+                className="text-balance text-[clamp(2rem,5vw,4rem)] font-semibold leading-tight"
               >
                 {t.title}
 
                 <br />
 
-                <span className="font-serif italic text-[#d9876e]">
+                <span className="text-[clamp(1.5rem,3.8vw,3rem)] font-medium not-italic leading-snug text-[#e29a86]">
                   {t.highlight}
                 </span>
               </h1>
 
               {/* Description */}
               <p
-                className="mt-8 max-w-2xl text-base leading-8 text-white/65 sm:text-lg"
+                className="mt-4 max-w-2xl text-base leading-7 text-white/85 sm:text-lg"
               >
                 {t.description}
               </p>
 
               {/* Actions */}
               <div
-                className="mt-9 flex flex-wrap items-center gap-3"
+                className="mt-6 flex flex-wrap items-center gap-3"
               >
                 <a
                   href="#services"
-                  className="group inline-flex items-center gap-5 border border-[#c96b52] bg-[#c96b52] px-7 py-4 text-sm font-medium text-white transition-all duration-500 hover:bg-transparent"
+                  className="group inline-flex items-center gap-5 border border-[#c96b52] bg-[#c96b52] px-5 py-3 text-sm font-medium text-white transition-all duration-500 hover:bg-transparent"
                 >
                   {t.primary}
 
                   <span className="transition-transform duration-500 group-hover:translate-x-1">
-                    →
+                    {isArabic ? "←" : "→"}
                   </span>
                 </a>
 
@@ -152,12 +152,12 @@ export default function Hero({ language }: HeroProps) {
                   href={whatsappUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="group inline-flex items-center gap-4 border border-white/20 bg-white/5 px-7 py-4 text-sm text-white/85 backdrop-blur-md transition-all duration-500 hover:border-white/40 hover:bg-white/10"
+                  className="group inline-flex items-center gap-4 border border-white/20 bg-white/5 px-5 py-3 text-sm text-white/85 backdrop-blur-md transition-all duration-500 hover:border-white/40 hover:bg-white/10"
                 >
                   {t.secondary}
 
                   <span className="transition-transform duration-500 group-hover:translate-x-1">
-                    →
+                    {isArabic ? "←" : "→"}
                   </span>
                 </a>
               </div>
@@ -167,18 +167,18 @@ export default function Hero({ language }: HeroProps) {
                 LOGO / ORBIT SIDE
                =================================================== */}
             <div
-                className="relative mx-auto flex h-[340px] w-full max-w-[410px] items-center justify-center lg:h-[500px]"
+                className="relative mx-auto hidden w-full max-w-[410px] items-center justify-center lg:flex lg:h-[390px]"
             >
               {/* Large outer orbit */}
-              <div className="cp-hero-orbit cp-hero-orbit-24 absolute h-[275px] w-[275px] rounded-full border border-white/10 sm:h-[340px] sm:w-[340px] lg:h-[425px] lg:w-[425px]"
+              <div className="cp-hero-orbit cp-hero-orbit-24 absolute h-[275px] w-[275px] rounded-full border border-white/10 sm:h-[340px] sm:w-[340px] lg:h-[360px] lg:w-[360px]"
               />
 
               {/* Main elegant orbit */}
-              <div className="cp-hero-orbit-reverse cp-hero-orbit-13 absolute h-[225px] w-[225px] rounded-full border border-transparent border-t-[#c96b52] border-r-[#c96b52]/65 border-b-[#d6bd94]/20 sm:h-[285px] sm:w-[285px] lg:h-[355px] lg:w-[355px]"
+              <div className="cp-hero-orbit-reverse cp-hero-orbit-13 absolute h-[225px] w-[225px] rounded-full border border-transparent border-t-[#c96b52] border-r-[#c96b52]/65 border-b-[#d6bd94]/20 sm:h-[285px] sm:w-[285px] lg:h-[300px] lg:w-[300px]"
               />
 
               {/* Moving orbit point */}
-              <div className="cp-hero-orbit cp-hero-orbit-13 absolute h-[225px] w-[225px] sm:h-[285px] sm:w-[285px] lg:h-[355px] lg:w-[355px]"
+              <div className="cp-hero-orbit cp-hero-orbit-13 absolute h-[225px] w-[225px] sm:h-[285px] sm:w-[285px] lg:h-[300px] lg:w-[300px]"
               >
                 <span className="absolute left-1/2 top-[-2px] h-2.5 w-2.5 -translate-x-1/2 rounded-full bg-[#d6bd94] shadow-[0_0_20px_rgba(214,189,148,0.7)]" />
               </div>
@@ -221,7 +221,7 @@ export default function Hero({ language }: HeroProps) {
               BOTTOM BAR
              =================================================== */}
           <div
-                className="mt-10 flex items-center justify-between border-t border-white/10 pt-5"
+                className="mt-6 hidden items-center sm:flex justify-between border-t border-white/10 pt-5"
           >
             <span className="text-[9px] uppercase tracking-[0.3em] text-white/30">
               CHINAPLANET ARABIA
@@ -234,7 +234,7 @@ export default function Hero({ language }: HeroProps) {
               {t.more}
 
               <span className="transition-transform duration-500 group-hover:translate-x-1">
-                →
+                {isArabic ? "←" : "→"}
               </span>
             </Link>
           </div>

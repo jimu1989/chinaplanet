@@ -172,11 +172,13 @@ export default function Destinations({
       }
 
       if (event.key === "ArrowLeft") {
-        isArabic ? next() : previous();
+        if (isArabic) next();
+        else previous();
       }
 
       if (event.key === "ArrowRight") {
-        isArabic ? previous() : next();
+        if (isArabic) previous();
+        else next();
       }
     };
 
@@ -191,55 +193,32 @@ export default function Destinations({
     <section
       id="destinations"
       dir={isArabic ? "rtl" : "ltr"}
-      className="cp-editorial-section cp-section-atmosphere"
+      className="bg-[var(--cp-ivory)] py-10 sm:py-14"
     >
       <div className="cp-editorial-container">
-        <div className="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
-          <div className="max-w-3xl">
-            <div className="cp-editorial-kicker">
-              <span>{t.label}</span>
-            </div>
-
-            <h2 className="cp-editorial-heading mt-6">
-              <span className="block">
-                {language === "ar"
-                  ? "الصين"
-                  : language === "zh"
-                    ? "中国"
-                    : "China"}
-              </span>
-
-              <span className="cp-editorial-accent block">
-                {language === "ar"
-                  ? "على طريقتك."
-                  : language === "zh"
-                    ? "按你的方式。"
-                    : "Your way."}
-              </span>
+        <div className="flex flex-wrap items-end justify-between gap-3">
+          <div>
+            <p className="text-xs font-semibold text-[var(--cp-red-dark)]">{t.label}</p>
+            <h2 className="mt-2 text-3xl font-semibold leading-tight text-[var(--cp-brown)] sm:text-4xl">
+              {({ar: "اكتشف مدن الصين", en: "Explore China’s cities", zh: "探索中国城市"})[language]}
             </h2>
           </div>
-
-          <div className="max-w-md md:pb-2">
-            <p className="cp-editorial-copy">
-              {language === "ar"
-                ? "من المدن الكبرى إلى الوجهات التي تصنع الفرق، نقرّب لك الصين ونساعدك تختار المكان المناسب لهدفك."
-                : language === "zh"
-                  ? "从国际都市到特色目的地，我们帮助您更清晰地了解中国，并找到适合您目标的城市。"
-                  : "From global cities to distinctive destinations, we help you understand China and choose the city that fits your goal."}
-            </p>
-          </div>
+          <Link href={`/${language}/destinations`} className="inline-flex items-center gap-2 text-sm font-semibold text-[var(--cp-red-dark)] hover:underline">
+            {({ar: "كل الوجهات", en: "All destinations", zh: "所有目的地"})[language]}
+            <span aria-hidden="true">{isArabic ? "←" : "→"}</span>
+          </Link>
         </div>
 
         <div
-          className="mt-16 overflow-hidden border-y border-[var(--cp-line)] bg-[var(--cp-brown-deep)]"
+          className="mt-5 overflow-hidden rounded-2xl border border-[var(--cp-line)] bg-[var(--cp-brown-deep)]"
           onTouchStart={handleTouchStart}
           onTouchEnd={handleTouchEnd}
         >
-          <div className="grid lg:grid-cols-[1.55fr_0.45fr]">
+          <div className="grid lg:grid-cols-[1.35fr_0.65fr]">
             <button
               type="button"
               onClick={() => setLightbox(true)}
-              className="group relative min-h-[500px] overflow-hidden text-start sm:min-h-[620px] lg:min-h-[690px]"
+              className="group relative min-h-[260px] overflow-hidden text-start sm:min-h-[320px] lg:min-h-[350px]"
               aria-label={
                 language === "ar"
                   ? `عرض صورة ${current.name}`
@@ -253,37 +232,36 @@ export default function Destinations({
                 src={current.image}
                 alt={current.name}
                 fill
-                priority
                 className="object-cover transition duration-[1200ms] ease-out group-hover:scale-[1.035]"
                 sizes="(max-width: 1024px) 100vw, 77vw"
               />
 
               <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-black/5" />
 
-              <div className="absolute inset-x-0 bottom-0 p-7 text-white sm:p-10 lg:p-14">
+              <div className="absolute inset-x-0 bottom-0 p-5 text-white sm:p-7 lg:p-8">
                 <div className="flex items-center gap-3 text-[10px] font-semibold tracking-[0.28em] text-white/65">
                   <span>{String(active + 1).padStart(2, "0")}</span>
                   <span className="h-px w-9 bg-[var(--cp-red-soft)]" />
                   <span>{current.english}</span>
                 </div>
 
-                <h3 className="mt-4 text-5xl font-semibold tracking-[-0.06em] sm:text-6xl lg:text-8xl">
+                <h3 className="mt-2 text-3xl font-semibold sm:text-4xl">
                   {current.name}
                 </h3>
 
-                <p className="mt-5 max-w-lg text-sm leading-7 text-white/72 sm:text-base">
+                <p className="mt-2 max-w-lg text-sm leading-7 text-white/72 sm:text-base">
                   {current.description}
                 </p>
               </div>
 
-              <span aria-hidden="true" className="absolute end-7 top-7 flex h-12 w-12 items-center justify-center rounded-full border border-white/30 text-lg text-white transition-all duration-500 group-hover:scale-110 group-hover:border-white group-hover:bg-white group-hover:text-[var(--cp-brown)] sm:end-10 sm:top-10">
+              <span aria-hidden="true" className="absolute end-4 top-4 flex h-10 w-10 items-center justify-center rounded-full border border-white/30 text-lg text-white transition-all duration-500 group-hover:scale-110 group-hover:border-white group-hover:bg-white group-hover:text-[var(--cp-brown)] sm:end-6 sm:top-6">
                 {isArabic ? "←" : "→"}
               </span>
             </button>
 
             <div className="border-t border-white/10 lg:border-t-0 lg:border-s lg:border-white/10">
               <div className="flex h-full flex-col">
-                <div className="flex items-center justify-between border-b border-white/10 px-6 py-6 sm:px-8">
+                <div className="flex items-center justify-between border-b border-white/10 px-4 py-3 sm:px-6">
                   <span className="text-[10px] font-semibold tracking-[0.24em] text-white/45">
                     {language === "ar"
                       ? "وجهات الصين"
@@ -298,7 +276,7 @@ export default function Destinations({
                   </span>
                 </div>
 
-                <div className="flex flex-1 flex-col">
+                <div className="flex flex-1 overflow-x-auto lg:flex-col">
                   {localizedCities.map((city, index) => {
                     const isActive = index === active;
 
@@ -308,7 +286,7 @@ export default function Destinations({
                         type="button"
                         onClick={() => setActive(index)}
                         className={[
-                          "group flex flex-1 items-center justify-between border-b border-white/10 px-6 py-6 text-start transition-all duration-500 sm:px-8",
+                          "group flex shrink-0 items-center justify-between border-b border-white/10 px-4 py-3 text-start transition-colors lg:flex-1 lg:px-6",
                           isActive
                             ? "bg-white/[0.07]"
                             : "hover:bg-white/[0.035]",
@@ -328,7 +306,7 @@ export default function Destinations({
 
                           <span
                             className={[
-                              "text-lg font-medium transition-all duration-300 sm:text-xl",
+                              "text-sm font-medium transition-colors sm:text-base",
                               isActive
                                 ? "translate-x-1 text-white"
                                 : "text-white/48 group-hover:text-white/80",
@@ -353,11 +331,11 @@ export default function Destinations({
                   })}
                 </div>
 
-                <div className="grid grid-cols-2">
+                <div className="hidden grid-cols-2 lg:grid">
                   <button
                     type="button"
                     onClick={previous}
-                    className="flex h-16 items-center justify-center border-e border-white/10 text-white/55 transition-colors duration-300 hover:bg-white/[0.05] hover:text-white"
+                    className="flex h-10 items-center justify-center border-e border-white/10 text-white/55 transition-colors duration-300 hover:bg-white/[0.05] hover:text-white"
                     aria-label={
                       language === "ar"
                         ? "المدينة السابقة"
@@ -372,7 +350,7 @@ export default function Destinations({
                   <button
                     type="button"
                     onClick={next}
-                    className="flex h-16 items-center justify-center text-white/55 transition-colors duration-300 hover:bg-white/[0.05] hover:text-white"
+                    className="flex h-10 items-center justify-center text-white/55 transition-colors duration-300 hover:bg-white/[0.05] hover:text-white"
                     aria-label={
                       language === "ar"
                         ? "المدينة التالية"
@@ -391,26 +369,10 @@ export default function Destinations({
 
         <PhotoAttribution credit={destinationCredits[current.key]} language={language} />
 
-        <div className="mt-8 flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
-          <p className="max-w-xl text-xs leading-6 text-[var(--cp-muted-light)]">
-            {language === "ar"
-              ? "اكتشف المدن، تعرّف على الفرص، وخلك أقرب إلى الصين."
-              : language === "zh"
-                ? "了解城市、发现机会，让中国离您更近。"
-                : "Explore the cities, discover the opportunities, and get closer to China."}
-          </p>
-
-          <Link
-            href={`/${language}/destinations`}
-            className="cp-editorial-button inline-flex w-fit items-center gap-4"
-          >
-            {language === "ar"
-              ? "استكشف كل الوجهات"
-              : language === "zh"
-                ? "探索所有目的地"
-                : "Explore All Destinations"}
-
-            <span>{isArabic ? "←" : "→"}</span>
+        <div className="mt-2 flex justify-end">
+          <Link href={`/${language}/destinations/${current.key}`} className="inline-flex items-center gap-2 text-sm font-semibold text-[var(--cp-red-dark)] hover:underline">
+            {({ar: "دليل المدينة", en: "City guide", zh: "城市指南"})[language]} · {current.name}
+            <span aria-hidden="true">{isArabic ? "←" : "→"}</span>
           </Link>
         </div>
       </div>
