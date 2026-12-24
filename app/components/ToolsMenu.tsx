@@ -25,10 +25,13 @@ type Weather = {
   temperature: number;
   apparent: number;
   wind: number;
+  observedAt: number;
+  timezone: string;
 };
 
 const TEXT = {
   ar: {
+    close: "إغلاق", updated: "آخر تحديث من المصدر", dailyRate: "سعر استرشادي يومي؛ قد يختلف سعر البنك", weatherError: "تعذر جلب الطقس. حاول مرة أخرى.", refreshWeather: "تحديث الطقس", totalWeight: "إجمالي الوزن الفعلي لكل الشحنة", estimateOnly: "حاسبة تقديرية للحجم والوزن، وليست عرض سعر مباشر", switchCurrency: "عكس العملات", sourceWeather: "بيانات الطقس: Open-Meteo",
     tools: "الأدوات",
     time: "الوقت",
     weather: "الطقس",
@@ -89,6 +92,7 @@ const TEXT = {
   },
 
   en: {
+    close: "Close", updated: "Source updated", dailyRate: "Daily indicative rate; bank rates may differ", weatherError: "Unable to load weather. Try again.", refreshWeather: "Refresh weather", totalWeight: "Total actual shipment weight", estimateOnly: "Weight and volume estimate, not a live freight quote", switchCurrency: "Swap currencies", sourceWeather: "Weather data: Open-Meteo",
     tools: "Tools",
     time: "Time",
     weather: "Weather",
@@ -149,6 +153,7 @@ const TEXT = {
   },
 
   zh: {
+    close: "关闭", updated: "数据更新时间", dailyRate: "每日参考汇率；银行汇率可能不同", weatherError: "无法加载天气，请重试。", refreshWeather: "刷新天气", totalWeight: "整批货物的实际总重量", estimateOnly: "重量和体积估算，不是实时运价", switchCurrency: "切换货币", sourceWeather: "天气数据：Open-Meteo",
     tools: "工具",
     time: "时间",
     weather: "天气",
@@ -746,7 +751,7 @@ export default function ToolsMenu({
     y: 0,
   });
   const [tab, setTab] = useState<Tab>("time");
-  const [now, setNow] = useState(new Date());
+  const [now, setNow] = useState<Date | null>(null);
 
   const [cityQuery, setCityQuery] = useState("");
   const [cities, setCities] = useState<City[]>([]);
@@ -757,6 +762,9 @@ export default function ToolsMenu({
   const [amount, setAmount] = useState("100");
   const [rate, setRate] = useState<number | null>(null);
   const [currencyLoading, setCurrencyLoading] = useState(false);
+  const [rateUpdatedAt, setRateUpdatedAt] = useState<string | null>(null);
+  const [currencyDirection, setCurrencyDirection] = useState<"SAR" | "CNY">("SAR");
+  const weatherRequest = useRef(0);
 
   const [weight, setWeight] = useState("1");
   const [cartons, setCartons] = useState("1");
@@ -769,14 +777,13 @@ export default function ToolsMenu({
   const [holidayYear, setHolidayYear] = useState(new Date().getFullYear());
 
   useEffect(() => {
-    const timer = window.setInterval(() => {
-      setNow(new Date());
-    }, 1000);
-
+    if (!open || tab !== "time") return;
+    const timer = window.setInterval(() => setNow(new Date()), 1000);
     return () => window.clearInterval(timer);
-  }, []);
+  }, [open, tab]);
 
   function handleMenuPointerDown(event: React.PointerEvent<HTMLDivElement>) {
+    if (window.innerWidth < 768 || (event.target as HTMLElement).closest("button")) return;
     const menu = event.currentTarget.parentElement;
 
     if (!menu) {
@@ -800,7 +807,7 @@ export default function ToolsMenu({
       return;
     }
 
-    const menuWidth = 390;
+    const menuWidth = 420;
     const menuHeight = 120;
 
     const maxX = Math.max(8, window.innerWidth - menuWidth - 8);
@@ -831,9 +838,7 @@ export default function ToolsMenu({
     setCurrencyLoading(true);
 
     try {
-      const response = await fetch("/api/exchange-rate", {
-        cache: "no-store",
-      });
+      const response = await fetch("/api/exchange-rate", { signal: AbortSignal.timeout(10000) });
 
       const data = await response.json();
 
@@ -848,9 +853,11 @@ export default function ToolsMenu({
       }
 
       setRate(value);
+      setRateUpdatedAt(typeof data.updatedAt === "string" ? data.updatedAt : null);
     } catch (error) {
       console.error("EXCHANGE RATE ERROR:", error);
       setRate(null);
+      setRateUpdatedAt(null);
     } finally {
       setCurrencyLoading(false);
     }
@@ -892,6 +899,7 @@ export default function ToolsMenu({
       Boolean,
     );
 
+    setCities(quickMatches);
     try {
       const allResults: City[] = [];
 
@@ -982,6 +990,8 @@ export default function ToolsMenu({
     setCity(selectedCity);
     setCities([]);
     setWeatherLoading(true);
+    setWeather(null);
+    const requestId = ++weatherRequest.current;
 
     try {
       const url =
@@ -989,11 +999,9 @@ export default function ToolsMenu({
         `?latitude=${selectedCity.latitude}` +
         `&longitude=${selectedCity.longitude}` +
         "&current=temperature_2m,apparent_temperature,wind_speed_10m" +
-        "&timezone=auto";
+        "&timezone=auto&timeformat=unixtime";
 
-      const response = await fetch(url, {
-        cache: "no-store",
-      });
+      const response = await fetch(url, { cache: "no-store", signal: AbortSignal.timeout(10000) });
 
       if (!response.ok) {
         throw new Error("Weather request failed");
@@ -1001,15 +1009,13 @@ export default function ToolsMenu({
 
       const data = await response.json();
 
-      setWeather({
-        temperature: Number(data.current?.temperature_2m ?? 0),
-        apparent: Number(data.current?.apparent_temperature ?? 0),
-        wind: Number(data.current?.wind_speed_10m ?? 0),
-      });
+      const c = data.current;
+      if (!c || ![c.temperature_2m, c.apparent_temperature, c.wind_speed_10m, c.time].every(value => typeof value === "number" && Number.isFinite(value))) throw new Error("Incomplete weather response");
+      if (requestId === weatherRequest.current) setWeather({ temperature: c.temperature_2m, apparent: c.apparent_temperature, wind: c.wind_speed_10m, observedAt: c.time * 1000, timezone: typeof data.timezone === "string" ? data.timezone : "UTC" });
     } catch {
-      setWeather(null);
+      if (requestId === weatherRequest.current) setWeather(null);
     } finally {
-      setWeatherLoading(false);
+      if (requestId === weatherRequest.current) setWeatherLoading(false);
     }
   }
 
@@ -1049,27 +1055,20 @@ export default function ToolsMenu({
     };
   }, [weight, cartons, length, width, height]);
 
-  const formattedTime = new Intl.DateTimeFormat(
-    language === "ar" ? "ar-SA" : language === "zh" ? "zh-CN" : "en-US",
-    {
-      hour: "2-digit",
-      minute: "2-digit",
-      second: "2-digit",
-      hour12: language === "en",
-    },
-  ).format(now);
-
-  const formattedDate = new Intl.DateTimeFormat(
-    language === "ar" ? "ar-SA" : language === "zh" ? "zh-CN" : "en-US",
-    {
-      weekday: "long",
-      day: "numeric",
-      month: "long",
-      year: "numeric",
-    },
-  ).format(now);
-
-  const converted = rate !== null ? (Number(amount) || 0) * rate : null;
+  const locale = language === "ar" ? "ar-SA" : language === "zh" ? "zh-CN" : "en-US";
+  function zonedTime(zone: string) { return now ? new Intl.DateTimeFormat(locale, { timeZone: zone, hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false }).format(now) : "--:--:--"; }
+  function zonedDate(zone: string) { return now ? new Intl.DateTimeFormat(locale, { timeZone: zone, weekday: "long", month: "short", day: "numeric", calendar: "gregory" }).format(now) : ""; }
+  function chooseTab(value: Tab) {
+    setTab(value);
+    if (value === "time") setNow(new Date());
+    if (value === "currency" && !rate && !currencyLoading) void loadRate();
+    if (value === "weather" && !city && !weatherLoading) {
+      const defaultCity = QUICK_WEATHER_CITIES.find(item => item.name === "Jeddah") ?? QUICK_WEATHER_CITIES[0];
+      if (defaultCity) void loadWeather(defaultCity);
+    }
+  }
+  const numericAmount = Math.max(0, Number(amount) || 0);
+  const converted = rate !== null ? numericAmount * (currencyDirection === "SAR" ? rate : 1 / rate) : null;
 
   const holidays = useMemo(() => HOLIDAYS[holidayYear] ?? [], [holidayYear]);
 
@@ -1085,10 +1084,10 @@ export default function ToolsMenu({
     <div className="relative">
       <button
         type="button"
-        onClick={() => setOpen((value) => !value)}
+        onClick={() => { if (!open) { setNow(new Date()); chooseTab(tab); } setOpen(value => !value); }}
         aria-expanded={open}
         aria-label={t.tools}
-        className={`flex items-center gap-2 rounded-none border px-4 py-2.5 text-[11px] font-semibold transition ${
+        className={`flex items-center gap-2 rounded-full border px-4 py-2.5 text-[12px] font-semibold transition ${
           open
             ? "border-[var(--cp-red)] bg-[var(--cp-red)] text-white"
             : "border-[var(--cp-line-dark)] text-[var(--cp-brown)] hover:border-[var(--cp-red)] hover:text-[var(--cp-red)]"
@@ -1099,32 +1098,15 @@ export default function ToolsMenu({
       </button>
 
       {open && (
-        /*
-         * DROPDOWN POSITION
-         *
-         * غيّر هذه القيم من className الموجود أسفل هذا التعليق:
-         *
-         * top-[calc(100%+12px)] = أسفل الزر + 12px
-         * end-0                  = محاذاة مع نهاية الزر
-         *
-         * أمثلة:
-         * top-full              = مباشرة أسفل الزر
-         * top-[calc(100%+20px)] = أسفل الزر + 20px
-         * -top-[200px]          = فوق الزر
-         * start-0               = محاذاة من البداية
-         * end-0                 = محاذاة من النهاية
-         * start-1/2            = بداية القائمة من منتصف الزر
-         *
-         * لا تستخدم fixed هنا حتى تبقى القائمة مرتبطة بزر الأدوات.
-         */
         <div
           dir={language === "ar" ? "rtl" : "ltr"}
-          className="fixed z-[80] w-[420px] max-w-[calc(100vw-24px)] overflow-hidden border border-[var(--cp-line)] bg-[var(--cp-ivory)] shadow-[0_20px_60px_rgba(40,30,20,0.18)]"
+          role="dialog" aria-label={t.tools}
+          className="fixed z-[80] w-[420px] max-w-[calc(100vw-24px)] overflow-hidden rounded-2xl border border-[var(--cp-line)] bg-[var(--cp-ivory)] shadow-[0_20px_60px_rgba(40,30,20,0.22)]"
 
           style={{
             left: menuPosition ? `${menuPosition.x}px` : undefined,
-            top: menuPosition ? `${menuPosition.y}px` : undefined,
-            right: menuPosition ? undefined : "24px",
+            top: menuPosition ? `${menuPosition.y}px` : "84px",
+            right: menuPosition ? undefined : "12px",
           }}
         >
           <div
@@ -1137,7 +1119,7 @@ export default function ToolsMenu({
             }`}
             style={{ touchAction: "none" }}
           >
-            <span className="text-[9px] font-semibold tracking-[0.12em] text-[var(--cp-muted-light)]">
+            <span className="text-[9px] font-semibold tracking-[0.12em] text-[var(--cp-muted)]">
               {language === "ar"
                 ? "اسحب لتحريك القائمة"
                 : language === "zh"
@@ -1145,9 +1127,7 @@ export default function ToolsMenu({
                   : "DRAG TO MOVE"}
             </span>
 
-            <span className="text-[#b5aaa0]" aria-hidden="true">
-              ⋮⋮
-            </span>
+            <button type="button" aria-label={t.close} onClick={() => setOpen(false)} className="h-9 w-9 rounded-full text-xl font-semibold text-[var(--cp-brown)] hover:bg-[var(--cp-ivory)]">×</button>
           </div>
 
           <div className="overflow-x-auto border-b border-[var(--cp-line)] bg-white p-2">
@@ -1156,8 +1136,8 @@ export default function ToolsMenu({
                 <button
                   key={value}
                   type="button"
-                  onClick={() => setTab(value)}
-                  className={`rounded-none px-3 py-2 text-[10px] font-semibold transition ${
+                  onClick={() => chooseTab(value)}
+                  className={`rounded-xl px-3 py-2 text-[10px] font-semibold transition ${
                     tab === value
                       ? "bg-[var(--cp-brown-deep)] text-white"
                       : "text-[var(--cp-muted)] hover:bg-[var(--cp-ivory-light)]"
@@ -1170,59 +1150,41 @@ export default function ToolsMenu({
             </div>
           </div>
 
-          <div className="max-h-[70vh] overflow-y-auto overscroll-contain p-5">
+          <div className="max-h-[calc(100dvh-200px)] overflow-y-auto overscroll-contain p-5">
             {tab === "time" && (
-              <div className="text-center">
-                <p className="text-[10px] font-semibold text-[var(--cp-muted-light)]">
-                  {t.time}
-                </p>
-
-                <p
-                  dir="ltr"
-                  className="mt-3 text-4xl font-semibold tracking-tight text-[#302c28]"
-                >
-                  {formattedTime}
-                </p>
-
-                <p className="mt-3 text-xs text-[var(--cp-muted)]">{formattedDate}</p>
-
-                <div className="mt-5 grid grid-cols-2 gap-2">
-                  <div className="rounded-none bg-white p-4 ring-1 ring-[var(--cp-line)]">
-                    <p className="text-[10px] text-[var(--cp-muted-light)]">🇸🇦 {t.saudi}</p>
-                    <p className="mt-2 text-sm font-semibold text-[var(--cp-brown)]">
-                      Asia/Riyadh
-                    </p>
-                  </div>
-
-                  <div className="rounded-none bg-white p-4 ring-1 ring-[var(--cp-line)]">
-                    <p className="text-[10px] text-[var(--cp-muted-light)]">🇨🇳 {t.china}</p>
-                    <p className="mt-2 text-sm font-semibold text-[var(--cp-brown)]">
-                      Asia/Shanghai
-                    </p>
-                  </div>
+              <div>
+                <div className="grid gap-3">
+                  {[["🇸🇦", t.saudi, "Asia/Riyadh", "UTC+3"], ["🇨🇳", t.china, "Asia/Shanghai", "UTC+8"]].map(([flag, label, zone, offset]) => (
+                    <div key={zone} className="rounded-2xl bg-white p-5 ring-1 ring-[var(--cp-line)]">
+                      <p className="flex items-center justify-between text-xs font-semibold text-[var(--cp-muted)]"><span>{flag} {label}</span><span dir="ltr">{offset}</span></p>
+                      <p dir="ltr" className="mt-2 text-center text-3xl font-bold tabular-nums text-[var(--cp-brown-deep)]">{zonedTime(zone)}</p>
+                      <p className="mt-2 text-center text-xs text-[var(--cp-muted)]">{zonedDate(zone)}</p>
+                    </div>
+                  ))}
                 </div>
+                <p className="mt-3 text-center text-xs text-[var(--cp-muted)]">{language === "ar" ? "الصين تسبق السعودية بخمس ساعات" : language === "zh" ? "中国比沙特快五小时" : "China is five hours ahead of Saudi Arabia"}</p>
               </div>
             )}
 
             {tab === "weather" && (
               <div>
-                <p className="text-[10px] font-semibold text-[var(--cp-muted-light)]">
+                <p className="text-[10px] font-semibold text-[var(--cp-muted)]">
                   {t.weather}
                 </p>
 
                 <section className="mt-4">
                   <div className="flex items-center justify-between">
-                    <p className="text- font-semibold tracking-wide text-[var(--cp-muted)]">{language === "ar"? "المدن السريعة" : language === "zh"? "快速城市" : "Quick cities"}</p>
+                    <p className="text-xs font-semibold tracking-wide text-[var(--cp-muted)]">{language === "ar"? "المدن السريعة" : language === "zh"? "快速城市" : "Quick cities"}</p>
                     <div className="flex gap-1">
-                      <button type="button" onClick={() => cityScrollRef.current?.scrollBy({ left: -220, behavior: "smooth" })} className="h-6 w-6 rounded-none bg-white ring-1 ring-[var(--cp-line)] flex items-center justify-center text- hover:bg-black hover:text-white">‹</button>
-                      <button type="button" onClick={() => cityScrollRef.current?.scrollBy({ left: 220, behavior: "smooth" })} className="h-6 w-6 rounded-none bg-white ring-1 ring-[var(--cp-line)] flex items-center justify-center text- hover:bg-black hover:text-white">›</button>
+                      <button type="button" onClick={() => cityScrollRef.current?.scrollBy({ left: -220, behavior: "smooth" })} className="h-6 w-6 rounded-xl bg-white ring-1 ring-[var(--cp-line)] flex items-center justify-center text-sm hover:bg-black hover:text-white">‹</button>
+                      <button type="button" onClick={() => cityScrollRef.current?.scrollBy({ left: 220, behavior: "smooth" })} className="h-6 w-6 rounded-xl bg-white ring-1 ring-[var(--cp-line)] flex items-center justify-center text-sm hover:bg-black hover:text-white">›</button>
                     </div>
                   </div>
                   <div ref={cityScrollRef} className="mt-3 flex gap-2 overflow-x-auto pb-3 snap-x snap-mandatory -mx-1 px-1 scrollbar-hide" style={{scrollbarWidth:"none"}}>
                     {QUICK_WEATHER_CITIES.map((item) => {
                       const active = city?.latitude === item.latitude;
                       return (
-                        <button key={`${item.latitude}-${item.longitude}`} type="button" onClick={() => void loadWeather(item)} className={`snap-start shrink-0 flex items-center gap-2 rounded-none px-4 py-2.5 text-xs font-bold ring-1 transition ${active? "bg-black text-white ring-black" : "bg-white text-[var(--cp-brown)] ring-[var(--cp-line)] hover:bg-black hover:text-white"}`}>
+                        <button key={`${item.latitude}-${item.longitude}`} type="button" onClick={() => void loadWeather(item)} className={`snap-start shrink-0 flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs font-bold ring-1 transition ${active? "bg-black text-white ring-black" : "bg-white text-[var(--cp-brown)] ring-[var(--cp-line)] hover:bg-black hover:text-white"}`}>
                           <span>{item.countryCode==="SA"?"🇸🇦":"🇨🇳"}</span><span className="whitespace-nowrap">{cityName(item, language)}</span>
                         </button>
                       );
@@ -1239,7 +1201,7 @@ export default function ToolsMenu({
                         : "Search for a city"}
                   </p>
 
-                  <p className="mt-1 text-[9px] leading-5 text-[var(--cp-muted-light)]">
+                  <p className="mt-1 text-[9px] leading-5 text-[var(--cp-muted)]">
                     {language === "ar"
                       ? "اكتب اسم المدينة بالعربي أو English أو 中文"
                       : language === "zh"
@@ -1263,13 +1225,13 @@ export default function ToolsMenu({
                             ? "جدة / Jeddah / 上海"
                             : "جدة / Jeddah / 上海"
                       }
-                      className="min-w-0 flex-1 rounded-none border border-[var(--cp-line)] bg-white px-3 py-3 text-xs outline-none focus:border-[var(--cp-red)]"
+                      className="min-w-0 flex-1 rounded-xl border border-[var(--cp-line)] bg-white px-3 py-3 text-xs outline-none focus:border-[var(--cp-red)]"
                     />
 
                     <button
                       type="button"
                       onClick={() => void searchCities()}
-                      className="shrink-0 rounded-none bg-[var(--cp-brown-deep)] px-4 text-xs font-semibold text-white transition hover:bg-[var(--cp-red)]"
+                      className="shrink-0 rounded-xl bg-[var(--cp-brown-deep)] px-4 text-xs font-semibold text-white transition hover:bg-[var(--cp-red)]"
                     >
                       {t.search}
                     </button>
@@ -1277,7 +1239,7 @@ export default function ToolsMenu({
                 </section>
 
                 {cities.length > 0 && (
-                  <div className="mt-3 max-h-52 overflow-y-auto rounded-none border border-[var(--cp-line)] bg-white">
+                  <div className="mt-3 max-h-52 overflow-y-auto rounded-xl border border-[var(--cp-line)] bg-white">
                     {cities.map((item) => (
                       <button
                         key={`${item.countryCode}-${item.latitude}-${item.longitude}`}
@@ -1293,7 +1255,7 @@ export default function ToolsMenu({
                               {cityName(item, language)}
                             </p>
 
-                            <p className="mt-1 text-[9px] text-[var(--cp-muted-light)]">
+                            <p className="mt-1 text-[9px] text-[var(--cp-muted)]">
                               {cityCountry(item, language)}
                             </p>
                           </div>
@@ -1304,14 +1266,14 @@ export default function ToolsMenu({
                 )}
 
                 {city && (
-                  <div className="mt-4 rounded-none bg-white p-4 ring-1 ring-[var(--cp-line)]">
+                  <div className="mt-4 rounded-xl bg-white p-4 ring-1 ring-[var(--cp-line)]">
                     <div className="flex items-center justify-between">
                       <div>
                         <p className="text-sm font-semibold text-[#302c28]">
                           {cityName(city, language)}
                         </p>
 
-                        <p className="mt-1 text-[9px] text-[var(--cp-muted-light)]">
+                        <p className="mt-1 text-[9px] text-[var(--cp-muted)]">
                           {cityCountry(city, language)}
                         </p>
                       </div>
@@ -1323,8 +1285,8 @@ export default function ToolsMenu({
                       <p className="mt-4 text-xs text-[var(--cp-muted)]">{t.loading}</p>
                     ) : weather ? (
                       <div className="mt-4 grid grid-cols-3 gap-2">
-                        <div className="rounded-none bg-[var(--cp-ivory)] p-2 text-center">
-                          <p className="text-[9px] text-[var(--cp-muted-light)]">
+                        <div className="rounded-xl bg-[var(--cp-ivory)] p-2 text-center">
+                          <p className="text-[9px] text-[var(--cp-muted)]">
                             {t.temperature}
                           </p>
                           <p className="mt-1 text-sm font-semibold text-[#302c28]">
@@ -1332,8 +1294,8 @@ export default function ToolsMenu({
                           </p>
                         </div>
 
-                        <div className="rounded-none bg-[var(--cp-ivory)] p-2 text-center">
-                          <p className="text-[9px] text-[var(--cp-muted-light)]">
+                        <div className="rounded-xl bg-[var(--cp-ivory)] p-2 text-center">
+                          <p className="text-[9px] text-[var(--cp-muted)]">
                             {t.feelsLike}
                           </p>
                           <p className="mt-1 text-sm font-semibold text-[#302c28]">
@@ -1341,16 +1303,18 @@ export default function ToolsMenu({
                           </p>
                         </div>
 
-                        <div className="rounded-none bg-[var(--cp-ivory)] p-2 text-center">
-                          <p className="text-[9px] text-[var(--cp-muted-light)]">{t.wind}</p>
+                        <div className="rounded-xl bg-[var(--cp-ivory)] p-2 text-center">
+                          <p className="text-[9px] text-[var(--cp-muted)]">{t.wind}</p>
                           <p className="mt-1 text-sm font-semibold text-[#302c28]">
                             {weather.wind} km/h
                           </p>
                         </div>
                       </div>
                     ) : (
-                      <p className="mt-4 text-xs text-[var(--cp-muted)]">{t.noCity}</p>
+                      <p className="mt-4 text-xs text-[var(--cp-red)]">{t.weatherError}</p>
                     )}
+                    {weather && <p className="mt-3 text-xs text-[var(--cp-muted)]">{t.updated}: {new Intl.DateTimeFormat(locale, {timeZone: weather.timezone, dateStyle: "short", timeStyle: "short"}).format(weather.observedAt)} · <a href="https://open-meteo.com/" target="_blank" rel="noreferrer" className="underline">{t.sourceWeather}</a></p>}
+                    <button type="button" disabled={weatherLoading} onClick={() => void loadWeather(city)} className="mt-3 w-full rounded-xl border border-[var(--cp-line)] py-2 text-xs font-semibold">{t.refreshWeather}</button>
                   </div>
                 )}
               </div>
@@ -1358,34 +1322,38 @@ export default function ToolsMenu({
 
             {tab === "currency" && (
               <div>
-                <p className="text-[10px] font-semibold text-[var(--cp-muted-light)]">
+                <p className="text-[10px] font-semibold text-[var(--cp-muted)]">
                   {t.currency}
                 </p>
 
-                <div className="mt-4 rounded-none bg-white p-4 ring-1 ring-[var(--cp-line)]">
-                  <label className="text-[10px] text-[var(--cp-muted)]">
-                    {t.amount}
-                  </label>
+                <div className="mt-4 rounded-xl bg-white p-4 ring-1 ring-[var(--cp-line)]">
+                  <div className="flex items-center justify-between gap-2 text-xs text-[var(--cp-muted)]">
+                    <label htmlFor="currency-amount">{currencyDirection === "SAR" ? t.sar : t.cny} ({currencyDirection})</label>
+                    <button type="button" onClick={() => setCurrencyDirection(value => value === "SAR" ? "CNY" : "SAR")} className="rounded-full border border-[var(--cp-line)] px-2 py-1 text-xs">⇄ {t.switchCurrency}</button>
+                  </div>
 
                   <input
+                    id="currency-amount"
                     type="number"
+                    inputMode="decimal"
                     min="0"
                     value={amount}
                     onChange={(event) => setAmount(event.target.value)}
-                    className="mt-2 w-full rounded-none border border-[var(--cp-line)] bg-[var(--cp-ivory)] px-4 py-3 text-sm outline-none focus:border-[var(--cp-red)]"
+                    className="mt-2 w-full rounded-xl border border-[var(--cp-line)] bg-[var(--cp-ivory)] px-4 py-3 text-sm outline-none focus:border-[var(--cp-red)]"
                   />
 
                   <div className="mt-4">
-                    <p className="text-[10px] text-[var(--cp-muted-light)]">{t.cnyValue}</p>
+                    <p className="text-[10px] text-[var(--cp-muted)]">{currencyDirection === "SAR" ? t.cny : t.sar}</p>
 
                     <p className="mt-1 text-2xl font-semibold text-[#302c28]">
                       {currencyLoading
                         ? "..."
                         : converted !== null
-                          ? `${converted.toFixed(2)} CNY`
+                          ? `${converted.toFixed(2)} ${currencyDirection === "SAR" ? "CNY" : "SAR"}`
                           : "—"}
                     </p>
 
+                    {rate && <p className="mt-3 text-xs text-[var(--cp-muted)]">1 SAR = {rate.toFixed(4)} CNY · {t.dailyRate}<br/>{rateUpdatedAt && `${t.updated}: ${new Intl.DateTimeFormat(locale, {dateStyle:"short", timeStyle:"short"}).format(new Date(rateUpdatedAt))}`}<br/><a href="https://www.exchangerate-api.com/" target="_blank" rel="noreferrer" className="underline">ExchangeRate-API</a></p>}
                     {!currencyLoading && rate === null && (
                       <p className="mt-2 text-[10px] text-[var(--cp-red)]">
                         {t.rateError}
@@ -1396,8 +1364,8 @@ export default function ToolsMenu({
 
                 <button
                   type="button"
-                  onClick={() => void loadRate()}
-                  className="mt-3 w-full rounded-none bg-[var(--cp-brown-deep)] px-4 py-3 text-xs font-semibold text-white transition hover:bg-[var(--cp-red)]"
+                  disabled={currencyLoading} onClick={() => void loadRate()}
+                  className="mt-3 w-full rounded-xl bg-[var(--cp-brown-deep)] px-4 py-3 text-xs font-semibold text-white transition hover:bg-[var(--cp-red)]"
                 >
                   {currencyLoading ? t.loadingRate : t.refresh}
                 </button>
@@ -1406,13 +1374,14 @@ export default function ToolsMenu({
 
             {tab === "shipping" && (
               <div>
-                <p className="text-[10px] font-semibold text-[var(--cp-muted-light)]">
+                <p className="text-[10px] font-semibold text-[var(--cp-muted)]">
                   {t.shipping}
                 </p>
+                <p className="mt-2 text-xs text-[var(--cp-muted)]">{t.estimateOnly}</p>
 
                 <div className="mt-4">
                   <label className="text-[10px] text-[var(--cp-muted)]">
-                    {t.actualWeight} ({t.kg})
+                    {t.totalWeight} ({t.kg})
                   </label>
 
                   <input
@@ -1421,7 +1390,7 @@ export default function ToolsMenu({
                     step="0.01"
                     value={weight}
                     onChange={(event) => setWeight(event.target.value)}
-                    className="mt-2 w-full rounded-none border border-[var(--cp-line)] bg-white px-3 py-3 text-sm outline-none focus:border-[var(--cp-red)]"
+                    className="mt-2 w-full rounded-xl border border-[var(--cp-line)] bg-white px-3 py-3 text-sm outline-none focus:border-[var(--cp-red)]"
                   />
                 </div>
 
@@ -1436,7 +1405,7 @@ export default function ToolsMenu({
                     step="1"
                     value={cartons}
                     onChange={(event) => setCartons(event.target.value)}
-                    className="mt-2 w-full rounded-none border border-[var(--cp-line)] bg-white px-3 py-3 text-sm outline-none focus:border-[var(--cp-red)]"
+                    className="mt-2 w-full rounded-xl border border-[var(--cp-line)] bg-white px-3 py-3 text-sm outline-none focus:border-[var(--cp-red)]"
                   />
                 </div>
 
@@ -1452,7 +1421,7 @@ export default function ToolsMenu({
                       step="0.1"
                       value={length}
                       onChange={(event) => setLength(event.target.value)}
-                      className="mt-2 w-full rounded-none border border-[var(--cp-line)] bg-white px-3 py-3 text-sm outline-none focus:border-[var(--cp-red)]"
+                      className="mt-2 w-full rounded-xl border border-[var(--cp-line)] bg-white px-3 py-3 text-sm outline-none focus:border-[var(--cp-red)]"
                     />
                   </div>
 
@@ -1467,7 +1436,7 @@ export default function ToolsMenu({
                       step="0.1"
                       value={width}
                       onChange={(event) => setWidth(event.target.value)}
-                      className="mt-2 w-full rounded-none border border-[var(--cp-line)] bg-white px-3 py-3 text-sm outline-none focus:border-[var(--cp-red)]"
+                      className="mt-2 w-full rounded-xl border border-[var(--cp-line)] bg-white px-3 py-3 text-sm outline-none focus:border-[var(--cp-red)]"
                     />
                   </div>
 
@@ -1482,7 +1451,7 @@ export default function ToolsMenu({
                       step="0.1"
                       value={height}
                       onChange={(event) => setHeight(event.target.value)}
-                      className="mt-2 w-full rounded-none border border-[var(--cp-line)] bg-white px-3 py-3 text-sm outline-none focus:border-[var(--cp-red)]"
+                      className="mt-2 w-full rounded-xl border border-[var(--cp-line)] bg-white px-3 py-3 text-sm outline-none focus:border-[var(--cp-red)]"
                     />
                   </div>
                 </div>
@@ -1494,7 +1463,7 @@ export default function ToolsMenu({
                     <button
                       type="button"
                       onClick={() => setMethod("air")}
-                      className={`rounded-none px-3 py-3 text-xs font-semibold ${
+                      className={`rounded-xl px-3 py-3 text-xs font-semibold ${
                         method === "air"
                           ? "bg-[var(--cp-brown-deep)] text-white"
                           : "bg-white text-[var(--cp-brown)] ring-1 ring-[var(--cp-line)]"
@@ -1506,7 +1475,7 @@ export default function ToolsMenu({
                     <button
                       type="button"
                       onClick={() => setMethod("sea")}
-                      className={`rounded-none px-3 py-3 text-xs font-semibold ${
+                      className={`rounded-xl px-3 py-3 text-xs font-semibold ${
                         method === "sea"
                           ? "bg-[var(--cp-brown-deep)] text-white"
                           : "bg-white text-[var(--cp-brown)] ring-1 ring-[var(--cp-line)]"
@@ -1518,8 +1487,8 @@ export default function ToolsMenu({
                 </div>
 
                 <div className="mt-5 grid grid-cols-2 gap-2">
-                  <div className="rounded-none bg-white p-4 ring-1 ring-[var(--cp-line)]">
-                    <p className="text-[9px] text-[var(--cp-muted-light)]">{t.totalVolume}</p>
+                  <div className="rounded-xl bg-white p-4 ring-1 ring-[var(--cp-line)]">
+                    <p className="text-[9px] text-[var(--cp-muted)]">{t.totalVolume}</p>
 
                     <p className="mt-2 text-xl font-semibold text-[#302c28]">
                       {shipping.totalVolumeM3.toFixed(3)}
@@ -1527,8 +1496,8 @@ export default function ToolsMenu({
                     </p>
                   </div>
 
-                  <div className="rounded-none bg-white p-4 ring-1 ring-[var(--cp-line)]">
-                    <p className="text-[9px] text-[var(--cp-muted-light)]">
+                  <div className="rounded-xl bg-white p-4 ring-1 ring-[var(--cp-line)]">
+                    <p className="text-[9px] text-[var(--cp-muted)]">
                       {t.volumetricWeight}
                     </p>
 
@@ -1541,9 +1510,9 @@ export default function ToolsMenu({
                   </div>
                 </div>
 
-                <div className="mt-2 rounded-none bg-white p-4 ring-1 ring-[var(--cp-line)]">
-                  <p className="text-[9px] text-[var(--cp-muted-light)]">
-                    {t.chargeableWeight}
+                <div className="mt-2 rounded-xl bg-white p-4 ring-1 ring-[var(--cp-line)]">
+                  <p className="text-[9px] text-[var(--cp-muted)]">
+                    {method === "air" ? t.chargeableWeight : t.actualWeight}
                   </p>
 
                   <p className="mt-2 text-2xl font-semibold text-[#302c28]">
@@ -1563,7 +1532,7 @@ export default function ToolsMenu({
                   </p>
                 </div>
 
-                <div className="mt-4 rounded-none border border-[var(--cp-line)] bg-[var(--cp-white)] p-4">
+                <div className="mt-4 rounded-xl border border-[var(--cp-line)] bg-[var(--cp-white)] p-4">
                   <p className="text-[10px] font-semibold text-[var(--cp-brown)]">
                     {t.calculationBasis}
                   </p>
@@ -1573,19 +1542,19 @@ export default function ToolsMenu({
                   </p>
 
                   {method === "air" && (
-                    <p className="mt-2 text-[9px] leading-5 text-[var(--cp-muted-light)]">
+                    <p className="mt-2 text-[9px] leading-5 text-[var(--cp-muted)]">
                       {t.source}: {t.iata}. {t.carrierDependent}.
                     </p>
                   )}
 
                   {method === "sea" && (
-                    <p className="mt-2 text-[9px] leading-5 text-[var(--cp-muted-light)]">
+                    <p className="mt-2 text-[9px] leading-5 text-[var(--cp-muted)]">
                       {t.source}: {t.carrierDependent}.
                     </p>
                   )}
                 </div>
 
-                <div className="mt-4 rounded-none border border-[#ead3ce] bg-[var(--cp-white)8f6] p-4">
+                <div className="mt-4 rounded-xl border border-[#ead3ce] bg-[var(--cp-white)] p-4">
                   <p className="text-[10px] leading-5 text-[var(--cp-muted)]">
                     {t.shippingExplanation}
                   </p>
@@ -1598,7 +1567,7 @@ export default function ToolsMenu({
                 <div className="mb-5">
                   <div className="flex items-start justify-between gap-4">
                     <div>
-                      <p className="text-[10px] font-semibold tracking-[0.18em] text-[var(--cp-muted-light)]">
+                      <p className="text-[10px] font-semibold tracking-[0.18em] text-[var(--cp-muted)]">
                         🧧 {t.holidays}
                       </p>
 
@@ -1619,7 +1588,7 @@ export default function ToolsMenu({
                       </p>
                     </div>
 
-                    <span className="shrink-0 rounded-none bg-[var(--cp-ivory-light)] px-3 py-2 text-[10px] font-semibold text-[var(--cp-brown)]">
+                    <span className="shrink-0 rounded-xl bg-[var(--cp-ivory-light)] px-3 py-2 text-[10px] font-semibold text-[var(--cp-brown)]">
                       {holidayYear}
                     </span>
                   </div>
@@ -1635,7 +1604,7 @@ export default function ToolsMenu({
                     onChange={(event) =>
                       setHolidayYear(Number(event.target.value))
                     }
-                    className="w-full rounded-none border border-[var(--cp-line)] bg-white px-4 py-3 text-xs font-semibold text-[var(--cp-brown)] outline-none transition focus:border-[var(--cp-red)]"
+                    className="w-full rounded-xl border border-[var(--cp-line)] bg-white px-4 py-3 text-xs font-semibold text-[var(--cp-brown)] outline-none transition focus:border-[var(--cp-red)]"
                   >
                     <option value={2026}>2026</option>
                     <option value={2027}>2027</option>
@@ -1646,10 +1615,10 @@ export default function ToolsMenu({
                   {holidays.map((holiday, index) => (
                     <details
                       key={`${holidayYear}-${holiday.id}`}
-                      className="group overflow-hidden rounded-none border border-[#e5ded7] bg-white transition-shadow open:shadow-[0_8px_25px_rgba(40,30,20,0.06)]"
+                      className="group overflow-hidden rounded-xl border border-[#e5ded7] bg-white transition-shadow open:shadow-[0_8px_25px_rgba(40,30,20,0.06)]"
                     >
                       <summary className="flex cursor-pointer list-none items-center gap-3 px-4 py-4 [&::-webkit-details-marker]:hidden">
-                        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-none bg-[var(--cp-ivory)] text-sm font-semibold text-[var(--cp-muted-light)]">
+                        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[var(--cp-ivory)] text-sm font-semibold text-[var(--cp-muted)]">
                           {String(index + 1).padStart(2, "0")}
                         </span>
 
@@ -1658,7 +1627,7 @@ export default function ToolsMenu({
                             {holiday.name[language]}
                           </p>
 
-                          <p className="mt-1 text-[9px] text-[var(--cp-muted-light)]">
+                          <p className="mt-1 text-[9px] text-[var(--cp-muted)]">
                             {language === "ar"
                               ? "اضغط لعرض التاريخ والتفاصيل"
                               : language === "zh"
@@ -1667,15 +1636,15 @@ export default function ToolsMenu({
                           </p>
                         </div>
 
-                        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-none bg-[var(--cp-ivory)] text-sm text-[var(--cp-muted)] transition-transform group-open:rotate-180">
+                        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-[var(--cp-ivory)] text-sm text-[var(--cp-muted)] transition-transform group-open:rotate-180">
                           ↓
                         </span>
                       </summary>
 
                       <div className="border-t border-[#eee8e1] px-4 pb-4 pt-3">
                         <div className="grid grid-cols-2 gap-2">
-                          <div className="rounded-none bg-[var(--cp-ivory)] p-3">
-                            <p className="text-[9px] text-[var(--cp-muted-light)]">
+                          <div className="rounded-xl bg-[var(--cp-ivory)] p-3">
+                            <p className="text-[9px] text-[var(--cp-muted)]">
                               {language === "ar"
                                 ? "تاريخ البداية"
                                 : language === "zh"
@@ -1688,8 +1657,8 @@ export default function ToolsMenu({
                             </p>
                           </div>
 
-                          <div className="rounded-none bg-[var(--cp-ivory)] p-3">
-                            <p className="text-[9px] text-[var(--cp-muted-light)]">
+                          <div className="rounded-xl bg-[var(--cp-ivory)] p-3">
+                            <p className="text-[9px] text-[var(--cp-muted)]">
                               {language === "ar"
                                 ? "مدة الإجازة"
                                 : language === "zh"
@@ -1708,7 +1677,7 @@ export default function ToolsMenu({
                           </div>
                         </div>
 
-                        <div className="mt-3 rounded-none border border-[#ead3ce] bg-[var(--cp-white)8f6] p-3">
+                        <div className="mt-3 rounded-xl border border-[#ead3ce] bg-[var(--cp-white)] p-3">
                           <p className="text-[9px] font-semibold text-[var(--cp-red)]">
                             ⚠️ {t.factoryWarning}
                           </p>
@@ -1722,7 +1691,7 @@ export default function ToolsMenu({
                   ))}
                 </div>
 
-                <div className="mt-4 rounded-none border border-[#ead3ce] bg-[var(--cp-white)8f6] p-4">
+                <div className="mt-4 rounded-xl border border-[#ead3ce] bg-[var(--cp-white)] p-4">
                   <p className="text-[10px] font-semibold text-[var(--cp-red)]">
                     ⚠️ {t.factoryWarning}
                   </p>

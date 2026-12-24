@@ -7,6 +7,7 @@ export async function GET() {
     const response = await fetch(
       "https://open.er-api.com/v6/latest/SAR",
       {
+        signal: AbortSignal.timeout(8000),
         cache: "no-store",
       }
     );
@@ -36,11 +37,12 @@ export async function GET() {
           SAR: 1,
           CNY: sarToCny,
         },
-        updatedAt: new Date().toISOString(),
+        updatedAt: Number.isFinite(data.time_last_update_unix) ? new Date(data.time_last_update_unix * 1000).toISOString() : null,
+        source: "ExchangeRate-API",
       },
       {
         headers: {
-          "Cache-Control": "no-store",
+          "Cache-Control": "public, s-maxage=3600, stale-while-revalidate=300",
         },
       }
     );
