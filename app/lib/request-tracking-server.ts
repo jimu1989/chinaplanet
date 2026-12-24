@@ -8,11 +8,21 @@ const MAX_TOKEN_LENGTH = 512;
 const CANONICAL_SITE_URL = "https://chinaplanet-arabia.vercel.app";
 
 function deriveKey(purpose: string) {
-  // Prefer a dedicated server-only secret. The service-role key fallback is domain-separated
-  // into independent encryption, signing, and display-reference keys; never expose the source key.
-  const secret = process.env.REQUEST_TRACKING_SECRET || process.env.SUPABASE_SERVICE_ROLE_KEY;
+  // Use only a dedicated server-only secret, never a database credential that might be a public key.
+  const secret = process.env.REQUEST_TRACKING_SECRET;
   if (!secret) throw new Error("Tracking configuration is missing");
   return createHmac("sha256", secret).update(`${KEY_CONTEXT}/${purpose}`).digest();
+}
+
+export function isServiceRoleCredential(key: string | undefined): boolean {
+  if (!key) return false;
+  if (key.startsWith("sb_secret_")) return true;
+  try {
+    const parts = key.split(".");
+    if (parts.length !== 3) return false;
+    const claims = JSON.parse(Buffer.from(parts[1], "base64url").toString("utf8")) as { role?: unknown };
+    return claims.role === "service_role";
+  } catch { return false; }
 }
 
 function isSupportedId(value: unknown): value is string {

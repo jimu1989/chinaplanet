@@ -3,7 +3,7 @@ import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { createClient } from "@supabase/supabase-js";
 import { Resend } from "resend";
-import { createTrackingReceipt } from "../../lib/request-tracking-server";
+import { createTrackingReceipt, isServiceRoleCredential } from "../../lib/request-tracking-server";
 import type { TrackingReceipt } from "../../lib/request-tracking";
 
 const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
@@ -15,7 +15,8 @@ const allowedLanguages = ["ar", "en", "zh"] as const;
 type Language = (typeof allowedLanguages)[number];
 
 function createAdminClient() {
-  if (!supabaseUrl || !serviceRoleKey) {
+  if (!supabaseUrl || !serviceRoleKey || !isServiceRoleCredential(serviceRoleKey)) {
+    console.error("SERVICE REQUEST CONFIG: missing or non-privileged server credential");
     return null;
   }
 

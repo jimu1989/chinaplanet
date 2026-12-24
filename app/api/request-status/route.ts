@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { createClient } from "@supabase/supabase-js";
 import { isTrackingStatus } from "../../lib/request-tracking";
-import { trackingReference, verifyTrackingToken } from "../../lib/request-tracking-server";
+import { isServiceRoleCredential, trackingReference, verifyTrackingToken } from "../../lib/request-tracking-server";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -27,7 +27,7 @@ export async function POST(request: Request) {
 
     const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
     const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
-    if (!url || !key) return json({ error: "unavailable" }, 503);
+    if (!url || !key || !isServiceRoleCredential(key)) return json({ error: "unavailable" }, 503);
     const admin = createClient(url, key, { auth: { autoRefreshToken: false, persistSession: false } });
     const { data, error } = await admin.from("service_requests")
       .select("id,status,created_at")
