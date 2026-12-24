@@ -33,7 +33,7 @@ const GEMINI_MODEL =
 
 // The free router automatically chooses available zero-cost models.
 // Do not activate any paid model without the owner's explicit approval.
-const OPENROUTER_MODEL = "openrouter/free";
+const FREE_MODELS = ["openrouter/free", "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free"] as const;
 
 type OpenRouterMessage = {
   role: "system" | "user" | "assistant";
@@ -302,7 +302,7 @@ async function requestModel(
     OPENROUTER_URL,
     {
       method: "POST",
-      signal: AbortSignal.timeout(15000),
+      signal: AbortSignal.timeout(8500),
       headers: {
         Authorization:
           `Bearer ${OPENROUTER_API_KEY}`,
@@ -322,6 +322,7 @@ async function requestModel(
         messages,
         temperature: 0.2,
         max_tokens: 900,
+        reasoning: { enabled: false },
         stream: false,
 
         provider: {
@@ -447,19 +448,23 @@ export async function runAI(message: string, context: AIContext, history: AIMess
   const messages: OpenRouterMessage[] = [
     { role: "system", content: systemPrompt }, ...historyToMessages(history), { role: "user", content: cleanMessage },
   ];
-  try {
-    const { response, data } = await requestModel(OPENROUTER_MODEL, messages);
-    if (response.ok) {
-      const raw = data?.choices?.[0]?.message?.content;
-      const answer = typeof raw === "string" ? cleanAIAnswer(raw) : null;
-      if (answer) {
-        console.log("AI model success:", typeof data.model === "string" ? data.model : OPENROUTER_MODEL);
-        return { success: true, message: answer, intent: routing.intent, toolsUsed: routing.tools };
+  for (const model of FREE_MODELS) {
+    try {
+      const { response, data } = await requestModel(model, messages);
+      if (response.ok) {
+        const raw = data?.choices?.[0]?.message?.content;
+        const answer = typeof raw === "string" ? cleanAIAnswer(raw) : null;
+        if (answer) {
+          console.log("AI model success:", typeof data.model === "string" ? data.model : model);
+          return { success: true, message: answer, intent: routing.intent, toolsUsed: routing.tools };
+        }
       }
+      console.warn("AI provider unavailable:", response.status);
+      // Avoid repeating requests for credential failures or account-wide rate caps.
+      if ([401, 402, 403].includes(response.status) || (response.status === 429 && response.headers.has("x-ratelimit-remaining") && response.headers.get("x-ratelimit-remaining") === "0")) break;
+    } catch (error) {
+      console.warn("AI request unsuccessful:", error instanceof Error ? error.name : "unknown");
     }
-    console.warn("AI provider unavailable:", response.status);
-  } catch (error) {
-    console.warn("AI request unsuccessful:", error instanceof Error ? error.name : "unknown");
   }
   return serviceFallback(cleanMessage, context, routing);
 }
