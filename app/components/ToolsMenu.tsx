@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
+import { Clock3, CloudSun, Coins, Package, CalendarDays, SlidersHorizontal, X, Plane, Ship } from "lucide-react";
 
 type Language = "ar" | "en" | "zh";
 
@@ -743,13 +744,7 @@ export default function ToolsMenu({
     y: number;
   } | null>(null);
 
-  const [dragging, setDragging] = useState(false);
-
   const cityScrollRef = useRef<HTMLDivElement>(null);
- const dragOffset = useRef({
-    x: 0,
-    y: 0,
-  });
   const [tab, setTab] = useState<Tab>("time");
   const [now, setNow] = useState<Date | null>(null);
 
@@ -781,58 +776,6 @@ export default function ToolsMenu({
     const timer = window.setInterval(() => setNow(new Date()), 1000);
     return () => window.clearInterval(timer);
   }, [open, tab]);
-
-  function handleMenuPointerDown(event: React.PointerEvent<HTMLDivElement>) {
-    if (window.innerWidth < 768 || (event.target as HTMLElement).closest("button")) return;
-    const menu = event.currentTarget.parentElement;
-
-    if (!menu) {
-      return;
-    }
-
-    const rect = menu.getBoundingClientRect();
-
-    dragOffset.current = {
-      x: event.clientX - rect.left,
-      y: event.clientY - rect.top,
-    };
-
-    setDragging(true);
-
-    event.currentTarget.setPointerCapture(event.pointerId);
-  }
-
-  function handleMenuPointerMove(event: React.PointerEvent<HTMLDivElement>) {
-    if (!dragging) {
-      return;
-    }
-
-    const menuWidth = 420;
-    const menuHeight = 120;
-
-    const maxX = Math.max(8, window.innerWidth - menuWidth - 8);
-
-    const maxY = Math.max(8, window.innerHeight - menuHeight - 8);
-
-    const x = Math.min(Math.max(8, event.clientX - dragOffset.current.x), maxX);
-
-    const y = Math.min(Math.max(8, event.clientY - dragOffset.current.y), maxY);
-
-    setMenuPosition({
-      x,
-      y,
-    });
-  }
-
-  function handleMenuPointerUp(event: React.PointerEvent<HTMLDivElement>) {
-    setDragging(false);
-
-    try {
-      event.currentTarget.releasePointerCapture(event.pointerId);
-    } catch {
-      // Pointer capture may already be released.
-    }
-  }
 
   async function loadRate() {
     setCurrencyLoading(true);
@@ -1072,19 +1015,27 @@ export default function ToolsMenu({
 
   const holidays = useMemo(() => HOLIDAYS[holidayYear] ?? [], [holidayYear]);
 
-  const tabs: Array<[Tab, string, string]> = [
-    ["time", "🕐", t.time],
-    ["weather", "🌤️", t.weather],
-    ["currency", "💱", t.currency],
-    ["shipping", "📦", t.shipping],
-    ["holidays", "🧧", t.holidays],
-  ];
+  const tabs = [
+    ["time", Clock3, t.time],
+    ["weather", CloudSun, t.weather],
+    ["currency", Coins, t.currency],
+    ["shipping", Package, t.shipping],
+    ["holidays", CalendarDays, t.holidays],
+  ] as const;
 
   return (
     <div className="relative">
       <button
         type="button"
-        onClick={() => { if (!open) { setNow(new Date()); chooseTab(tab); } setOpen(value => !value); }}
+        onClick={(event) => {
+          if (!open) {
+            const rect = event.currentTarget.getBoundingClientRect();
+            const panelWidth = Math.min(460, window.innerWidth - 24);
+            setMenuPosition({ x: Math.max(12, Math.min(rect.left, window.innerWidth - panelWidth - 12)), y: window.innerWidth < 768 ? 84 : rect.bottom + 12 });
+            setNow(new Date()); chooseTab(tab);
+          }
+          setOpen(value => !value);
+        }}
         aria-expanded={open}
         aria-label={t.tools}
         className={`flex items-center gap-2 rounded-full border px-4 py-2.5 text-[12px] font-semibold transition ${
@@ -1093,7 +1044,7 @@ export default function ToolsMenu({
             : "border-[var(--cp-line-dark)] text-[var(--cp-brown)] hover:border-[var(--cp-red)] hover:text-[var(--cp-red)]"
         }`}
       >
-        <span aria-hidden="true">⚙</span>
+        <SlidersHorizontal size={15} strokeWidth={1.9} aria-hidden="true" />
         {t.tools}
       </button>
 
@@ -1101,7 +1052,7 @@ export default function ToolsMenu({
         <div
           dir={language === "ar" ? "rtl" : "ltr"}
           role="dialog" aria-label={t.tools}
-          className="fixed z-[80] w-[420px] max-w-[calc(100vw-24px)] overflow-hidden rounded-2xl border border-[var(--cp-line)] bg-[var(--cp-ivory)] shadow-[0_20px_60px_rgba(40,30,20,0.22)]"
+          className="fixed z-[80] w-[460px] max-w-[calc(100vw-24px)] overflow-hidden rounded-3xl border border-[var(--cp-line)] bg-[var(--cp-ivory-light)] shadow-[0_24px_80px_rgba(40,30,20,0.23)]"
 
           style={{
             left: menuPosition ? `${menuPosition.x}px` : undefined,
@@ -1109,48 +1060,27 @@ export default function ToolsMenu({
             right: menuPosition ? undefined : "12px",
           }}
         >
-          <div
-            onPointerDown={handleMenuPointerDown}
-            onPointerMove={handleMenuPointerMove}
-            onPointerUp={handleMenuPointerUp}
-            onPointerCancel={handleMenuPointerUp}
-            className={`flex cursor-grab select-none items-center justify-between border-b border-[var(--cp-line)] bg-white px-4 py-2 ${
-              dragging ? "cursor-grabbing" : ""
-            }`}
-            style={{ touchAction: "none" }}
-          >
-            <span className="text-[9px] font-semibold tracking-[0.12em] text-[var(--cp-muted)]">
-              {language === "ar"
-                ? "اسحب لتحريك القائمة"
-                : language === "zh"
-                  ? "拖动移动菜单"
-                  : "DRAG TO MOVE"}
-            </span>
-
-            <button type="button" aria-label={t.close} onClick={() => setOpen(false)} className="h-9 w-9 rounded-full text-xl font-semibold text-[var(--cp-brown)] hover:bg-[var(--cp-ivory)]">×</button>
+          <div className="flex items-center justify-between gap-3 border-b border-[var(--cp-line)] bg-white px-5 py-4">
+            <div className="flex items-center gap-3">
+              <span className="grid h-11 w-11 place-items-center rounded-2xl bg-[#f9e8e2] text-[var(--cp-red-dark)]"><SlidersHorizontal size={21} /></span>
+              <div>
+                <h2 className="text-base font-bold leading-tight text-[var(--cp-brown-deep)]">{language === "ar" ? "أدواتك مع الصين" : language === "zh" ? "中国实用工具" : "China travel & trade tools"}</h2>
+                <p className="mt-1 text-xs font-medium text-[var(--cp-muted)]">🇸🇦 {t.saudi} ↔ 🇨🇳 {t.china}</p>
+              </div>
+            </div>
+            <button type="button" aria-label={t.close} onClick={() => setOpen(false)} className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-[var(--cp-line)] bg-white text-[var(--cp-brown)] hover:bg-[var(--cp-ivory)]"><X size={19} /></button>
           </div>
-
-          <div className="overflow-x-auto border-b border-[var(--cp-line)] bg-white p-2">
-            <div className="flex min-w-max gap-1">
-              {tabs.map(([value, icon, label]) => (
-                <button
-                  key={value}
-                  type="button"
-                  onClick={() => chooseTab(value)}
-                  className={`rounded-xl px-3 py-2 text-[10px] font-semibold transition ${
-                    tab === value
-                      ? "bg-[var(--cp-brown-deep)] text-white"
-                      : "text-[var(--cp-muted)] hover:bg-[var(--cp-ivory-light)]"
-                  }`}
-                >
-                  <span className="me-1">{icon}</span>
-                  {label}
+          <div className="border-b border-[var(--cp-line)] bg-white px-3 pb-3 pt-2">
+            <div className="grid grid-cols-5 gap-1">
+              {tabs.map(([value, Icon, label]) => (
+                <button key={value} type="button" aria-pressed={tab === value} onClick={() => chooseTab(value)} className={`flex min-h-[64px] flex-col items-center justify-center gap-1.5 rounded-xl px-1 py-2 text-center text-[11px] font-semibold leading-tight transition ${tab === value ? "bg-[var(--cp-red-dark)] text-white shadow-sm" : "text-[var(--cp-brown)] hover:bg-[var(--cp-ivory)]"}`}>
+                  <Icon size={19} strokeWidth={1.8} aria-hidden="true" /><span>{label}</span>
                 </button>
               ))}
             </div>
           </div>
 
-          <div className="max-h-[calc(100dvh-200px)] overflow-y-auto overscroll-contain p-5">
+          <div className="max-h-[calc(100dvh-255px)] overflow-y-auto overscroll-contain px-4 py-4 sm:p-5">
             {tab === "time" && (
               <div>
                 <div className="grid gap-3">
@@ -1168,7 +1098,7 @@ export default function ToolsMenu({
 
             {tab === "weather" && (
               <div>
-                <p className="text-[10px] font-semibold text-[var(--cp-muted)]">
+                <p className="text-xs font-semibold text-[var(--cp-muted)]">
                   {t.weather}
                 </p>
 
@@ -1176,15 +1106,15 @@ export default function ToolsMenu({
                   <div className="flex items-center justify-between">
                     <p className="text-xs font-semibold tracking-wide text-[var(--cp-muted)]">{language === "ar"? "المدن السريعة" : language === "zh"? "快速城市" : "Quick cities"}</p>
                     <div className="flex gap-1">
-                      <button type="button" onClick={() => cityScrollRef.current?.scrollBy({ left: -220, behavior: "smooth" })} className="h-6 w-6 rounded-xl bg-white ring-1 ring-[var(--cp-line)] flex items-center justify-center text-sm hover:bg-black hover:text-white">‹</button>
-                      <button type="button" onClick={() => cityScrollRef.current?.scrollBy({ left: 220, behavior: "smooth" })} className="h-6 w-6 rounded-xl bg-white ring-1 ring-[var(--cp-line)] flex items-center justify-center text-sm hover:bg-black hover:text-white">›</button>
+                      <button type="button" onClick={() => cityScrollRef.current?.scrollBy({ left: -220, behavior: "smooth" })} className="h-6 w-6 rounded-xl bg-white ring-1 ring-[var(--cp-line)] flex items-center justify-center text-sm hover:bg-[var(--cp-red-dark)] hover:text-white">‹</button>
+                      <button type="button" onClick={() => cityScrollRef.current?.scrollBy({ left: 220, behavior: "smooth" })} className="h-6 w-6 rounded-xl bg-white ring-1 ring-[var(--cp-line)] flex items-center justify-center text-sm hover:bg-[var(--cp-red-dark)] hover:text-white">›</button>
                     </div>
                   </div>
                   <div ref={cityScrollRef} className="mt-3 flex gap-2 overflow-x-auto pb-3 snap-x snap-mandatory -mx-1 px-1 scrollbar-hide" style={{scrollbarWidth:"none"}}>
                     {QUICK_WEATHER_CITIES.map((item) => {
                       const active = city?.latitude === item.latitude;
                       return (
-                        <button key={`${item.latitude}-${item.longitude}`} type="button" onClick={() => void loadWeather(item)} className={`snap-start shrink-0 flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs font-bold ring-1 transition ${active? "bg-black text-white ring-black" : "bg-white text-[var(--cp-brown)] ring-[var(--cp-line)] hover:bg-black hover:text-white"}`}>
+                        <button key={`${item.latitude}-${item.longitude}`} type="button" onClick={() => void loadWeather(item)} className={`snap-start shrink-0 flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs font-bold ring-1 transition ${active? "bg-[var(--cp-red-dark)] text-white ring-[var(--cp-red-dark)]" : "bg-white text-[var(--cp-brown)] ring-[var(--cp-line)] hover:bg-[var(--cp-red-dark)] hover:text-white"}`}>
                           <span>{item.countryCode==="SA"?"🇸🇦":"🇨🇳"}</span><span className="whitespace-nowrap">{cityName(item, language)}</span>
                         </button>
                       );
@@ -1193,7 +1123,7 @@ export default function ToolsMenu({
                 </section>
 
                 <section className="mt-5">
-                  <p className="text-[10px] font-semibold text-[var(--cp-muted)]">
+                  <p className="text-xs font-semibold text-[var(--cp-muted)]">
                     {language === "ar"
                       ? "البحث عن مدينة"
                       : language === "zh"
@@ -1201,7 +1131,7 @@ export default function ToolsMenu({
                         : "Search for a city"}
                   </p>
 
-                  <p className="mt-1 text-[9px] leading-5 text-[var(--cp-muted)]">
+                  <p className="mt-1 text-[11px] leading-5 text-[var(--cp-muted)]">
                     {language === "ar"
                       ? "اكتب اسم المدينة بالعربي أو English أو 中文"
                       : language === "zh"
@@ -1255,7 +1185,7 @@ export default function ToolsMenu({
                               {cityName(item, language)}
                             </p>
 
-                            <p className="mt-1 text-[9px] text-[var(--cp-muted)]">
+                            <p className="mt-1 text-[11px] text-[var(--cp-muted)]">
                               {cityCountry(item, language)}
                             </p>
                           </div>
@@ -1273,12 +1203,12 @@ export default function ToolsMenu({
                           {cityName(city, language)}
                         </p>
 
-                        <p className="mt-1 text-[9px] text-[var(--cp-muted)]">
+                        <p className="mt-1 text-[11px] text-[var(--cp-muted)]">
                           {cityCountry(city, language)}
                         </p>
                       </div>
 
-                      <span className="text-2xl">🌤️</span>
+                      <CloudSun size={26} className="text-[var(--cp-red)]" />
                     </div>
 
                     {weatherLoading ? (
@@ -1286,7 +1216,7 @@ export default function ToolsMenu({
                     ) : weather ? (
                       <div className="mt-4 grid grid-cols-3 gap-2">
                         <div className="rounded-xl bg-[var(--cp-ivory)] p-2 text-center">
-                          <p className="text-[9px] text-[var(--cp-muted)]">
+                          <p className="text-[11px] text-[var(--cp-muted)]">
                             {t.temperature}
                           </p>
                           <p className="mt-1 text-sm font-semibold text-[#302c28]">
@@ -1295,7 +1225,7 @@ export default function ToolsMenu({
                         </div>
 
                         <div className="rounded-xl bg-[var(--cp-ivory)] p-2 text-center">
-                          <p className="text-[9px] text-[var(--cp-muted)]">
+                          <p className="text-[11px] text-[var(--cp-muted)]">
                             {t.feelsLike}
                           </p>
                           <p className="mt-1 text-sm font-semibold text-[#302c28]">
@@ -1304,7 +1234,7 @@ export default function ToolsMenu({
                         </div>
 
                         <div className="rounded-xl bg-[var(--cp-ivory)] p-2 text-center">
-                          <p className="text-[9px] text-[var(--cp-muted)]">{t.wind}</p>
+                          <p className="text-[11px] text-[var(--cp-muted)]">{t.wind}</p>
                           <p className="mt-1 text-sm font-semibold text-[#302c28]">
                             {weather.wind} km/h
                           </p>
@@ -1322,7 +1252,7 @@ export default function ToolsMenu({
 
             {tab === "currency" && (
               <div>
-                <p className="text-[10px] font-semibold text-[var(--cp-muted)]">
+                <p className="text-xs font-semibold text-[var(--cp-muted)]">
                   {t.currency}
                 </p>
 
@@ -1343,7 +1273,7 @@ export default function ToolsMenu({
                   />
 
                   <div className="mt-4">
-                    <p className="text-[10px] text-[var(--cp-muted)]">{currencyDirection === "SAR" ? t.cny : t.sar}</p>
+                    <p className="text-xs text-[var(--cp-muted)]">{currencyDirection === "SAR" ? t.cny : t.sar}</p>
 
                     <p className="mt-1 text-2xl font-semibold text-[#302c28]">
                       {currencyLoading
@@ -1355,7 +1285,7 @@ export default function ToolsMenu({
 
                     {rate && <p className="mt-3 text-xs text-[var(--cp-muted)]">1 SAR = {rate.toFixed(4)} CNY · {t.dailyRate}<br/>{rateUpdatedAt && `${t.updated}: ${new Intl.DateTimeFormat(locale, {dateStyle:"short", timeStyle:"short"}).format(new Date(rateUpdatedAt))}`}<br/><a href="https://www.exchangerate-api.com/" target="_blank" rel="noreferrer" className="underline">ExchangeRate-API</a></p>}
                     {!currencyLoading && rate === null && (
-                      <p className="mt-2 text-[10px] text-[var(--cp-red)]">
+                      <p className="mt-2 text-xs text-[var(--cp-red)]">
                         {t.rateError}
                       </p>
                     )}
@@ -1374,13 +1304,13 @@ export default function ToolsMenu({
 
             {tab === "shipping" && (
               <div>
-                <p className="text-[10px] font-semibold text-[var(--cp-muted)]">
+                <p className="text-xs font-semibold text-[var(--cp-muted)]">
                   {t.shipping}
                 </p>
                 <p className="mt-2 text-xs text-[var(--cp-muted)]">{t.estimateOnly}</p>
 
                 <div className="mt-4">
-                  <label className="text-[10px] text-[var(--cp-muted)]">
+                  <label className="text-xs text-[var(--cp-muted)]">
                     {t.totalWeight} ({t.kg})
                   </label>
 
@@ -1395,7 +1325,7 @@ export default function ToolsMenu({
                 </div>
 
                 <div className="mt-4">
-                  <label className="text-[10px] text-[var(--cp-muted)]">
+                  <label className="text-xs text-[var(--cp-muted)]">
                     {t.cartons}
                   </label>
 
@@ -1411,7 +1341,7 @@ export default function ToolsMenu({
 
                 <div className="mt-4 grid grid-cols-3 gap-2">
                   <div>
-                    <label className="text-[10px] text-[var(--cp-muted)]">
+                    <label className="text-xs text-[var(--cp-muted)]">
                       {t.length} ({t.cm})
                     </label>
 
@@ -1426,7 +1356,7 @@ export default function ToolsMenu({
                   </div>
 
                   <div>
-                    <label className="text-[10px] text-[var(--cp-muted)]">
+                    <label className="text-xs text-[var(--cp-muted)]">
                       {t.width} ({t.cm})
                     </label>
 
@@ -1441,7 +1371,7 @@ export default function ToolsMenu({
                   </div>
 
                   <div>
-                    <label className="text-[10px] text-[var(--cp-muted)]">
+                    <label className="text-xs text-[var(--cp-muted)]">
                       {t.height} ({t.cm})
                     </label>
 
@@ -1457,7 +1387,7 @@ export default function ToolsMenu({
                 </div>
 
                 <div className="mt-4">
-                  <p className="text-[10px] text-[var(--cp-muted)]">{t.method}</p>
+                  <p className="text-xs text-[var(--cp-muted)]">{t.method}</p>
 
                   <div className="mt-2 grid grid-cols-2 gap-2">
                     <button
@@ -1469,7 +1399,7 @@ export default function ToolsMenu({
                           : "bg-white text-[var(--cp-brown)] ring-1 ring-[var(--cp-line)]"
                       }`}
                     >
-                      ✈️ {t.air}
+                      <span className="inline-flex items-center gap-2"><Plane size={16} /> {t.air}</span>
                     </button>
 
                     <button
@@ -1481,14 +1411,14 @@ export default function ToolsMenu({
                           : "bg-white text-[var(--cp-brown)] ring-1 ring-[var(--cp-line)]"
                       }`}
                     >
-                      🚢 {t.sea}
+                      <span className="inline-flex items-center gap-2"><Ship size={16} /> {t.sea}</span>
                     </button>
                   </div>
                 </div>
 
                 <div className="mt-5 grid grid-cols-2 gap-2">
                   <div className="rounded-xl bg-white p-4 ring-1 ring-[var(--cp-line)]">
-                    <p className="text-[9px] text-[var(--cp-muted)]">{t.totalVolume}</p>
+                    <p className="text-[11px] text-[var(--cp-muted)]">{t.totalVolume}</p>
 
                     <p className="mt-2 text-xl font-semibold text-[#302c28]">
                       {shipping.totalVolumeM3.toFixed(3)}
@@ -1497,7 +1427,7 @@ export default function ToolsMenu({
                   </div>
 
                   <div className="rounded-xl bg-white p-4 ring-1 ring-[var(--cp-line)]">
-                    <p className="text-[9px] text-[var(--cp-muted)]">
+                    <p className="text-[11px] text-[var(--cp-muted)]">
                       {t.volumetricWeight}
                     </p>
 
@@ -1511,7 +1441,7 @@ export default function ToolsMenu({
                 </div>
 
                 <div className="mt-2 rounded-xl bg-white p-4 ring-1 ring-[var(--cp-line)]">
-                  <p className="text-[9px] text-[var(--cp-muted)]">
+                  <p className="text-[11px] text-[var(--cp-muted)]">
                     {method === "air" ? t.chargeableWeight : t.actualWeight}
                   </p>
 
@@ -1533,29 +1463,29 @@ export default function ToolsMenu({
                 </div>
 
                 <div className="mt-4 rounded-xl border border-[var(--cp-line)] bg-[var(--cp-white)] p-4">
-                  <p className="text-[10px] font-semibold text-[var(--cp-brown)]">
+                  <p className="text-xs font-semibold text-[var(--cp-brown)]">
                     {t.calculationBasis}
                   </p>
 
-                  <p className="mt-2 text-[10px] leading-5 text-[var(--cp-muted)]">
+                  <p className="mt-2 text-xs leading-5 text-[var(--cp-muted)]">
                     {method === "air" ? t.airBasis : t.seaBasis}
                   </p>
 
                   {method === "air" && (
-                    <p className="mt-2 text-[9px] leading-5 text-[var(--cp-muted)]">
+                    <p className="mt-2 text-[11px] leading-5 text-[var(--cp-muted)]">
                       {t.source}: {t.iata}. {t.carrierDependent}.
                     </p>
                   )}
 
                   {method === "sea" && (
-                    <p className="mt-2 text-[9px] leading-5 text-[var(--cp-muted)]">
+                    <p className="mt-2 text-[11px] leading-5 text-[var(--cp-muted)]">
                       {t.source}: {t.carrierDependent}.
                     </p>
                   )}
                 </div>
 
                 <div className="mt-4 rounded-xl border border-[#ead3ce] bg-[var(--cp-white)] p-4">
-                  <p className="text-[10px] leading-5 text-[var(--cp-muted)]">
+                  <p className="text-xs leading-5 text-[var(--cp-muted)]">
                     {t.shippingExplanation}
                   </p>
                 </div>
@@ -1567,7 +1497,7 @@ export default function ToolsMenu({
                 <div className="mb-5">
                   <div className="flex items-start justify-between gap-4">
                     <div>
-                      <p className="text-[10px] font-semibold tracking-[0.18em] text-[var(--cp-muted)]">
+                      <p className="text-xs font-semibold tracking-[0.18em] text-[var(--cp-muted)]">
                         🧧 {t.holidays}
                       </p>
 
@@ -1588,14 +1518,14 @@ export default function ToolsMenu({
                       </p>
                     </div>
 
-                    <span className="shrink-0 rounded-xl bg-[var(--cp-ivory-light)] px-3 py-2 text-[10px] font-semibold text-[var(--cp-brown)]">
+                    <span className="shrink-0 rounded-xl bg-[var(--cp-ivory-light)] px-3 py-2 text-xs font-semibold text-[var(--cp-brown)]">
                       {holidayYear}
                     </span>
                   </div>
                 </div>
 
                 <div className="mb-4">
-                  <label className="mb-2 block text-[10px] font-semibold text-[var(--cp-muted)]">
+                  <label className="mb-2 block text-xs font-semibold text-[var(--cp-muted)]">
                     {t.year}
                   </label>
 
@@ -1627,7 +1557,7 @@ export default function ToolsMenu({
                             {holiday.name[language]}
                           </p>
 
-                          <p className="mt-1 text-[9px] text-[var(--cp-muted)]">
+                          <p className="mt-1 text-[11px] text-[var(--cp-muted)]">
                             {language === "ar"
                               ? "اضغط لعرض التاريخ والتفاصيل"
                               : language === "zh"
@@ -1644,7 +1574,7 @@ export default function ToolsMenu({
                       <div className="border-t border-[#eee8e1] px-4 pb-4 pt-3">
                         <div className="grid grid-cols-2 gap-2">
                           <div className="rounded-xl bg-[var(--cp-ivory)] p-3">
-                            <p className="text-[9px] text-[var(--cp-muted)]">
+                            <p className="text-[11px] text-[var(--cp-muted)]">
                               {language === "ar"
                                 ? "تاريخ البداية"
                                 : language === "zh"
@@ -1658,7 +1588,7 @@ export default function ToolsMenu({
                           </div>
 
                           <div className="rounded-xl bg-[var(--cp-ivory)] p-3">
-                            <p className="text-[9px] text-[var(--cp-muted)]">
+                            <p className="text-[11px] text-[var(--cp-muted)]">
                               {language === "ar"
                                 ? "مدة الإجازة"
                                 : language === "zh"
@@ -1678,11 +1608,11 @@ export default function ToolsMenu({
                         </div>
 
                         <div className="mt-3 rounded-xl border border-[#ead3ce] bg-[var(--cp-white)] p-3">
-                          <p className="text-[9px] font-semibold text-[var(--cp-red)]">
+                          <p className="text-[11px] font-semibold text-[var(--cp-red)]">
                             ⚠️ {t.factoryWarning}
                           </p>
 
-                          <p className="mt-1 text-[10px] leading-5 text-[var(--cp-muted)]">
+                          <p className="mt-1 text-xs leading-5 text-[var(--cp-muted)]">
                             {holiday.note[language]}
                           </p>
                         </div>
@@ -1692,11 +1622,11 @@ export default function ToolsMenu({
                 </div>
 
                 <div className="mt-4 rounded-xl border border-[#ead3ce] bg-[var(--cp-white)] p-4">
-                  <p className="text-[10px] font-semibold text-[var(--cp-red)]">
+                  <p className="text-xs font-semibold text-[var(--cp-red)]">
                     ⚠️ {t.factoryWarning}
                   </p>
 
-                  <p className="mt-2 text-[10px] leading-5 text-[var(--cp-muted)]">
+                  <p className="mt-2 text-xs leading-5 text-[var(--cp-muted)]">
                     {t.factoryNote}
                   </p>
                 </div>

@@ -162,15 +162,12 @@ export default async function FounderPage({
                 {t.eyebrow}
               </p>
 
-              <h1 className="mt-5 max-w-6xl text-[clamp(2.9rem,8vw,8rem)] font-medium leading-[1.05] lg:leading-[0.9] tracking-[-0.07em]">
-                {t.name}
-                <br />
-                <span className="font-serif italic text-[#d9876e]">
-                  {t.nameAccent}
-                </span>
+              <h1 className="mt-5 max-w-6xl font-medium leading-tight">
+                <span className="block text-[clamp(1.4rem,3vw,2.6rem)] text-white/85">{t.name}</span>
+                <span className="mt-3 block text-[clamp(2.9rem,6vw,6rem)] font-semibold leading-[1.15] text-[#d9876e]">{t.nameAccent}</span>
               </h1>
 
-              <p className="mt-10 max-w-2xl text-base leading-8 text-white/55 sm:text-lg">
+              <p className="mt-6 max-w-2xl text-base leading-8 text-white/75 sm:text-lg">
                 {t.intro}
               </p>
             </div>
