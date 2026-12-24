@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { createTrackingReceipt } from "../../../lib/request-tracking-server";
 import { createSupabaseServerClient } from "../../../../lib/supabase-server";
 import { hasTeamPermission } from "../../../../lib/team-permissions";
 
@@ -112,8 +113,12 @@ export async function GET() {
 
     return NextResponse.json({
       success: true,
-      requests: data ?? [],
-    });
+      requests: (data ?? []).map((row) => {
+        // This is inside the existing authenticated/authorized team route.
+        try { return { ...row, tracking: createTrackingReceipt(String(row.id), row.language) }; }
+        catch { return { ...row, tracking: null }; }
+      }),
+    }, { headers: { "Cache-Control": "private, no-store, max-age=0" } });
   } catch (error) {
     logError(
         "Team service requests GET failed",

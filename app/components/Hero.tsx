@@ -157,7 +157,7 @@ export default function Hero({ language }: HeroProps) {
                   {t.secondary}
 
                   <span className="transition-transform duration-500 group-hover:translate-x-1">
-                    ↗
+                    →
                   </span>
                 </a>
               </div>

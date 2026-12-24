@@ -4,6 +4,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
+import { isTrackingStatus, teamWhatsAppText, trackingLanguage, whatsAppNumber, type TrackingReceipt } from "../../lib/request-tracking";
 
 type ServiceRequest = {
   id: string;
@@ -15,7 +16,16 @@ type ServiceRequest = {
   language: string;
   status: string;
   created_at: string;
+  tracking?: TrackingReceipt | null;
 };
+
+function requestWhatsAppUrl(request: ServiceRequest) {
+  const number = whatsAppNumber(request.phone);
+  if (!number || !request.tracking || !isTrackingStatus(request.status)
+      || !request.tracking.url.startsWith("https://chinaplanet-arabia.vercel.app/track?")) return null;
+  const message = teamWhatsAppText(request.tracking, request.status, trackingLanguage(request.language));
+  return `https://wa.me/${number}?text=${encodeURIComponent(message)}`;
+}
 
 type FilterStatus = "all" | "new" | "contacted" | "completed" | "cancelled";
 
@@ -723,6 +733,12 @@ export default function RequestsClient({
                         ملغي
                       </option>
                     </select>
+
+                    {requestWhatsAppUrl(request) && (
+                      <a href={requestWhatsAppUrl(request)!} target="_blank" rel="noopener noreferrer" className="rounded-full border border-[#e4ddd5] px-4 py-2 text-xs font-semibold text-[#40372f] hover:bg-[#f8f6f2]">
+                        تجهيز تحديث واتساب
+                      </a>
+                    )}
 
                     {isAdmin && (
                       <button

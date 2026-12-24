@@ -1,6 +1,7 @@
 "use client";
 
-import { FormEvent, useMemo, useState } from "react";
+import { FormEvent, useMemo, useRef, useState } from "react";
+import { customerWhatsAppText, type TrackingReceipt } from "../lib/request-tracking";
 import {
   ArrowLeft,
   ArrowRight,
@@ -60,7 +61,14 @@ const copy = {
     notes: "ملاحظات إضافية",
     notesPlaceholder: "اكتب أي تفاصيل تساعدنا نفهم طلبك...",
     send: "إرسال الطلب",
-    whatsapp: "تواصل عبر واتساب",
+    whatsapp: "حفظ الطلب للمتابعة بواتساب",
+    continueWhatsApp: "متابعة على واتساب",
+    track: "متابعة حالة الطلب",
+    reference: "رقم طلبك",
+    privateLink: "احتفظ برابط المتابعة الخاص بطلبك.",
+    trackingUnavailable: "تم حفظ طلبك، لكن رابط المتابعة غير متاح الآن.",
+    whatsappNote: "يفتح الزر رسالة جاهزة؛ أرسلها بنفسك داخل واتساب.",
+    sending: "جارٍ حفظ الطلب…",
     selected: "تم الاختيار",
     requestReady: "طلبك جاهز للإرسال",
     requestNote: "سنستخدم هذه المعلومات لفهم احتياجك والتواصل معك.",
@@ -93,7 +101,14 @@ const copy = {
     notes: "Additional details",
     notesPlaceholder: "Anything that would help us understand your request...",
     send: "Send request",
-    whatsapp: "Continue on WhatsApp",
+    whatsapp: "Save request for WhatsApp",
+    continueWhatsApp: "Continue on WhatsApp",
+    track: "Track request status",
+    reference: "Your request reference",
+    privateLink: "Keep your private tracking link.",
+    trackingUnavailable: "Your request is saved, but the tracking link is unavailable right now.",
+    whatsappNote: "This opens a prepared message; send it yourself in WhatsApp.",
+    sending: "Saving request…",
     selected: "SELECTED",
     requestReady: "Your request is ready",
     requestNote: "We’ll use these details to understand your request and contact you.",
@@ -126,7 +141,14 @@ const copy = {
     notes: "补充说明",
     notesPlaceholder: "请告诉我们更多需求...",
     send: "提交需求",
-    whatsapp: "通过 WhatsApp 联系",
+    whatsapp: "保存需求以便通过 WhatsApp 跟进",
+    continueWhatsApp: "通过 WhatsApp 跟进",
+    track: "查询需求状态",
+    reference: "您的需求编号",
+    privateLink: "请保存您的私密查询链接。",
+    trackingUnavailable: "您的需求已保存，但暂时无法提供查询链接。",
+    whatsappNote: "此按钮会准备消息，请在 WhatsApp 中自行发送。",
+    sending: "正在保存需求…",
     selected: "已选择",
     requestReady: "您的需求已准备好",
     requestNote: "我们会根据这些信息了解您的需求并与您联系。",
@@ -151,6 +173,9 @@ export default function Contact({ language }: ContactProps) {
   const [details, setDetails] = useState("");
   const [step, setStep] = useState<1 | 2 | 3>(1);
   const [submitted, setSubmitted] = useState(false);
+  const [saving, setSaving] = useState(false);
+  const [tracking, setTracking] = useState<TrackingReceipt | null>(null);
+  const savingRef = useRef(false);
   const [error, setError] = useState("");
 
   const selectedGoal = useMemo(
@@ -174,8 +199,8 @@ export default function Contact({ language }: ContactProps) {
     setStep(3);
   };
 
-  const submitRequest = async (event: FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
+  const saveRequest = async () => {
+    if (savingRef.current) return;
     setError("");
 
     if (!selectedGoal || !nextChoice || !name.trim() || !phone.trim()) {
@@ -183,12 +208,12 @@ export default function Contact({ language }: ContactProps) {
       return;
     }
 
+    savingRef.current = true;
+    setSaving(true);
     try {
       const response = await fetch("/api/service-requests", {
         method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
+        headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           name: name.trim(),
           email: email.trim(),
@@ -199,43 +224,39 @@ export default function Contact({ language }: ContactProps) {
         }),
       });
 
-      if (!response.ok) {
-        throw new Error("Request failed");
-      }
+      if (!response.ok) throw new Error("Request failed");
 
+      const result = await response.json().catch(() => null);
+      const receipt = result?.tracking;
+      // The successful save is authoritative even if the optional tracking response is missing.
+      if (receipt && typeof receipt.reference === "string" && typeof receipt.url === "string"
+          && receipt.url.startsWith("https://chinaplanet-arabia.vercel.app/track?")) {
+        setTracking({ reference: receipt.reference, url: receipt.url });
+      } else {
+        setTracking(null);
+      }
       setSubmitted(true);
     } catch {
       setError(t.error);
+    } finally {
+      savingRef.current = false;
+      setSaving(false);
     }
   };
 
-  const openWhatsApp = () => {
-    if (!selectedGoal) {
-      setError(t.required);
-      setStep(1);
-      return;
-    }
-
-    const safeName =
-      name.trim() ||
-      (language === "ar"
-        ? "عميل جديد"
-        : language === "zh"
-          ? "新客户"
-          : "New customer");
-
-    const message =
-      language === "ar"
-        ? `السلام عليكم، أنا ${safeName}.\nأحتاج: ${selectedGoal.ar.title}\nالتحديد: ${nextChoice || "غير محدد"}${details.trim() ? `\nالتفاصيل: ${details.trim()}` : ""}`
-        : language === "zh"
-          ? `您好，我是${safeName}。\n需求：${selectedGoal.zh.title}\n具体需求：${nextChoice || "未选择"}${details.trim() ? `\n补充：${details.trim()}` : ""}`
-          : `Hello, I’m ${safeName}.\nI need: ${selectedGoal.en.title}\nSpecific need: ${nextChoice || "Not selected"}${details.trim() ? `\nDetails: ${details.trim()}` : ""}`;
-
-    const phoneNumber = siteConfig.contact.whatsapp.replace(/\D/g, "");
-    const url = `https://api.whatsapp.com/send?phone=${phoneNumber}&text=${encodeURIComponent(message)}`;
-
-    window.open(url, "_blank", "noopener,noreferrer");
+  const submitRequest = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    void saveRequest();
   };
+
+  const goToWhatsApp = tracking
+    ? customerWhatsAppText(tracking, language)
+    : {
+      ar: "السلام عليكم، أرسلت طلب خدمة عبر موقع ChinaPlanet Arabia وأرغب في متابعته.",
+      en: "Hello, I submitted a service request on ChinaPlanet Arabia and would like to follow up.",
+      zh: "您好，我已在 ChinaPlanet Arabia 网站提交服务需求，希望跟进。",
+    }[language];
+  const whatsappUrl = `https://wa.me/${siteConfig.contact.whatsapp.replace(/\D/g, "")}?text=${encodeURIComponent(goToWhatsApp)}`;
 
   if (submitted) {
     return (
@@ -251,12 +272,27 @@ export default function Contact({ language }: ContactProps) {
 
           <p className="cp-contact-kicker">{t.label}</p>
           <h2>{t.success}</h2>
+          {tracking ? (
+            <div className="cp-success-receipt">
+              <p>{t.reference}</p>
+              <strong dir="ltr">{tracking.reference}</strong>
+              <p>{t.privateLink}</p>
+              <a className="cp-contact-secondary" href={tracking.url} rel="noreferrer">{t.track}</a>
+            </div>
+          ) : <p className="cp-success-receipt">{t.trackingUnavailable}</p>}
+          <div className="cp-success-whatsapp">
+            <a className="cp-contact-secondary" href={whatsappUrl} target="_blank" rel="noopener noreferrer">
+              <MessageCircle size={18} />{t.continueWhatsApp}
+            </a>
+            <p>{t.whatsappNote}</p>
+          </div>
 
           <button
             type="button"
             className="cp-contact-secondary"
             onClick={() => {
               setSubmitted(false);
+              setTracking(null);
               setStep(1);
               setGoalId(null);
               setNextChoice("");
@@ -328,10 +364,10 @@ export default function Contact({ language }: ContactProps) {
                 <span>{t.emailLabel}</span>
               </a>
 
-              <button type="button" onClick={openWhatsApp}>
+              <a href={`https://wa.me/${siteConfig.contact.whatsapp.replace(/\D/g, "")}`} target="_blank" rel="noopener noreferrer">
                 <MessageCircle size={17} />
                 <span>{t.whatsappLabel}</span>
-              </button>
+              </a>
             </div>
           </aside>
 
@@ -501,13 +537,13 @@ export default function Contact({ language }: ContactProps) {
                     {t.back}
                   </button>
 
-                  <button type="button" className="cp-whatsapp" onClick={openWhatsApp}>
+                  <button type="submit" className="cp-whatsapp" disabled={saving}>
                     <MessageCircle size={18} />
-                    {t.whatsapp}
+                    {saving ? t.sending : t.whatsapp}
                   </button>
 
-                  <button type="submit" className="cp-submit">
-                    <span>{t.send}</span>
+                  <button type="submit" className="cp-submit" disabled={saving}>
+                    <span>{saving ? t.sending : t.send}</span>
                     <Send size={17} />
                   </button>
                 </div>
@@ -964,6 +1000,28 @@ const styles = `
   background: #c94a3d;
 }
 
+.cp-actions button:disabled {
+  opacity: .55;
+  cursor: wait;
+}
+.cp-success-receipt, .cp-success-whatsapp {
+  display: grid;
+  justify-items: center;
+  gap: .55rem;
+  max-width: 100%;
+  margin-bottom: 1.1rem;
+  color: #786e65;
+  font-size: .84rem;
+  line-height: 1.7;
+}
+.cp-success-receipt strong {
+  font-size: 1.2rem;
+  color: #171717;
+  overflow-wrap: anywhere;
+}
+.cp-success-receipt a, .cp-success-whatsapp a {
+  text-decoration: none;
+}
 .cp-error {
   margin: 1rem 0 0;
   color: #a93c32;

@@ -3,6 +3,8 @@ import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { createClient } from "@supabase/supabase-js";
 import { Resend } from "resend";
+import { createTrackingReceipt } from "../../lib/request-tracking-server";
+import type { TrackingReceipt } from "../../lib/request-tracking";
 
 const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
 const serviceRoleKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
@@ -506,7 +508,7 @@ export async function POST(request: Request) {
       .single();
 
     if (error) {
-      console.error("SERVICE REQUEST INSERT ERROR:", error);
+      console.error("SERVICE REQUEST INSERT ERROR");
 
       return NextResponse.json(
         {
@@ -514,6 +516,14 @@ export async function POST(request: Request) {
         },
         { status: 500 }
       );
+    }
+
+    let tracking: TrackingReceipt | null = null;
+    try {
+      tracking = createTrackingReceipt(String(data.id), language);
+    } catch {
+      // The request is already saved. Do not return a false failure and invite duplicates.
+      console.warn("SERVICE REQUEST TRACKING LINK UNAVAILABLE");
     }
 
     let emailSent = false;
@@ -647,10 +657,7 @@ export async function POST(request: Request) {
         });
 
         if (result.error) {
-          console.error(
-            "RESEND ADMIN EMAIL ERROR:",
-            result.error
-          );
+          console.error("RESEND ADMIN EMAIL ERROR");
         } else {
           emailSent = true;
 
@@ -771,29 +778,20 @@ export async function POST(request: Request) {
               });
 
               if (customerResult.error) {
-                console.error(
-                  "RESEND CUSTOMER EMAIL ERROR:",
-                  customerResult.error
-                );
+                console.error("RESEND CUSTOMER EMAIL ERROR");
               } else {
                 console.log(
                   "SERVICE REQUEST CUSTOMER EMAIL SENT:",
                   customerResult.data?.id
                 );
               }
-            } catch (customerEmailError) {
-              console.error(
-                "RESEND CUSTOMER EMAIL SEND ERROR:",
-                customerEmailError
-              );
+            } catch {
+              console.error("RESEND CUSTOMER EMAIL SEND ERROR");
             }
           }
         }
-      } catch (emailError) {
-        console.error(
-          "RESEND SEND ERROR:",
-          emailError
-        );
+      } catch {
+        console.error("RESEND SEND ERROR");
       }
     } else {
       console.error(
@@ -805,15 +803,13 @@ export async function POST(request: Request) {
       {
         success: true,
         emailSent,
-        request: data,
+        tracking,
+        request: { id: data.id, status: data.status, created_at: data.created_at },
       },
-      { status: 201 }
+      { status: 201, headers: { "Cache-Control": "private, no-store, max-age=0" } }
     );
-  } catch (error) {
-    console.error(
-      "SERVICE REQUEST API ERROR:",
-      error
-    );
+  } catch {
+    console.error("SERVICE REQUEST API ERROR");
 
     return NextResponse.json(
       {
