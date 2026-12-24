@@ -20,6 +20,7 @@ const registerTranslations = {
     password: "كلمة المرور",
     confirmPassword: "تأكيد كلمة المرور",
     createAccount: "إنشاء الحساب",
+    confirmEmail: "تم إنشاء الحساب. تحقق من بريدك الإلكتروني وافتح رابط التفعيل، ثم سجّل الدخول.",
     unexpectedError: "حدث خطأ غير متوقع. حاول مرة أخرى.",
   },
   en: {
@@ -33,6 +34,7 @@ const registerTranslations = {
     password: "Password",
     confirmPassword: "Confirm password",
     createAccount: "Create account",
+    confirmEmail: "Account created. Check your email and confirm your address, then sign in.",
     unexpectedError:
       "An unexpected error occurred. Please try again.",
   },
@@ -47,6 +49,7 @@ const registerTranslations = {
     password: "密码",
     confirmPassword: "确认密码",
     createAccount: "创建账户",
+    confirmEmail: "账户已创建。请查看电子邮件并确认邮箱，然后登录。",
     unexpectedError: "发生意外错误，请重试。",
   },
 } as const;
@@ -111,8 +114,10 @@ export default function RegisterPage() {
           email: email.trim(),
           password,
           options: {
+            emailRedirectTo: "https://chinaplanet-arabia.vercel.app/login",
             data: {
               full_name: name.trim(),
+              phone: phone.trim() || null,
             },
           },
         });
@@ -127,20 +132,22 @@ export default function RegisterPage() {
         return;
       }
 
-      const { error: profileError } = await supabase
-        .from("profiles")
-        .insert({
-          id: data.user.id,
-          full_name: name.trim(),
-          phone: phone.trim() || null,
-        });
-
-      if (profileError) {
-        setError(t.profileFailed);
-        return;
+      // Email confirmation may create the auth user without a session.
+      // Create only with an authenticated session; the login flow repairs
+      // missing profiles without ever setting a privileged role.
+      if (data.session) {
+        const { error: profileError } = await supabase
+          .from("profiles")
+          .upsert(
+            { id: data.user.id, full_name: name.trim(), phone: phone.trim() || null },
+            { onConflict: "id", ignoreDuplicates: true }
+          );
+        if (profileError) {
+          console.warn("Profile setup deferred:", profileError.code);
+        }
       }
 
-      setMessage(t.accountCreated);
+      setMessage(data.session ? t.accountCreated : rt.confirmEmail);
 
       setName("");
       setEmail("");
