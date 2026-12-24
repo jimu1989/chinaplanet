@@ -1,12 +1,13 @@
-import fs from "fs";
-import path from "path";
 import Image from "next/image";
 import Link from "next/link";
+import { destinationCredits } from "../../../../lib/destinations";
+import PhotoAttribution from "../../../../components/PhotoAttribution";
+import Footer from "../../../../components/Footer";
 import { notFound } from "next/navigation";
 
 import type { Language } from "../../../../lib/i18n";
 import { pageMetadata } from "../../../../lib/seo";
-import { languages } from "../../../../lib/i18n";
+import { isLanguage, languages } from "../../../../lib/i18n";
 import {
   getArticle,
   servicesContent,
@@ -167,12 +168,6 @@ const articleBody: Record<
   },
 };
 
-function imageExists(src: string) {
-  return fs.existsSync(
-    path.join(process.cwd(), "public", src.replace(/^\//, "")),
-  );
-}
-
 export function generateStaticParams() {
   return languages
     ? Object.keys(languages).flatMap((lang) =>
@@ -190,7 +185,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ lang: Language; slug: string; article: string }> }) {
   const { lang, slug, article: articleSlug } = await params;
   const article = getArticle(slug, articleSlug);
-  if (!article || !articleBody[articleSlug]) notFound();
+  if (!isLanguage(lang) || !article || !articleBody[articleSlug]) notFound();
   return pageMetadata(lang, `/services/${slug}/${articleSlug}`, article.title[lang], article.excerpt[lang]);
 }
 
@@ -207,7 +202,7 @@ export default async function ArticlePage({
 
   const article = getArticle(slug, articleSlug);
 
-  if (!article || !articleBody[articleSlug]) {
+  if (!isLanguage(lang) || !article || !articleBody[articleSlug]) {
     notFound();
   }
 
@@ -215,78 +210,29 @@ export default async function ArticlePage({
   const paragraphs = articleBody[articleSlug][lang];
 
   return (
-    <main
-      dir={isArabic ? "rtl" : "ltr"}
-      className="min-h-screen bg-[#f8f6f2] pt-[76px]"
-    >
-      <article>
-        <section className="relative overflow-hidden">
-          <div className="relative min-h-[520px]">
-            {imageExists(article.image) ? (
-              <Image
-                src={article.image}
-                alt={article.title[lang]}
-                fill
-                priority
-                sizes="100vw"
-                className="object-cover"
-              />
-            ) : (
-              <div className="absolute inset-0 bg-[#40372f]" />
-            )}
-
-            <div className="absolute inset-0 bg-black/50" />
-
-            <div className="relative z-10 flex min-h-[520px] items-end">
-              <div className="cp-container w-full pb-16 sm:pb-20">
-                <span className="text-[10px] font-semibold tracking-[0.3em] text-white/80">
-                  CHINAPLANET ARABIA · ARTICLE
-                </span>
-
-                <h1 className="mt-5 max-w-4xl text-4xl font-semibold leading-tight text-white sm:text-5xl lg:text-6xl">
-                  {article.title[lang]}
-                </h1>
-
-                <p className="mt-6 max-w-2xl text-sm leading-8 text-white/85 sm:text-base">
-                  {article.excerpt[lang]}
-                </p>
-              </div>
-            </div>
+    <>
+      <main dir={isArabic ? "rtl" : "ltr"} className="bg-[var(--cp-ivory)] pt-[76px] text-[var(--cp-brown)]">
+        <article className="cp-container max-w-3xl pb-12 pt-5">
+          <Link href={`/${lang}/services/${slug}`} className="mb-4 inline-flex text-sm font-semibold text-[var(--cp-red-dark)] hover:underline">
+            {({ar: "العودة إلى الخدمة", en: "Back to service", zh: "返回服务"})[lang]}
+          </Link>
+          <h1 className="text-3xl font-semibold leading-tight sm:text-4xl">{article.title[lang]}</h1>
+          <p className="mt-3 text-base leading-7 text-[var(--cp-muted)]">{article.excerpt[lang]}</p>
+          <div className="relative mt-5 aspect-[16/8] overflow-hidden rounded-2xl bg-[var(--cp-brown)]">
+            <Image src={article.image} alt="" fill priority sizes="(max-width: 768px) 100vw, 768px" className="object-cover"/>
           </div>
-        </section>
-
-        <section className="cp-section">
-          <div className="cp-container">
-            <div className="mx-auto max-w-3xl">
-              <div className="rounded-[30px] bg-white p-8 shadow-[0_18px_65px_rgba(40,30,20,0.06)] sm:p-12 lg:p-16">
-                <div className="space-y-7">
-                  {paragraphs.map((paragraph) => (
-                    <p
-                      key={paragraph}
-                      className="text-base leading-9 text-[#574d45] sm:text-lg"
-                    >
-                      {paragraph}
-                    </p>
-                  ))}
-                </div>
-
-                <div className="mt-12 border-t border-[#e5ddd5] pt-8">
-                  <Link
-                    href={`/${lang}/services/${slug}`}
-                    className="text-xs font-semibold text-[#786e65] transition-colors hover:text-[#c94a3d]"
-                  >
-                    {isArabic
-                      ? "← العودة إلى القسم"
-                      : lang === "zh"
-                        ? "← 返回服务"
-                        : "← Back to Service"}
-                  </Link>
-                </div>
-              </div>
-            </div>
+          <PhotoAttribution credit={destinationCredits[article.image.split("/").pop()?.replace(/\.jpg$/, "") ?? ""]} language={lang}/>
+          <div className="mt-4 space-y-4 rounded-2xl border border-[var(--cp-line)] bg-[var(--cp-white)] p-5 sm:p-7">
+            {paragraphs.map((paragraph) => (
+              <p key={paragraph} className="text-base leading-8 text-[var(--cp-brown)]">{paragraph}</p>
+            ))}
+            <Link href={`/${lang}#contact`} className="inline-flex rounded-xl bg-[var(--cp-red-dark)] px-5 py-3 text-sm font-semibold text-white hover:bg-[var(--cp-brown)]">
+              {({ar: "اطلب استشارة", en: "Request guidance", zh: "申请咨询"})[lang]}
+            </Link>
           </div>
-        </section>
-      </article>
-    </main>
+        </article>
+      </main>
+      <Footer language={lang}/>
+    </>
   );
 }
