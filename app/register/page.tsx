@@ -1,14 +1,12 @@
 "use client";
 
-/* eslint-disable react-hooks/set-state-in-effect */
-
 import Image from "next/image";
-import { FormEvent, useEffect, useState } from "react";
+import { FormEvent, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 
 import { createSupabaseBrowserClient } from "../../lib/supabase-browser";
-import { translations, type Language } from "../lib/i18n";
+import { translations } from "../lib/i18n";
 
 const registerTranslations = {
   ar: {
@@ -53,9 +51,10 @@ const registerTranslations = {
   },
 } as const;
 
+import { useAuthLanguage } from "../lib/use-auth-language";
+
 export default function RegisterPage() {
-  const [currentLanguage, setCurrentLanguage] =
-    useState<Language>("ar");
+  const currentLanguage = useAuthLanguage();
 
   const router = useRouter();
   const supabase = createSupabaseBrowserClient();
@@ -71,17 +70,6 @@ export default function RegisterPage() {
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
 
-  useEffect(() => {
-    const pathname = window.location.pathname;
-
-    if (pathname.startsWith("/en")) {
-      setCurrentLanguage("en");
-    } else if (pathname.startsWith("/zh")) {
-      setCurrentLanguage("zh");
-    } else {
-      setCurrentLanguage("ar");
-    }
-  }, []);
 
   const t = translations[currentLanguage].auth;
   const rt = registerTranslations[currentLanguage];
@@ -176,6 +164,7 @@ export default function RegisterPage() {
 
   return (
     <main
+      lang={currentLanguage}
       dir={direction}
       className="min-h-screen bg-[#f7f4ee] px-5 py-12 text-[#171717]"
     >
@@ -393,13 +382,7 @@ export default function RegisterPage() {
               <p className="mt-7 text-center text-sm text-[#756c64]">
                 {t.hasAccount}{" "}
                 <Link
-                  href={
-                    currentLanguage === "en"
-                      ? "/en/login"
-                      : currentLanguage === "zh"
-                        ? "/zh/login"
-                        : "/login"
-                  }
+                  href={`/login?lang=${currentLanguage}`}
                   className="font-semibold text-[#c94a3d] transition hover:text-[#171717]"
                 >
                   {t.login}

@@ -121,16 +121,12 @@ export default function Navbar({ language = "ar" }: { language?: Language }) {
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-50 transition-all duration-700 ${
-        scrolled
-          ? "border-b border-[var(--cp-line)] bg-[var(--cp-ivory)]/96 shadow-[0_8px_30px_rgba(43,37,33,0.06)] backdrop-blur-xl"
-          : "bg-transparent"
-      }`}
+      className={`fixed inset-x-0 top-0 z-50 border-b border-[var(--cp-line)] bg-[var(--cp-ivory)] transition-shadow duration-300 ${scrolled ? "shadow-[0_8px_30px_rgba(43,37,33,0.09)]" : ""}`}
     >
       <div className="mx-auto flex h-[76px] max-w-[1250px] items-center justify-between px-5 lg:px-8">
         {/* LOGO */}
         <Link
-          href={localizedPath(currentLanguage)}
+          href={`/${currentLanguage}`}
           onClick={() => setOpen(false)}
           className="group shrink-0"
           aria-label="ChinaPlanet Arabia"
@@ -151,9 +147,7 @@ export default function Navbar({ language = "ar" }: { language?: Language }) {
             <a
               key={link.href}
               href={link.href}
-              className={`cp-link-line text-[12px] font-medium transition-colors duration-300 hover:text-[var(--cp-red)] ${
-                scrolled ? "text-[var(--cp-brown)]" : "text-white/90"
-              }`}
+              className="cp-link-line text-[13px] font-medium text-[var(--cp-brown)] transition-colors duration-300 hover:text-[var(--cp-red)]"
             >
               {link.label}
             </a>
@@ -173,9 +167,7 @@ export default function Navbar({ language = "ar" }: { language?: Language }) {
                 className={`rounded-full px-3 py-2 text-[10px] font-semibold transition ${
                   active
                     ? "bg-[var(--cp-red)] text-white"
-                    : scrolled
-                      ? "text-[var(--cp-muted)] hover:bg-[var(--cp-ivory-light)]"
-                      : "text-white/75 hover:bg-white/10 hover:text-white"
+                    : "text-[var(--cp-brown)] hover:bg-[var(--cp-ivory-light)]"
                 }`}
               >
                 {languages[lang].short}
@@ -204,9 +196,7 @@ export default function Navbar({ language = "ar" }: { language?: Language }) {
             className={`flex h-10 w-10 items-center justify-center rounded-full border text-lg transition-all ${
               open
                 ? "border-[var(--cp-red)] bg-[var(--cp-red)] text-white"
-                : scrolled
-                  ? "border-[var(--cp-line-dark)] text-[var(--cp-brown)] hover:border-[var(--cp-red)] hover:text-[var(--cp-red)]"
-                  : "border-white/30 text-white hover:border-white/60"
+                : "border-[var(--cp-line-dark)] text-[var(--cp-brown)] hover:border-[var(--cp-red)] hover:text-[var(--cp-red)]"
             }`}
           >
             {open ? "×" : "☰"}
@@ -222,9 +212,7 @@ export default function Navbar({ language = "ar" }: { language?: Language }) {
           className={`flex h-10 w-10 items-center justify-center rounded-full border text-lg transition-all lg:hidden ${
             open
               ? "border-[var(--cp-red)] bg-[var(--cp-red)] text-white"
-              : scrolled
-                ? "border-[var(--cp-line-dark)] text-[var(--cp-brown)]"
-                : "border-white/30 text-white"
+              : "border-[var(--cp-line-dark)] text-[var(--cp-brown)]"
           }`}
         >
           {open ? "×" : "☰"}

@@ -115,7 +115,7 @@ export default function Hero({ language }: HeroProps) {
 
               {/* Main title */}
               <h1
-                className="text-balance text-[clamp(3.6rem,7.4vw,7.5rem)] font-medium leading-[0.9] tracking-[-0.06em]"
+                className="text-balance text-[clamp(2.65rem,7.4vw,7.5rem)] font-medium leading-[1.05] lg:leading-[0.9] tracking-[-0.06em]"
               >
                 {t.title}
 

@@ -23,7 +23,7 @@ export type Language = keyof typeof languages;
 export const defaultLanguage: Language = "ar";
 
 export function isLanguage(value: string): value is Language {
-  return value in languages;
+  return Object.hasOwn(languages, value);
 }
 
 export const translations = {

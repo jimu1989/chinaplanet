@@ -5,15 +5,12 @@ import Link from "next/link";
 import { FormEvent, useState } from "react";
 import { useRouter } from "next/navigation";
 import { createSupabaseBrowserClient } from "../../../lib/supabase-browser";
-import { translations, type Language } from "../../lib/i18n";
+import { translations } from "../../lib/i18n";
+
+import { useAuthLanguage } from "../../lib/use-auth-language";
 
 export default function TeamLoginPage() {
-  const pathname = typeof window !== "undefined" ? window.location.pathname : "/team/login";
-  const currentLanguage: Language = pathname.startsWith("/en")
-    ? "en"
-    : pathname.startsWith("/zh")
-      ? "zh"
-      : "ar";
+  const currentLanguage = useAuthLanguage();
   const t = translations[currentLanguage].auth;
   const router = useRouter();
   const supabase = createSupabaseBrowserClient();
@@ -99,7 +96,8 @@ export default function TeamLoginPage() {
 
   return (
     <main
-      dir="rtl"
+      lang={currentLanguage}
+      dir={currentLanguage === "ar" ? "rtl" : "ltr"}
       className="min-h-screen bg-[#f7f4ee] px-5 py-12 text-[#171717]"
     >
       <div className="mx-auto flex min-h-[calc(100vh-6rem)] max-w-[1100px] items-center justify-center">
@@ -154,7 +152,7 @@ export default function TeamLoginPage() {
             <div className="w-full max-w-[430px]">
 
               <Link
-                href="/"
+                href={`/${currentLanguage}`}
                 className="text-xs text-[#8a8179] transition hover:text-[#c94a3d]"
               >
                 ← العودة إلى الرئيسية

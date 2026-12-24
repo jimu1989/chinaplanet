@@ -6,19 +6,12 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 
 import { createSupabaseBrowserClient } from "../../lib/supabase-browser";
-import { translations, type Language } from "../lib/i18n";
+import { translations } from "../lib/i18n";
+
+import { useAuthLanguage } from "../lib/use-auth-language";
 
 export default function LoginPage() {
-  const pathname =
-    typeof window !== "undefined"
-      ? window.location.pathname
-      : "/ar";
-
-  const currentLanguage: Language = pathname.startsWith("/en")
-    ? "en"
-    : pathname.startsWith("/zh")
-      ? "zh"
-      : "ar";
+  const currentLanguage = useAuthLanguage();
 
   const t = translations[currentLanguage].auth;
   const router = useRouter();
@@ -91,7 +84,7 @@ export default function LoginPage() {
         return;
       }
 
-      router.push("/account");
+      router.push(`/account?lang=${currentLanguage}`);
       router.refresh();
     } catch {
       setError(t.unexpected);
@@ -102,7 +95,8 @@ export default function LoginPage() {
 
   return (
     <main
-      dir="rtl"
+      lang={currentLanguage}
+      dir={currentLanguage === "ar" ? "rtl" : "ltr"}
       className="min-h-screen bg-[#f7f4ee] px-5 py-12 text-[#171717]"
     >
       <div className="mx-auto flex min-h-[calc(100vh-6rem)] max-w-[1100px] items-center justify-center">
@@ -148,7 +142,7 @@ export default function LoginPage() {
           <div className="flex min-h-[600px] items-center p-7 sm:p-10 lg:p-14">
             <div className="w-full max-w-[430px]">
               <Link
-                href="/"
+                href={`/${currentLanguage}`}
                 className="text-xs text-[#8a8179] transition hover:text-[#c94a3d]"
               >
                 {t.backHome}
@@ -246,7 +240,7 @@ export default function LoginPage() {
               <p className="mt-7 text-center text-sm text-[#756c64]">
                 {t.noAccount}{" "}
                 <Link
-                  href="/register"
+                  href={`/register?lang=${currentLanguage}`}
                   className="font-semibold text-[#c94a3d] transition hover:text-[#171717]"
                 >
                   {t.createAccount}

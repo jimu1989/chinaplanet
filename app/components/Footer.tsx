@@ -18,11 +18,11 @@ export default function Footer({
   const isArabic = language === "ar";
 
   const footerLinks = [
-    { label: t.nav.home, href: "#home" },
-    { label: t.nav.services, href: "#services" },
-    { label: t.nav.destinations, href: "#destinations" },
-    { label: t.nav.whyUs, href: "#why-us" },
-    { label: t.nav.contact, href: "#contact" },
+    { label: t.nav.home, href: `/${language}` },
+    { label: t.nav.services, href: `/${language}/services` },
+    { label: t.nav.destinations, href: `/${language}/destinations` },
+    { label: t.nav.whyUs, href: `/${language}/about` },
+    { label: t.nav.contact, href: `/${language}#contact` },
   ];
 
   const whatsappUrl = `https://wa.me/${siteConfig.contact.whatsapp}`;
@@ -210,7 +210,7 @@ export default function Footer({
 
           <div className="flex flex-wrap gap-5">
             <Link
-              href={`/${language}/privacy`}
+              href="/privacy"
               className="transition-colors duration-300 hover:text-[var(--cp-red)]"
             >
               {language === "ar" && "الخصوصية"}
@@ -219,7 +219,7 @@ export default function Footer({
             </Link>
 
             <Link
-              href={`/${language}/terms`}
+              href="/terms"
               className="transition-colors duration-300 hover:text-[var(--cp-red)]"
             >
               {language === "ar" && "الشروط والأحكام"}

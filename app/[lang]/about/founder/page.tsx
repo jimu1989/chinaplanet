@@ -14,8 +14,8 @@ const content = {
     founderMark: "FOUNDER",
     orbit: "CHINAPLANET ARABIA",
     since: "2006 — NOW",
-    portrait: "الصورة الشخصية",
-    portraitNote: "نترك هذا المكان للصورة الرسمية للمؤسس",
+    founderImageAlt: "مشهد توضيحي للتعاون في الأعمال بين السعودية والصين",
+    founderImageCaption: "السعودية × الصين",
     journeyLabel: "رحلة بدأت هناك",
     journeyTitle: "قبل أن أساعد الناس على الوصول إلى الصين، عشتها أنا أولًا.",
     journeyText:
@@ -51,8 +51,8 @@ const content = {
     founderMark: "FOUNDER",
     orbit: "CHINAPLANET ARABIA",
     since: "2006 — NOW",
-    portrait: "PORTRAIT",
-    portraitNote: "Reserved for the founder's official portrait",
+    founderImageAlt: "Illustration of Saudi–Chinese business collaboration",
+    founderImageCaption: "SAUDI ARABIA × CHINA",
     journeyLabel: "THE JOURNEY",
     journeyTitle: "Before helping people reach China, I lived it first.",
     journeyText:
@@ -88,8 +88,8 @@ const content = {
     founderMark: "FOUNDER",
     orbit: "CHINAPLANET ARABIA",
     since: "2006 — 至今",
-    portrait: "创始人照片",
-    portraitNote: "这里将放置创始人的正式照片",
+    founderImageAlt: "沙特与中国商务合作的示意场景",
+    founderImageCaption: "沙特 × 中国",
     journeyLabel: "这段旅程",
     journeyTitle: "在帮助别人走进中国之前，我先真正生活过中国。",
     journeyText:
@@ -141,7 +141,7 @@ export default async function FounderPage({
 
           <div className="absolute -start-36 -bottom-40 h-[500px] w-[500px] rounded-full border border-white/[0.025]" />
 
-          <div className="relative mx-auto grid min-h-[94vh] max-w-[1500px] items-end gap-16 px-6 pb-10 pt-28 sm:px-10 lg:grid-cols-[minmax(0,1fr)_430px] lg:px-16 lg:pb-16">
+          <div className="relative mx-auto max-w-[1500px] px-6 pb-12 pt-28 sm:px-10 lg:px-16 lg:pb-20">
             {/* Main identity */}
             <div className="pb-3">
               <Link
@@ -151,11 +151,11 @@ export default async function FounderPage({
                 ← {t.back}
               </Link>
 
-              <p className="mt-20 text-[10px] font-semibold uppercase tracking-[0.32em] text-[#d9876e]">
+              <p className="mt-10 text-[10px] sm:mt-16 font-semibold uppercase tracking-[0.32em] text-[#d9876e]">
                 {t.eyebrow}
               </p>
 
-              <h1 className="mt-5 max-w-6xl text-[clamp(4rem,9vw,9.2rem)] font-medium leading-[0.84] tracking-[-0.07em]">
+              <h1 className="mt-5 max-w-6xl text-[clamp(2.9rem,8vw,8rem)] font-medium leading-[1.05] lg:leading-[0.9] tracking-[-0.07em]">
                 {t.name}
                 <br />
                 <span className="font-serif italic text-[#d9876e]">
@@ -168,44 +168,21 @@ export default async function FounderPage({
               </p>
             </div>
 
-            {/* Founder visual */}
-            <div className="relative mx-auto flex w-full max-w-[430px] items-center justify-center lg:mx-0 lg:justify-self-end">
-              <div className="relative aspect-[4/5] w-full overflow-hidden border border-white/10 bg-[#40372f]">
-                <div className="absolute inset-5 border border-[#d6bd94]/15" />
-
-                {/* Animated brand orbit */}
-                <div className="absolute inset-0 flex items-center justify-center">
-                  <div className="founder-orbit founder-orbit-outer" />
-                  <div className="founder-orbit founder-orbit-main" />
-
-                  <div className="founder-orbit-dot founder-orbit-dot-main" />
-                  <div className="founder-orbit-dot founder-orbit-dot-outer" />
-
-                  <div className="founder-glow" />
-
-                  <div className="founder-logo">
-                    <div className="founder-logo-ring" />
-
-                    <Image
-                      src="/images/china-planet-logo.png"
-                      alt="ChinaPlanet Arabia"
-                      width={250}
-                      height={250}
-                      priority
-                      className="relative z-10 h-auto w-[115px] object-contain sm:w-[135px]"
-                    />
-                  </div>
-                </div>
-
-                <div className="absolute bottom-5 start-5 text-[8px] font-semibold uppercase tracking-[0.28em] text-white/25">
-                  {t.founderMark}
-                </div>
-
-                <div className="absolute bottom-5 end-5 text-[8px] uppercase tracking-[0.26em] text-white/20">
-                  {t.since}
-                </div>
-              </div>
-            </div>
+            {/* Founder visual: placed directly beneath the founder's name and introduction. */}
+            <figure className="mt-12 max-w-[1050px] overflow-hidden rounded-2xl border border-[#d6bd94]/20 bg-[#40372f] shadow-[0_28px_70px_rgba(0,0,0,0.26)] sm:mt-16">
+              <Image
+                src="/images/founder-saudi-china.webp"
+                alt={t.founderImageAlt}
+                width={1448}
+                height={1086}
+                sizes="(min-width: 1280px) 1050px, (min-width: 768px) 85vw, 100vw"
+                className="block h-auto w-full"
+              />
+              <figcaption className="flex items-center justify-between gap-3 px-4 py-4 text-[10px] font-semibold tracking-[0.18em] text-[#e6c59c] sm:px-6" >
+                <span>{t.founderImageCaption}</span>
+                <span className="text-white/70">ChinaPlanet Arabia</span>
+              </figcaption>
+            </figure>
           </div>
         </section>
 
@@ -343,154 +320,7 @@ export default async function FounderPage({
 
       <Footer language={lang} />
 
-      <style>{`
-        .founder-orbit {
-          position: absolute;
-          border-radius: 9999px;
-          pointer-events: none;
-        }
 
-        .founder-orbit-outer {
-          width: 72%;
-          aspect-ratio: 1;
-          border: 1px solid rgba(214, 189, 148, 0.12);
-          animation: founderOuterOrbit 24s linear infinite;
-        }
-
-        .founder-orbit-main {
-          width: 57%;
-          aspect-ratio: 1;
-          border: 1.5px solid transparent;
-          border-top-color: rgba(201, 74, 61, 0.9);
-          border-right-color: rgba(201, 74, 61, 0.48);
-          border-bottom-color: rgba(214, 189, 148, 0.14);
-          animation: founderMainOrbit 12s linear infinite;
-        }
-
-        .founder-orbit-dot {
-          position: absolute;
-          border-radius: 9999px;
-          transform-origin: center;
-        }
-
-        .founder-orbit-dot-main {
-          width: 57%;
-          aspect-ratio: 1;
-          animation: founderMainOrbit 12s linear infinite;
-        }
-
-        .founder-orbit-dot-main::before {
-          content: "";
-          position: absolute;
-          left: 50%;
-          top: -3px;
-          width: 8px;
-          height: 8px;
-          transform: translateX(-50%);
-          border-radius: 9999px;
-          background: #d6bd94;
-          box-shadow: 0 0 18px rgba(214, 189, 148, 0.8);
-        }
-
-        .founder-orbit-dot-outer {
-          width: 72%;
-          aspect-ratio: 1;
-          animation: founderOuterOrbit 24s linear infinite;
-        }
-
-        .founder-orbit-dot-outer::before {
-          content: "";
-          position: absolute;
-          right: 9%;
-          top: 8%;
-          width: 5px;
-          height: 5px;
-          border-radius: 9999px;
-          background: rgba(216, 121, 94, 0.9);
-          box-shadow: 0 0 14px rgba(216, 121, 94, 0.6);
-        }
-
-        .founder-glow {
-          position: absolute;
-          width: 46%;
-          aspect-ratio: 1;
-          border-radius: 9999px;
-          background: rgba(201, 74, 61, 0.12);
-          filter: blur(38px);
-          animation: founderGlow 4s ease-in-out infinite;
-        }
-
-        .founder-logo {
-          position: relative;
-          display: flex;
-          width: 34%;
-          aspect-ratio: 1;
-          align-items: center;
-          justify-content: center;
-          border-radius: 9999px;
-          border: 1px solid rgba(214, 189, 148, 0.32);
-          background: rgba(43, 37, 33, 0.44);
-          box-shadow: 0 35px 100px rgba(0, 0, 0, 0.4);
-          backdrop-filter: blur(8px);
-          animation: founderLogoFloat 4.8s ease-in-out infinite;
-        }
-
-        .founder-logo-ring {
-          position: absolute;
-          inset: 9%;
-          border-radius: 9999px;
-          border: 1px solid rgba(255, 255, 255, 0.08);
-        }
-
-        @keyframes founderOuterOrbit {
-          from {
-            transform: rotate(0deg);
-          }
-          to {
-            transform: rotate(360deg);
-          }
-        }
-
-        @keyframes founderMainOrbit {
-          from {
-            transform: rotate(0deg);
-          }
-          to {
-            transform: rotate(-360deg);
-          }
-        }
-
-        @keyframes founderGlow {
-          0%,
-          100% {
-            transform: scale(0.94);
-            opacity: 0.5;
-          }
-          50% {
-            transform: scale(1.08);
-            opacity: 0.9;
-          }
-        }
-
-        @keyframes founderLogoFloat {
-          0%,
-          100% {
-            transform: translateY(0);
-          }
-          50% {
-            transform: translateY(-7px);
-          }
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-          .founder-orbit,
-          .founder-orbit-dot,
-          .founder-glow,
-          .founder-logo {
-            animation: none !important;
-          }
-        }
-      `}</style>
     </>
   );
 }

@@ -78,18 +78,17 @@ img {
   max-width: 100%;
 }
 
-a {
-  color: inherit;
-  text-decoration: none;
-}
-
-button,
-a {
-  -webkit-tap-highlight-color: transparent;
-}
-
-button {
-  font: inherit;
+@layer base {
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+  button, a {
+    -webkit-tap-highlight-color: transparent;
+  }
+  button {
+    font: inherit;
+  }
 }
 
 ::selection {
@@ -1207,3 +1206,8 @@ button:active {
   .cp-hero-orbit-24 { animation-duration: 24s; }
   .cp-hero-orbit-13 { animation-duration: 13s; }
 }
+
+/* Arabic lettering stays consistent and readable in editorial headings. */
+div[lang="ar"] .font-serif { font-family: var(--font-arabic), Arial, sans-serif; font-style: normal; }
+section[id] { scroll-margin-top: 88px; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
