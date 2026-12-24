@@ -4,6 +4,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
+import RequestReference from "../../components/RequestReference";
 import { isTrackingStatus, teamWhatsAppText, trackingLanguage, whatsAppNumber, type TrackingReceipt } from "../../lib/request-tracking";
 
 type ServiceRequest = {
@@ -208,6 +209,7 @@ export default function RequestsClient({
         request.service === serviceFilter;
 
       const searchableText = [
+        request.tracking?.reference,
         request.name,
         request.email,
         request.phone,
@@ -384,7 +386,7 @@ export default function RequestsClient({
                 </h3>
 
                 <p className="mt-1 text-sm text-[#756c64]">
-                  {notification.service}
+                  {notification.service}{notification.tracking && ` · ${notification.tracking.reference}`}
                 </p>
 
                 {notification.phone && (
@@ -490,7 +492,7 @@ export default function RequestsClient({
                 onChange={(event) =>
                   setSearch(event.target.value)
                 }
-                placeholder="ابحث بالاسم، البريد، الجوال، الخدمة..."
+                placeholder="ابحث برقم الطلب، الاسم، البريد، الجوال..."
                 className="w-full rounded-2xl border border-[#e4ddd5] bg-[#f8f6f2] px-5 py-4 text-sm outline-none transition focus:border-[#c94a3d] focus:bg-white"
               />
             </div>
@@ -679,15 +681,10 @@ export default function RequestsClient({
 
                     <div className="rounded-2xl bg-[#f8f6f2] px-5 py-4">
                       <p className="text-[10px] font-semibold tracking-[0.15em] text-[#a69c93]">
-                        REQUEST ID
+                        رقم الطلب
                       </p>
 
-                      <p
-                        dir="ltr"
-                        className="mt-2 truncate text-xs font-semibold text-[#171717]"
-                      >
-                        {request.id}
-                      </p>
+                      <RequestReference tracking={request.tracking} />
                     </div>
                   </div>
 
