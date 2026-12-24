@@ -1197,3 +1197,13 @@ button,
 button:active {
   -webkit-tap-highlight-color: transparent;
 }
+
+/* Keep the first view readable immediately; decorative motion is desktop-only. */
+@keyframes cpHeroOrbit { to { transform: rotate(360deg); } }
+@keyframes cpHeroOrbitReverse { to { transform: rotate(-360deg); } }
+@media (min-width: 1024px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .cp-hero-orbit { animation: cpHeroOrbit linear infinite; }
+  .cp-hero-orbit-reverse { animation: cpHeroOrbitReverse linear infinite; }
+  .cp-hero-orbit-24 { animation-duration: 24s; }
+  .cp-hero-orbit-13 { animation-duration: 13s; }
+}

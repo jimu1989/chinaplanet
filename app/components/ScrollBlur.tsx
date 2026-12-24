@@ -4,56 +4,39 @@ import { useEffect, useRef } from "react";
 
 export default function ScrollBlur() {
   const overlayRef = useRef<HTMLDivElement>(null);
-  const lastY = useRef(0);
-  const velocity = useRef(0);
-  const frame = useRef<number | null>(null);
-
   useEffect(() => {
-    lastY.current = window.scrollY;
-
+    const media = window.matchMedia("(min-width: 1024px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)");
+    if (!media.matches) return;
+    const overlay = overlayRef.current;
+    if (!overlay) return;
+    let lastY = window.scrollY;
+    let lastScroll = 0;
+    let velocity = 0;
+    let frame = 0;
     const animate = () => {
       const currentY = window.scrollY;
-      const delta = Math.abs(currentY - lastY.current);
-
-      const target = Math.min(delta * 1.8, 10);
-
-      velocity.current += (target - velocity.current) * 0.16;
-
-      const blur = velocity.current;
-      const opacity = 0.015 + velocity.current * 0.012;
-
-      if (overlayRef.current) {
-        overlayRef.current.style.opacity = String(
-          Math.min(opacity, 0.13),
-        );
-
-        overlayRef.current.style.backdropFilter = `blur(${blur}px)`;
+      const target = Math.min(Math.abs(currentY - lastY) * 1.8, 10);
+      velocity += (target - velocity) * 0.16;
+      overlay.style.opacity = String(Math.min(velocity * 0.012, 0.13));
+      overlay.style.backdropFilter = `blur(${velocity}px)`;
+      lastY = currentY;
+      if (velocity > 0.05 || performance.now() - lastScroll < 100) {
+        frame = requestAnimationFrame(animate);
+      } else {
+        frame = 0;
+        overlay.style.opacity = "0";
+        overlay.style.backdropFilter = "none";
       }
-
-      lastY.current = currentY;
-
-      frame.current = requestAnimationFrame(animate);
     };
-
-    frame.current = requestAnimationFrame(animate);
-
+    const onScroll = () => {
+      lastScroll = performance.now();
+      if (!frame) frame = requestAnimationFrame(animate);
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
     return () => {
-      if (frame.current !== null) {
-        cancelAnimationFrame(frame.current);
-      }
+      window.removeEventListener("scroll", onScroll);
+      if (frame) cancelAnimationFrame(frame);
     };
   }, []);
-
-  return (
-    <div
-      ref={overlayRef}
-      aria-hidden="true"
-      className="pointer-events-none fixed inset-0 z-[999] opacity-0"
-      style={{
-        background: "rgba(255,255,255,0.018)",
-        backdropFilter: "blur(0px)",
-        willChange: "backdrop-filter, opacity",
-      }}
-    />
-  );
+  return <div ref={overlayRef} aria-hidden="true" className="pointer-events-none fixed inset-0 z-[999] hidden opacity-0 lg:block" />;
 }

@@ -4,6 +4,7 @@ import { useEffect } from "react";
 
 export default function MouseMotion() {
   useEffect(() => {
+    if (!window.matchMedia("(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)").matches) return;
     const root = document.documentElement;
 
     let raf = 0;

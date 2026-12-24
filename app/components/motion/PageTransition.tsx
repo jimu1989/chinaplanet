@@ -4,8 +4,8 @@ import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 
-const COVER_DELAY = 650;
-const REVEAL_DURATION = 750;
+const COVER_DELAY = 120;
+const REVEAL_DURATION = 250;
 
 export default function PageTransition() {
   const pathname = usePathname();
@@ -34,21 +34,21 @@ export default function PageTransition() {
     }
 
     previousPathname.current = pathname;
+    if (!window.matchMedia("(min-width: 1024px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)").matches) return;
     clearTimers();
 
-    setPhase("cover");
-    setVisible(true);
-
     timerRef.current = setTimeout(() => {
-      setPhase("reveal");
-
-      revealTimerRef.current = setTimeout(() => {
-        setVisible(false);
-        revealTimerRef.current = null;
-      }, REVEAL_DURATION);
-
-      timerRef.current = null;
-    }, COVER_DELAY);
+      setPhase("cover");
+      setVisible(true);
+      timerRef.current = setTimeout(() => {
+        setPhase("reveal");
+        revealTimerRef.current = setTimeout(() => {
+          setVisible(false);
+          revealTimerRef.current = null;
+        }, REVEAL_DURATION);
+        timerRef.current = null;
+      }, COVER_DELAY);
+    }, 0);
 
     return () => {
       clearTimers();
@@ -76,8 +76,8 @@ export default function PageTransition() {
         "transition-opacity",
         "ease-[cubic-bezier(0.76,0,0.24,1)]",
         phase === "cover"
-          ? "opacity-100 duration-300"
-          : "opacity-0 duration-[900ms]",
+          ? "opacity-100 duration-100"
+          : "opacity-0 duration-[250ms]",
       ].join(" ")}
     >
       <div

@@ -1,8 +1,5 @@
-"use client";
-
 import Image from "next/image";
 import Link from "next/link";
-import { motion } from "framer-motion";
 import type { Language } from "../lib/i18n";
 import { siteConfig } from "../lib/site";
 
@@ -96,74 +93,6 @@ export default function Hero({ language }: HeroProps) {
       </div>
 
       {/* =========================================================
-          CINEMATIC INTRO
-         ========================================================= */}
-      <motion.div
-        initial={{
-          opacity: 1,
-        }}
-        animate={{
-          opacity: 0,
-          pointerEvents: "none",
-        }}
-        transition={{
-          delay: 0.15,
-          duration: 0.65,
-          ease: [0.76, 0, 0.24, 1],
-        }}
-        className="absolute inset-0 z-50 flex items-center justify-center bg-[#17120f]"
-      >
-        <motion.div
-          initial={{
-            opacity: 0,
-            scale: 0.86,
-          }}
-          animate={{
-            opacity: 1,
-            scale: 1,
-          }}
-          transition={{
-            duration: 0.95,
-            ease: [0.22, 1, 0.36, 1],
-          }}
-          className="relative flex h-[180px] w-[180px] items-center justify-center sm:h-[220px] sm:w-[220px]"
-        >
-          <motion.div
-            animate={{
-              rotate: 360,
-            }}
-            transition={{
-              duration: 18,
-              repeat: Infinity,
-              ease: "linear",
-            }}
-            className="absolute inset-0 rounded-full border border-[#c96b52]/30"
-          />
-
-          <motion.div
-            animate={{
-              rotate: -360,
-            }}
-            transition={{
-              duration: 11,
-              repeat: Infinity,
-              ease: "linear",
-            }}
-            className="absolute inset-[16px] rounded-full border border-transparent border-t-[#c96b52] border-r-[#d6bd94]/60"
-          />
-
-          <Image
-            src="/images/china-planet-logo.png"
-            alt="ChinaPlanet Arabia"
-            width={230}
-            height={230}
-            priority
-            className="relative z-10 h-auto w-[125px] object-contain drop-shadow-[0_18px_45px_rgba(0,0,0,0.45)] sm:w-[155px]"
-          />
-        </motion.div>
-      </motion.div>
-
-      {/* =========================================================
           MAIN CONTENT
          ========================================================= */}
       <div className="relative z-10 flex min-h-screen items-center">
@@ -174,20 +103,7 @@ export default function Hero({ language }: HeroProps) {
                =================================================== */}
             <div className="max-w-5xl">
               {/* Brand context */}
-              <motion.div
-                initial={{
-                  opacity: 0,
-                  y: 18,
-                }}
-                animate={{
-                  opacity: 1,
-                  y: 0,
-                }}
-                transition={{
-                  delay: 2.2,
-                  duration: 0.75,
-                  ease: [0.22, 1, 0.36, 1],
-                }}
+              <div
                 className="mb-7 flex items-center gap-4"
               >
                 <span className="h-px w-12 bg-[#c96b52]" />
@@ -195,23 +111,10 @@ export default function Hero({ language }: HeroProps) {
                 <span className="text-[10px] font-medium uppercase tracking-[0.3em] text-white/55">
                   {t.label}
                 </span>
-              </motion.div>
+              </div>
 
               {/* Main title */}
-              <motion.h1
-                initial={{
-                  opacity: 0,
-                  y: 45,
-                }}
-                animate={{
-                  opacity: 1,
-                  y: 0,
-                }}
-                transition={{
-                  delay: 0.45,
-                  duration: 0.7,
-                  ease: [0.22, 1, 0.36, 1],
-                }}
+              <h1
                 className="text-balance text-[clamp(3.6rem,7.4vw,7.5rem)] font-medium leading-[0.9] tracking-[-0.06em]"
               >
                 {t.title}
@@ -221,41 +124,17 @@ export default function Hero({ language }: HeroProps) {
                 <span className="font-serif italic text-[#d9876e]">
                   {t.highlight}
                 </span>
-              </motion.h1>
+              </h1>
 
               {/* Description */}
-              <motion.p
-                initial={{
-                  opacity: 0,
-                  y: 24,
-                }}
-                animate={{
-                  opacity: 1,
-                  y: 0,
-                }}
-                transition={{
-                  delay: 0.65,
-                  duration: 0.55,
-                }}
+              <p
                 className="mt-8 max-w-2xl text-base leading-8 text-white/65 sm:text-lg"
               >
                 {t.description}
-              </motion.p>
+              </p>
 
               {/* Actions */}
-              <motion.div
-                initial={{
-                  opacity: 0,
-                  y: 20,
-                }}
-                animate={{
-                  opacity: 1,
-                  y: 0,
-                }}
-                transition={{
-                  delay: 0.8,
-                  duration: 0.55,
-                }}
+              <div
                 className="mt-9 flex flex-wrap items-center gap-3"
               >
                 <a
@@ -281,70 +160,28 @@ export default function Hero({ language }: HeroProps) {
                     ↗
                   </span>
                 </a>
-              </motion.div>
+              </div>
             </div>
 
             {/* ===================================================
                 LOGO / ORBIT SIDE
                =================================================== */}
-            <motion.div
-              initial={{
-                opacity: 0,
-                scale: 0.8,
-                x: isArabic ? -30 : 30,
-              }}
-              animate={{
-                opacity: 1,
-                scale: 1,
-                x: 0,
-              }}
-              transition={{
-                delay: 0.5,
-                duration: 0.8,
-                ease: [0.22, 1, 0.36, 1],
-              }}
-              className="relative mx-auto flex h-[340px] w-full max-w-[410px] items-center justify-center lg:h-[500px]"
+            <div
+                className="relative mx-auto flex h-[340px] w-full max-w-[410px] items-center justify-center lg:h-[500px]"
             >
               {/* Large outer orbit */}
-              <motion.div
-                animate={{
-                  rotate: 360,
-                }}
-                transition={{
-                  duration: 24,
-                  repeat: Infinity,
-                  ease: "linear",
-                }}
-                className="absolute h-[275px] w-[275px] rounded-full border border-white/10 sm:h-[340px] sm:w-[340px] lg:h-[425px] lg:w-[425px]"
+              <div className="cp-hero-orbit cp-hero-orbit-24 absolute h-[275px] w-[275px] rounded-full border border-white/10 sm:h-[340px] sm:w-[340px] lg:h-[425px] lg:w-[425px]"
               />
 
               {/* Main elegant orbit */}
-              <motion.div
-                animate={{
-                  rotate: -360,
-                }}
-                transition={{
-                  duration: 13,
-                  repeat: Infinity,
-                  ease: "linear",
-                }}
-                className="absolute h-[225px] w-[225px] rounded-full border border-transparent border-t-[#c96b52] border-r-[#c96b52]/65 border-b-[#d6bd94]/20 sm:h-[285px] sm:w-[285px] lg:h-[355px] lg:w-[355px]"
+              <div className="cp-hero-orbit-reverse cp-hero-orbit-13 absolute h-[225px] w-[225px] rounded-full border border-transparent border-t-[#c96b52] border-r-[#c96b52]/65 border-b-[#d6bd94]/20 sm:h-[285px] sm:w-[285px] lg:h-[355px] lg:w-[355px]"
               />
 
               {/* Moving orbit point */}
-              <motion.div
-                animate={{
-                  rotate: 360,
-                }}
-                transition={{
-                  duration: 13,
-                  repeat: Infinity,
-                  ease: "linear",
-                }}
-                className="absolute h-[225px] w-[225px] sm:h-[285px] sm:w-[285px] lg:h-[355px] lg:w-[355px]"
+              <div className="cp-hero-orbit cp-hero-orbit-13 absolute h-[225px] w-[225px] sm:h-[285px] sm:w-[285px] lg:h-[355px] lg:w-[355px]"
               >
                 <span className="absolute left-1/2 top-[-2px] h-2.5 w-2.5 -translate-x-1/2 rounded-full bg-[#d6bd94] shadow-[0_0_20px_rgba(214,189,148,0.7)]" />
-              </motion.div>
+              </div>
 
               {/* Soft glow behind logo */}
               <div className="absolute h-[190px] w-[190px] rounded-full bg-[#c96b52]/[0.09] blur-3xl sm:h-[235px] sm:w-[235px] lg:h-[290px] lg:w-[290px]" />
@@ -377,24 +214,14 @@ export default function Hero({ language }: HeroProps) {
               <span className="absolute right-[4%] top-[13%] text-[9px] uppercase tracking-[0.22em] text-white/30">
                 {t.since}
               </span>
-            </motion.div>
+            </div>
           </div>
 
           {/* ===================================================
               BOTTOM BAR
              =================================================== */}
-          <motion.div
-            initial={{
-              opacity: 0,
-            }}
-            animate={{
-              opacity: 1,
-            }}
-            transition={{
-              delay: 1.0,
-              duration: 0.6,
-            }}
-            className="mt-10 flex items-center justify-between border-t border-white/10 pt-5"
+          <div
+                className="mt-10 flex items-center justify-between border-t border-white/10 pt-5"
           >
             <span className="text-[9px] uppercase tracking-[0.3em] text-white/30">
               CHINAPLANET ARABIA
@@ -410,7 +237,7 @@ export default function Hero({ language }: HeroProps) {
                 →
               </span>
             </Link>
-          </motion.div>
+          </div>
         </div>
       </div>
 
@@ -418,7 +245,7 @@ export default function Hero({ language }: HeroProps) {
           GRAIN
          ========================================================= */}
       <div
-        className="pointer-events-none absolute inset-0 z-20 opacity-[0.028]"
+        className="pointer-events-none absolute inset-0 z-20 hidden opacity-[0.028] lg:block"
         style={{
           backgroundImage:
             "url(\"data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.8'/%3E%3C/svg%3E\")",
