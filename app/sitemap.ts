@@ -1,22 +1,13 @@
 import type { MetadataRoute } from "next";
-
-const baseUrl = "https://chinaplanet-arabia.vercel.app";
+import { servicesContent } from "./lib/services-content";
+import { languageAlternates, siteUrl } from "./lib/seo";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const routes = [
-    "",
-    "/ar",
-    "/en",
-    "/zh",
-    "/privacy",
-    "/terms",
+  const languages = ["ar", "en", "zh"] as const;
+  const destinations = ["beijing", "shanghai", "guangzhou", "shenzhen", "chengdu", "yiwu", "hangzhou"];
+  const paths = ["", "/services", "/destinations", "/about", "/about/founder", ...destinations.map(slug => `/destinations/${slug}`), ...servicesContent.flatMap(service => [`/services/${service.slug}`, ...service.articles.map(article => `/services/${service.slug}/${article.slug}`)])];
+  return [
+    ...languages.flatMap(lang => paths.map(path => ({url: `${siteUrl}/${lang}${path}`, alternates: {languages: languageAlternates(path)}}))),
+    {url: `${siteUrl}/privacy`}, {url: `${siteUrl}/terms`},
   ];
-
-  return routes.map((route) => ({
-    url: `${baseUrl}${route}`,
-    lastModified: new Date(),
-    changeFrequency: "weekly",
-    priority:
-      route === "/ar" || route === "/en" || route === "/zh" ? 1 : 0.5,
-  }));
 }

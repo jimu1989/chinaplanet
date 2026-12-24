@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { pageMetadata } from "../../lib/seo";
 import type { Language } from "../../lib/i18n";
 
 type Destination = {
@@ -186,6 +187,12 @@ const validLanguages: Language[] = ["ar", "en", "zh"];
 
 export function generateStaticParams() {
   return validLanguages.map((lang) => ({ lang }));
+}
+
+export async function generateMetadata({ params }: { params: Promise<{ lang: Language }> }) {
+  const { lang } = await params;
+  const t = copy[lang];
+  return pageMetadata(lang, "/destinations", `${t.title} ${t.accent}`, t.intro);
 }
 
 export default async function DestinationsPage({

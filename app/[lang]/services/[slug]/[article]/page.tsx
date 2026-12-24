@@ -5,6 +5,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 
 import type { Language } from "../../../../lib/i18n";
+import { pageMetadata } from "../../../../lib/seo";
 import { languages } from "../../../../lib/i18n";
 import {
   getArticle,
@@ -184,6 +185,13 @@ export function generateStaticParams() {
         ),
       )
     : [];
+}
+
+export async function generateMetadata({ params }: { params: Promise<{ lang: Language; slug: string; article: string }> }) {
+  const { lang, slug, article: articleSlug } = await params;
+  const article = getArticle(slug, articleSlug);
+  if (!article || !articleBody[articleSlug]) notFound();
+  return pageMetadata(lang, `/services/${slug}/${articleSlug}`, article.title[lang], article.excerpt[lang]);
 }
 
 export default async function ArticlePage({

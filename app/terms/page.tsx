@@ -2,6 +2,7 @@ import Link from "next/link";
 import { siteConfig } from "../lib/site";
 
 export const metadata = {
+  alternates: { canonical: `https://chinaplanet-arabia.vercel.app/terms` },
   title: "الشروط والأحكام | كوكب الصين",
   description:
     "الشروط والأحكام الخاصة باستخدام موقع كوكب الصين وخدماته.",

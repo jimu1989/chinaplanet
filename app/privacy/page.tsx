@@ -2,6 +2,7 @@ import Link from "next/link";
 import { siteConfig } from "../lib/site";
 
 export const metadata = {
+  alternates: { canonical: `https://chinaplanet-arabia.vercel.app/privacy` },
   title: "سياسة الخصوصية | كوكب الصين",
   description:
     "سياسة الخصوصية الخاصة بموقع كوكب الصين وخدماته الرقمية.",

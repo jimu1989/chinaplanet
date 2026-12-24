@@ -5,6 +5,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 
 import type { Language } from "../../../lib/i18n";
+import { pageMetadata } from "../../../lib/seo";
 import { languages } from "../../../lib/i18n";
 import { getService, servicesContent } from "../../../lib/services-content";
 
@@ -23,6 +24,13 @@ export function generateStaticParams() {
         })),
       )
     : [];
+}
+
+export async function generateMetadata({ params }: { params: Promise<{ lang: Language; slug: string }> }) {
+  const { lang, slug } = await params;
+  const service = getService(slug);
+  if (!service) notFound();
+  return pageMetadata(lang, `/services/${slug}`, service.title[lang], service.description[lang]);
 }
 
 export default async function ServicePage({

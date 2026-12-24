@@ -1,5 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
+import { notFound } from "next/navigation";
+import { pageMetadata } from "../../../lib/seo";
 import type { Language } from "../../../lib/i18n";
 
 type Destination = {
@@ -225,6 +227,14 @@ export async function generateStaticParams() {
   ];
 }
 
+export async function generateMetadata({ params }: { params: Promise<{ lang: string; slug: string }> }) {
+  const { lang: rawLang, slug } = await params;
+  const lang = getLanguage(rawLang);
+  const destination = destinations.find(item => item.slug === slug);
+  if (!destination) notFound();
+  return pageMetadata(lang, `/destinations/${slug}`, `${destination.title[lang]} – ${destination.subtitle[lang]}`, destination.description[lang]);
+}
+
 export default async function DestinationPage({
   params,
 }: {
@@ -235,9 +245,7 @@ export default async function DestinationPage({
   const lang = getLanguage(rawLang);
   const destination = destinations.find((item) => item.slug === slug);
 
-  if (!destination) {
-    return null;
-  }
+  if (!destination) notFound();
 
   const t = copy[lang];
   const title = destination.title[lang];

@@ -5,6 +5,7 @@ import Footer from "../../components/Footer";
 import type { Language } from "../../lib/i18n";
 import { isLanguage, languages } from "../../lib/i18n";
 import Services from "../../components/Services";
+import { pageMetadata } from "../../lib/seo";
 
 const seo = {
   ar: {
@@ -41,10 +42,7 @@ export async function generateMetadata({
     notFound();
   }
 
-  return {
-    title: seo[lang].title,
-    description: seo[lang].description,
-  };
+  return pageMetadata(lang, "/services", seo[lang].title, seo[lang].description);
 }
 
 export default async function ServicesPage({

@@ -1,6 +1,17 @@
 import WhyUs from "../../components/WhyUs";
 import Footer from "../../components/Footer";
+import { pageMetadata } from "../../lib/seo";
 import type { Language } from "../../lib/i18n";
+
+const seo = {
+  ar: { title: "عن كوكب الصين", description: "تعرف على ChinaPlanet Arabia ودورها في ربط السعودية بالصين في السفر والدراسة والتجارة والأعمال." },
+  en: { title: "About ChinaPlanet Arabia", description: "Learn how ChinaPlanet Arabia connects Saudi Arabia and China through travel, education, trade and business." },
+  zh: { title: "关于中国星球", description: "了解 ChinaPlanet Arabia 如何连接沙特与中国的旅游、教育、贸易和商务机会。" },
+};
+export async function generateMetadata({ params }: { params: Promise<{ lang: Language }> }) {
+  const { lang } = await params;
+  return pageMetadata(lang, "/about", seo[lang].title, seo[lang].description);
+}
 
 export default async function AboutPage({
   params,

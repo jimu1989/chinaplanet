@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { pageMetadata } from "../../../lib/seo";
 import type { Language } from "../../../lib/i18n";
 import Footer from "../../../components/Footer";
 
@@ -115,6 +116,12 @@ const content = {
     cta: "探索中国星球",
   },
 };
+
+export async function generateMetadata({ params }: { params: Promise<{ lang: Language }> }) {
+  const { lang } = await params;
+  const t = content[lang];
+  return pageMetadata(lang, "/about/founder", `${t.nameAccent} ${t.eyebrow}`, t.intro);
+}
 
 export default async function FounderPage({
   params,
