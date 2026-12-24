@@ -3,122 +3,8 @@ import Link from "next/link";
 import { pageMetadata } from "../../lib/seo";
 import type { Language } from "../../lib/i18n";
 
-type Destination = {
-  slug: string;
-  image: string;
-  title: Record<Language, string>;
-  subtitle: Record<Language, string>;
-  description: Record<Language, string>;
-};
-
-const destinations: Destination[] = [
-  {
-    slug: "beijing",
-    image: "/images/destinations/beijing.jpg",
-    title: { ar: "بكين", en: "Beijing", zh: "北京" },
-    subtitle: {
-      ar: "قلب الصين السياسي والثقافي",
-      en: "China's cultural and political heart",
-      zh: "中国的文化与政治中心",
-    },
-    description: {
-      ar: "تاريخ عريق، ثقافة عميقة، ومشهد أعمال متطور.",
-      en: "Ancient history, deep culture, and a dynamic business scene.",
-      zh: "悠久的历史、深厚的文化与充满活力的商业环境。",
-    },
-  },
-  {
-    slug: "shanghai",
-    image: "/images/destinations/shanghai.jpg",
-    title: { ar: "شنغهاي", en: "Shanghai", zh: "上海" },
-    subtitle: {
-      ar: "مدينة الأعمال والانفتاح العالمي",
-      en: "A global business metropolis",
-      zh: "国际商业大都市",
-    },
-    description: {
-      ar: "مدينة تجمع التجارة العالمية بالعمارة والثقافة الحديثة.",
-      en: "Where global commerce meets modern architecture and culture.",
-      zh: "全球商业、现代建筑与文化交汇之城。",
-    },
-  },
-  {
-    slug: "guangzhou",
-    image: "/images/destinations/guangzhou.jpg",
-    title: { ar: "قوانغتشو", en: "Guangzhou", zh: "广州" },
-    subtitle: {
-      ar: "بوابة التجارة والتوريد",
-      en: "A gateway to trade and sourcing",
-      zh: "贸易与采购门户",
-    },
-    description: {
-      ar: "من أهم مراكز التجارة والتوريد في جنوب الصين.",
-      en: "One of southern China's leading trade and sourcing hubs.",
-      zh: "中国南方重要的贸易与采购中心。",
-    },
-  },
-  {
-    slug: "shenzhen",
-    image: "/images/destinations/shenzhen.jpg",
-    title: { ar: "شنتشن", en: "Shenzhen", zh: "深圳" },
-    subtitle: {
-      ar: "التقنية والابتكار",
-      en: "Technology and innovation",
-      zh: "科技与创新",
-    },
-    description: {
-      ar: "مدينة المستقبل، التقنية، وريادة الأعمال.",
-      en: "A city shaped by technology, innovation, and entrepreneurship.",
-      zh: "科技、创新与创业精神塑造的未来之城。",
-    },
-  },
-  {
-    slug: "chengdu",
-    image: "/images/destinations/chengdu.jpg",
-    title: { ar: "تشنغدو", en: "Chengdu", zh: "成都" },
-    subtitle: {
-      ar: "ثقافة وطبيعة بإيقاع مختلف",
-      en: "Culture and nature at a different pace",
-      zh: "独特节奏的文化与自然",
-    },
-    description: {
-      ar: "ثقافة محلية، طبيعة، وتجربة مختلفة في غرب الصين.",
-      en: "Local culture, nature, and a different side of China.",
-      zh: "体验中国西部独特的文化与自然。",
-    },
-  },
-  {
-    slug: "yiwu",
-    image: "/images/destinations/yiwu.jpg",
-    title: { ar: "إيوو", en: "Yiwu", zh: "义乌" },
-    subtitle: {
-      ar: "مدينة الأسواق والتوريد العالمي",
-      en: "The world's sourcing marketplace",
-      zh: "全球采购之都",
-    },
-    description: {
-      ar: "واحدة من أهم الوجهات العالمية للشراء بالجملة والتوريد والاستيراد.",
-      en: "One of the world's most important destinations for wholesale sourcing and importing.",
-      zh: "全球重要的批发采购、供应与进口目的地。",
-    },
-  },
-
-  {
-    slug: "hangzhou",
-    image: "/images/destinations/hangzhou.jpg",
-    title: { ar: "هانغتشو", en: "Hangzhou", zh: "杭州" },
-    subtitle: {
-      ar: "الجمال الطبيعي والأعمال الحديثة",
-      en: "Natural beauty and modern business",
-      zh: "自然之美与现代商业",
-    },
-    description: {
-      ar: "أناقة البحيرة الغربية مع اقتصاد حديث ومتطور.",
-      en: "The elegance of West Lake alongside a thriving modern economy.",
-      zh: "西湖之美与现代经济发展的完美融合。",
-    },
-  },
-];
+import { destinations } from "../../lib/destinations";
+import DestinationExplorer from "../../components/DestinationExplorer";
 
 const copy = {
   ar: {
@@ -270,79 +156,11 @@ export default async function DestinationsPage({
             </div>
 
             <span className="hidden text-[10px] tracking-[0.18em] text-[#9a9087] md:block">
-              {String(destinations.length).padStart(2, "0")} CITIES
+              {destinations.length} {({ ar: "مدينة", en: "CITIES", zh: "座城市" })[currentLanguage]}
             </span>
           </div>
 
-          <div className="grid grid-cols-1 gap-5 md:grid-cols-12">
-            {destinations.map((destination, index) => {
-              const featured = index === 0 || index === 3;
-              const wide = index === 1 || index === 4;
-
-              return (
-                <Link
-                  key={destination.slug}
-                  href={`/${currentLanguage}/destinations/${destination.slug}`}
-                  className={[
-                    "group relative overflow-hidden bg-[#ddd6ce]",
-                    featured
-                      ? "md:col-span-7"
-                      : wide
-                        ? "md:col-span-7"
-                        : "md:col-span-5",
-                    index === 0
-                      ? "min-h-[560px]"
-                      : index === 1
-                        ? "min-h-[460px]"
-                        : "min-h-[400px]",
-                  ].join(" ")}
-                >
-                  <Image
-                    src={destination.image}
-                    alt={destination.title[currentLanguage]}
-                    fill
-                    sizes="(max-width: 768px) 100vw, 60vw"
-                    className="object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-[1.07]"
-                  />
-
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#201b17]/85 via-[#201b17]/15 to-transparent transition-opacity duration-700 group-hover:from-[#201b17]/90" />
-
-                  <div className="absolute inset-x-0 bottom-0 p-7 text-white md:p-9">
-                    <div className="mb-5 flex items-center justify-between">
-                      <span className="text-[10px] font-semibold tracking-[0.2em] text-white/60">
-                        {String(index + 1).padStart(2, "0")}
-                      </span>
-
-                      <span className="flex h-10 w-10 items-center justify-center rounded-full border border-white/30 text-sm transition-all duration-500 group-hover:border-[#c94a3d] group-hover:bg-[#c94a3d]">
-                        {isArabic ? "↙" : "↗"}
-                      </span>
-                    </div>
-
-                    <p className="text-[10px] font-semibold tracking-[0.16em] text-[#e8b2aa]">
-                      {destination.subtitle[currentLanguage]}
-                    </p>
-
-                    <h3 className="mt-2 text-4xl font-semibold tracking-[-0.045em] md:text-5xl">
-                      {destination.title[currentLanguage]}
-                    </h3>
-
-                    <div className="mt-5 grid grid-rows-[0fr] transition-all duration-700 group-hover:grid-rows-[1fr]">
-                      <div className="overflow-hidden">
-                        <p className="max-w-[520px] pb-1 text-sm leading-7 text-white/75">
-                          {destination.description[currentLanguage]}
-                        </p>
-                      </div>
-                    </div>
-
-                    <div className="mt-5 flex items-center gap-3 text-[10px] font-semibold tracking-[0.12em] text-white">
-                      <span className="h-px w-7 bg-[#c94a3d] transition-all duration-500 group-hover:w-12" />
-                      {t.view}
-                    </div>
-                  </div>
-                </Link>
-              );
-            })}
-          </div>
+          <DestinationExplorer language={currentLanguage} />
         </div>
       </section>
 

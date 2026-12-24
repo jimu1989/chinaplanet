@@ -4,193 +4,27 @@ import { notFound } from "next/navigation";
 import { pageMetadata } from "../../../lib/seo";
 import type { Language } from "../../../lib/i18n";
 
-type Destination = {
-  slug: string;
-  title: {
-    ar: string;
-    en: string;
-    zh: string;
-  };
-  subtitle: {
-    ar: string;
-    en: string;
-    zh: string;
-  };
-  description: {
-    ar: string;
-    en: string;
-    zh: string;
-  };
-  details: {
-    ar: string[];
-    en: string[];
-    zh: string[];
-  };
-  image: string;
-};
-
-const destinations: Destination[] = [
-  {
-    slug: "beijing",
-    title: { ar: "بكين", en: "Beijing", zh: "北京" },
-    subtitle: {
-      ar: "قلب الصين السياسي والثقافي",
-      en: "The political and cultural heart of China",
-      zh: "中国的政治与文化中心",
-    },
-    description: {
-      ar: "اكتشف بكين، المدينة التي تجمع بين التاريخ الإمبراطوري والحياة العصرية.",
-      en: "Discover Beijing, a city where imperial history meets modern Chinese life.",
-      zh: "探索北京，一座将悠久历史与现代生活完美融合的城市。",
-    },
-    details: {
-      ar: ["سور الصين العظيم", "المدينة المحرمة", "القصر الصيفي", "الأسواق والأحياء التاريخية"],
-      en: ["Great Wall of China", "Forbidden City", "Summer Palace", "Historic markets and neighborhoods"],
-      zh: ["长城", "故宫", "颐和园", "历史街区与传统市场"],
-    },
-    image: "/images/destinations/beijing.jpg",
-  },
-  {
-    slug: "shanghai",
-    title: { ar: "شنغهاي", en: "Shanghai", zh: "上海" },
-    subtitle: {
-      ar: "المدينة التي تلتقي فيها الحداثة بالتاريخ",
-      en: "Where modernity meets history",
-      zh: "现代与历史交汇的城市",
-    },
-    description: {
-      ar: "شنغهاي وجهة مثالية للأعمال والسياحة، وتتميز بأفقها العصري وواجهتها البحرية.",
-      en: "Shanghai is an ideal destination for business and tourism, known for its modern skyline and waterfront.",
-      zh: "上海是商务与旅游的理想目的地，以现代天际线和滨水景观闻名。",
-    },
-    details: {
-      ar: ["واجهة البوند", "برج شنغهاي", "حديقة يو", "الأسواق والمناطق التجارية"],
-      en: ["The Bund", "Shanghai Tower", "Yu Garden", "Markets and business districts"],
-      zh: ["外滩", "上海中心大厦", "豫园", "市场与商业区"],
-    },
-    image: "/images/destinations/shanghai.jpg",
-  },
-  {
-    slug: "guangzhou",
-    title: { ar: "قوانغتشو", en: "Guangzhou", zh: "广州" },
-    subtitle: {
-      ar: "بوابة التجارة والأعمال",
-      en: "A gateway to trade and business",
-      zh: "贸易与商业的重要门户",
-    },
-    description: {
-      ar: "وجهة رئيسية للتجارة والاستيراد والتوريد، وتتمتع بتاريخ وثقافة جنوب الصين.",
-      en: "A major destination for trade, sourcing, and business with a rich southern Chinese heritage.",
-      zh: "中国南方重要的贸易、采购与商业中心，拥有深厚的文化底蕴。",
-    },
-    details: {
-      ar: ["معرض كانتون", "أسواق الجملة", "برج كانتون", "نهر اللؤلؤ"],
-      en: ["Canton Fair", "Wholesale markets", "Canton Tower", "Pearl River"],
-      zh: ["广交会", "批发市场", "广州塔", "珠江"],
-    },
-    image: "/images/destinations/guangzhou.jpg",
-  },
-  {
-    slug: "shenzhen",
-    title: { ar: "شينزن", en: "Shenzhen", zh: "深圳" },
-    subtitle: {
-      ar: "عاصمة الابتكار والتقنية",
-      en: "China's innovation powerhouse",
-      zh: "中国创新科技之都",
-    },
-    description: {
-      ar: "مدينة عالمية للتقنية والتصنيع وريادة الأعمال، ومركز مهم لسلاسل التوريد.",
-      en: "A global center for technology, manufacturing, entrepreneurship, and supply chains.",
-      zh: "全球重要的科技、制造、创业与供应链中心。",
-    },
-    details: {
-      ar: ["مراكز التقنية", "أسواق الإلكترونيات", "التصنيع", "المناطق التجارية"],
-      en: ["Technology hubs", "Electronics markets", "Manufacturing", "Business districts"],
-      zh: ["科技园区", "电子市场", "制造业", "商业区"],
-    },
-    image: "/images/destinations/shenzhen.jpg",
-  },
-  {
-    slug: "chengdu",
-    title: { ar: "تشنغدو", en: "Chengdu", zh: "成都" },
-    subtitle: {
-      ar: "ثقافة وطبيعة بإيقاع مختلف",
-      en: "Culture and nature at a different pace",
-      zh: "独特节奏的文化与自然",
-    },
-    description: {
-      ar: "ثقافة محلية، طبيعة، وتجربة مختلفة في غرب الصين.",
-      en: "Local culture, nature, and a different side of China.",
-      zh: "体验中国西部独特的文化与自然。",
-    },
-    details: {
-      ar: ["الباندا العملاقة", "شارع جينلي", "قاعدة أبحاث الباندا", "المطبخ المحلي"],
-      en: ["Giant pandas", "Jinli Street", "Panda Research Base", "Sichuan cuisine"],
-      zh: ["大熊猫", "锦里古街", "大熊猫繁育研究基地", "四川美食"],
-    },
-    image: "/images/destinations/chengdu.jpg",
-  },
-
-  {
-    slug: "yiwu",
-    title: { ar: "إيوو", en: "Yiwu", zh: "义乌" },
-    subtitle: {
-      ar: "مدينة الأسواق والتوريد العالمي",
-      en: "The world's sourcing marketplace",
-      zh: "全球采购之都",
-    },
-    description: {
-      ar: "واحدة من أهم الوجهات العالمية للشراء بالجملة والتوريد والاستيراد.",
-      en: "One of the world's most important destinations for wholesale sourcing and importing.",
-      zh: "全球重要的批发采购、供应与进口目的地。",
-    },
-    details: {
-      ar: ["سوق فوتيان", "المنتجات بالجملة", "الموردون", "الشحن والتوريد"],
-      en: ["Futian Market", "Wholesale products", "Suppliers", "Shipping and sourcing"],
-      zh: ["义乌国际商贸城", "批发商品", "供应商", "物流与采购"],
-    },
-    image: "/images/destinations/yiwu.jpg",
-  },
-  {
-    slug: "hangzhou",
-    title: { ar: "هانغتشو", en: "Hangzhou", zh: "杭州" },
-    subtitle: {
-      ar: "الطبيعة والأعمال في مكان واحد",
-      en: "Nature, culture, and business",
-      zh: "自然、文化与商业的融合",
-    },
-    description: {
-      ar: "مدينة تجمع بين الطبيعة الجميلة، الثقافة، والتقنية الحديثة.",
-      en: "A city combining beautiful nature, culture, and modern technology.",
-      zh: "自然风光、文化底蕴与现代科技相结合的城市。",
-    },
-    details: {
-      ar: ["البحيرة الغربية", "مزارع الشاي", "مراكز التقنية", "المناطق التاريخية"],
-      en: ["West Lake", "Tea plantations", "Technology centers", "Historic areas"],
-      zh: ["西湖", "茶园", "科技中心", "历史街区"],
-    },
-    image: "/images/destinations/hangzhou.jpg",
-  },
-];
+import { categoryLabels, destinations, destinationCredits } from "../../../lib/destinations";
+import PhotoAttribution from "../../../components/PhotoAttribution";
 
 const copy = {
   ar: {
     back: "العودة إلى الوجهات",
     explore: "اكتشف الوجهة",
     highlights: "أبرز التجارب",
-    contact: "خطط لرحلتك إلى الصين",
+    contact: "خطط لزيارتك أو دراستك أو أعمالك في الصين",
   },
   en: {
     back: "Back to destinations",
     explore: "Discover the destination",
     highlights: "Highlights",
-    contact: "Plan your China journey",
+    contact: "Plan your visit, studies or business in China",
   },
   zh: {
     back: "返回目的地",
     explore: "探索目的地",
     highlights: "精彩体验",
-    contact: "规划您的中国之旅",
+    contact: "规划您的中国旅行、留学或商务行程",
   },
 };
 
@@ -200,31 +34,7 @@ function getLanguage(value: string): Language {
 }
 
 export async function generateStaticParams() {
-  return [
-    { lang: "ar", slug: "beijing" },
-    { lang: "ar", slug: "shanghai" },
-    { lang: "ar", slug: "guangzhou" },
-    { lang: "ar", slug: "shenzhen" },
-    { lang: "ar", slug: "chengdu" },
-    { lang: "ar", slug: "yiwu" },
-    { lang: "ar", slug: "hangzhou" },
-
-    { lang: "en", slug: "beijing" },
-    { lang: "en", slug: "shanghai" },
-    { lang: "en", slug: "guangzhou" },
-    { lang: "en", slug: "shenzhen" },
-    { lang: "en", slug: "chengdu" },
-    { lang: "en", slug: "yiwu" },
-    { lang: "en", slug: "hangzhou" },
-
-    { lang: "zh", slug: "beijing" },
-    { lang: "zh", slug: "shanghai" },
-    { lang: "zh", slug: "guangzhou" },
-    { lang: "zh", slug: "shenzhen" },
-    { lang: "zh", slug: "chengdu" },
-    { lang: "zh", slug: "yiwu" },
-    { lang: "zh", slug: "hangzhou" },
-  ];
+  return (["ar", "en", "zh"] as const).flatMap(lang => destinations.map(({slug}) => ({lang, slug})));
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ lang: string; slug: string }> }) {
@@ -285,6 +95,9 @@ export default async function DestinationPage({
               <p className="mt-7 text-lg leading-9 text-[#786e65]">
                 {subtitle}
               </p>
+              <div className="mt-5 flex flex-wrap gap-2">
+                {destination.categories.map(category => <span key={category} className="rounded-full border border-[#dbcec3] px-3 py-1 text-xs font-medium text-[#5d544b]">{categoryLabels[category][lang]}</span>)}
+              </div>
             </div>
 
             <div className="overflow-hidden">
@@ -297,6 +110,7 @@ export default async function DestinationPage({
                   className="object-cover"
                 />
               </div>
+              <PhotoAttribution credit={destinationCredits[slug]} language={lang} />
             </div>
           </div>
         </div>
@@ -335,6 +149,18 @@ export default async function DestinationPage({
           </div>
         </div>
       </section>
+
+      {destinationCredits[`${slug}-2`] && (
+        <section className="px-5 pt-12 lg:px-8">
+          <div className="mx-auto max-w-[1250px]">
+            <h2 className="mb-5 text-2xl font-semibold">{({ar: "صورة إضافية للمدينة", en: "Another view of the city", zh: "城市更多风景"})[lang]}</h2>
+            <div className="relative aspect-[16/9] max-w-[680px] overflow-hidden bg-[#eeeae4]">
+              <Image src={`/cities/photos/${slug}-2.jpg`} alt={title} fill sizes="(max-width: 768px) 100vw, 680px" className="object-cover" />
+            </div>
+            <PhotoAttribution credit={destinationCredits[`${slug}-2`]} language={lang} />
+          </div>
+        </section>
+      )}
 
       {/* CTA */}
       <section className="px-5 py-20 lg:px-8 lg:py-28">

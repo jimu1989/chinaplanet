@@ -491,7 +491,7 @@ export async function POST(request: Request) {
       );
     }
 
-    const { data, error } = await admin
+    const { data, error, status: dbStatus } = await admin
       .from("service_requests")
       .insert({
         name,
@@ -508,7 +508,7 @@ export async function POST(request: Request) {
       .single();
 
     if (error) {
-      console.error("SERVICE REQUEST INSERT ERROR");
+      console.error(`SERVICE REQUEST INSERT ERROR code=${String(error.code || "unknown").replace(/[^A-Za-z0-9_-]/g, "").slice(0, 32)} status=${dbStatus}`);
 
       return NextResponse.json(
         {

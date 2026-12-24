@@ -4,32 +4,34 @@ import Image from "next/image";
 import Link from "next/link";
 import type { Language } from "../lib/i18n";
 import { translations } from "../lib/i18n";
+import { destinationCredits } from "../lib/destinations";
+import PhotoAttribution from "./PhotoAttribution";
 import { useCallback, useEffect, useRef, useState } from "react";
 
 const cities = [
   {
     key: "beijing",
-    image: "/cities/beijing.jpg",
+    image: "/cities/photos/beijing.jpg",
     english: "BEIJING",
   },
   {
     key: "shanghai",
-    image: "/cities/shanghai.jpg",
+    image: "/cities/photos/shanghai.jpg",
     english: "SHANGHAI",
   },
   {
     key: "shenzhen",
-    image: "/cities/shenzhen.jpg",
+    image: "/cities/photos/shenzhen.jpg",
     english: "SHENZHEN",
   },
   {
     key: "guangzhou",
-    image: "/cities/guangzhou.jpg",
+    image: "/cities/photos/guangzhou.jpg",
     english: "GUANGZHOU",
   },
   {
     key: "chengdu",
-    image: "/cities/chengdu.jpg",
+    image: "/cities/photos/chengdu.jpg",
     english: "CHENGDU",
   },
 ];
@@ -149,7 +151,7 @@ export default function Destinations({
       const distance = touchStart.current - touchEnd.current;
 
       if (Math.abs(distance) > 50) {
-        if (distance > 0) {
+        if (isArabic ? distance < 0 : distance > 0) {
           next();
         } else {
           previous();
@@ -170,11 +172,11 @@ export default function Destinations({
       }
 
       if (event.key === "ArrowLeft") {
-        next();
+        isArabic ? next() : previous();
       }
 
       if (event.key === "ArrowRight") {
-        previous();
+        isArabic ? previous() : next();
       }
     };
 
@@ -183,7 +185,7 @@ export default function Destinations({
     return () => {
       window.removeEventListener("keydown", handleKeyDown);
     };
-  }, [lightbox, next, previous]);
+  }, [lightbox, next, previous, isArabic]);
 
   return (
     <section
@@ -274,8 +276,8 @@ export default function Destinations({
                 </p>
               </div>
 
-              <span className="absolute right-7 top-7 flex h-12 w-12 items-center justify-center rounded-full border border-white/30 text-lg text-white transition-all duration-500 group-hover:scale-110 group-hover:border-white group-hover:bg-white group-hover:text-[var(--cp-brown)] sm:right-10 sm:top-10">
-                ↗
+              <span aria-hidden="true" className="absolute end-7 top-7 flex h-12 w-12 items-center justify-center rounded-full border border-white/30 text-lg text-white transition-all duration-500 group-hover:scale-110 group-hover:border-white group-hover:bg-white group-hover:text-[var(--cp-brown)] sm:end-10 sm:top-10">
+                {isArabic ? "←" : "→"}
               </span>
             </button>
 
@@ -344,7 +346,7 @@ export default function Destinations({
                               : "translate-x-2 text-white/20 group-hover:translate-x-0 group-hover:text-white/60",
                           ].join(" ")}
                         >
-                          →
+                          {isArabic ? "←" : "→"}
                         </span>
                       </button>
                     );
@@ -364,7 +366,7 @@ export default function Destinations({
                           : "Previous city"
                     }
                   >
-                    ←
+                    {isArabic ? "→" : "←"}
                   </button>
 
                   <button
@@ -379,13 +381,15 @@ export default function Destinations({
                           : "Next city"
                     }
                   >
-                    →
+                    {isArabic ? "←" : "→"}
                   </button>
                 </div>
               </div>
             </div>
           </div>
         </div>
+
+        <PhotoAttribution credit={destinationCredits[current.key]} language={language} />
 
         <div className="mt-8 flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
           <p className="max-w-xl text-xs leading-6 text-[var(--cp-muted-light)]">

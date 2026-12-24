@@ -1,0 +1,156 @@
+{
+  "beijing": {
+    "title": "Skyline of Beijing CBD with B-5906 approaching (20211016171955) (1).jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Skyline_of_Beijing_CBD_with_B-5906_approaching_(20211016171955)_(1).jpg",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "author": "N509FZ"
+  },
+  "shanghai": {
+    "title": "Huangpu Park 20124-Shanghai (32208802494).jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Huangpu_Park_20124-Shanghai_(32208802494).jpg",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "author": "xiquinhosilva"
+  },
+  "shenzhen": {
+    "title": "Commercial area of futian to east2020.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Commercial_area_of_futian_to_east2020.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "author": "Charlie fong"
+  },
+  "guangzhou": {
+    "title": "Canton Tower 20241027.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Canton_Tower_20241027.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "author": "Tim Wu"
+  },
+  "chengdu": {
+    "title": "雪山下的成都市天际线 Chengdu skyline with snow capped mountains.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:%E9%9B%AA%E5%B1%B1%E4%B8%8B%E7%9A%84%E6%88%90%E9%83%BD%E5%B8%82%E5%A4%A9%E9%99%85%E7%BA%BF_Chengdu_skyline_with_snow_capped_mountains.jpg",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "author": "FISU"
+  },
+  "xian": {
+    "title": "City wall of Xi'an 51550-Xian (27959363326).jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:City_wall_of_Xi%27an_51550-Xian_(27959363326).jpg",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "author": "xiquinhosilva"
+  },
+  "hangzhou": {
+    "title": "杭州钱江新城 4 (cropped).jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:%E6%9D%AD%E5%B7%9E%E9%92%B1%E6%B1%9F%E6%96%B0%E5%9F%8E_4_(cropped).jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "author": "EditQ"
+  },
+  "yiwu": {
+    "title": "201706 Overview of Yiwu International Trading Town.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:201706_Overview_of_Yiwu_International_Trading_Town.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "author": "MNXANL"
+  },
+  "chongqing": {
+    "title": "September 2025 in Chongqing 05.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:September_2025_in_Chongqing_05.jpg",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "author": "Renek78"
+  },
+  "nanjing": {
+    "title": "南京总统府西花厅2024.3.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:%E5%8D%97%E4%BA%AC%E6%80%BB%E7%BB%9F%E5%BA%9C%E8%A5%BF%E8%8A%B1%E5%8E%852024.3.jpg",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "author": "ScareCriterion12"
+  },
+  "suzhou": {
+    "title": "东方之门1.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:%E4%B8%9C%E6%96%B9%E4%B9%8B%E9%97%A81.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "author": "铁头娃蛤蛤"
+  },
+  "wuhan": {
+    "title": "武汉黄鹤楼俯瞰.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:%E6%AD%A6%E6%B1%89%E9%BB%84%E9%B9%A4%E6%A5%BC%E4%BF%AF%E7%9E%B0.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "author": "螺钉"
+  },
+  "qingdao": {
+    "title": "Qingdao Harbour 51341-Qingdao (49055637186).jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Qingdao_Harbour_51341-Qingdao_(49055637186).jpg",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "author": "xiquinhosilva"
+  },
+  "xiamen": {
+    "title": "Xiamen night cityscape 2018 - Flickr - Jaykhuang.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Xiamen_night_cityscape_2018_-_Flickr_-_Jaykhuang.jpg",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "author": "Jay Huang from Pleasanton, USA"
+  },
+  "harbin": {
+    "title": "26935-Harbin (29661238117).jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:26935-Harbin_(29661238117).jpg",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "author": "xiquinhosilva"
+  },
+  "guilin": {
+    "title": "Xiangshan Scenic Area 89468-Guilin (31130832628).jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Xiangshan_Scenic_Area_89468-Guilin_(31130832628).jpg",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "author": "xiquinhosilva"
+  },
+  "tianjin": {
+    "title": "Tianjin Eye and Tianjin.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Tianjin_Eye_and_Tianjin.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "author": "KangTyngrwey"
+  },
+  "beijing-2": {
+    "title": "The Forbidden City - View from Coal Hill.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:The_Forbidden_City_-_View_from_Coal_Hill.jpg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "author": "Pixelflake"
+  },
+  "shanghai-2": {
+    "title": "Shanghai - Yu Garden - 0035.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Shanghai_-_Yu_Garden_-_0035.jpg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "author": "Stefan Fussan"
+  },
+  "shenzhen-2": {
+    "title": "Lianhuashan Garden.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Lianhuashan_Garden.jpg",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "author": "jo.sau from London/Vilnius, UK/Lithuania"
+  },
+  "guangzhou-2": {
+    "title": "Chen Clan Ancestral Hall 2025.06 02.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Chen_Clan_Ancestral_Hall_2025.06_02.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "author": "Shujianyang"
+  },
+  "chengdu-2": {
+    "title": "Du Fu cao tang.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Du_Fu_cao_tang.jpg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "author": "User:唐戈"
+  }
+}
